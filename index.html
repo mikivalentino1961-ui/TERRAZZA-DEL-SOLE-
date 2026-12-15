@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+.req .cal-box,.req .dates,.req #rows,.req #payBtn,.req .secure,.req .demo,.req #unitTitle{display:none!important}
+.req .book{grid-template-columns:minmax(0,600px)}
+.req .side{position:static}
+</style>
+</head><body>
 <title>La Terrazza del Sole di Mondello</title>
 <meta name="description" content="Camere con balcone vista mare e terrazza panoramica su Monte Pellegrino, a 50 metri dalla spiaggia di Mondello (Palermo). Prenota direttamente al miglior prezzo.">
 <meta property="og:title" content="La Terrazza del Sole di Mondello">
 <meta property="og:description" content="Terrazza panoramica sul golfo di Mondello, a 50 m dalla spiaggia. Prenota diretto.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:image" content="hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -295,7 +300,7 @@ footer .legal a{color:#b9cfd8}
 </style>
 
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
-  <img src="img/benvenuto.webp" alt="Il golfo di Mondello visto dall'alto">
+  <img src="benvenuto.webp" alt="Il golfo di Mondello visto dall'alto">
   <div class="w-in">
     <svg class="w-logo" width="54" height="54" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="8" fill="#f4b740"/><path d="M2 24q7.5-5 15 0t15 0v8H2z" fill="#fff"/></svg>
     <h1 id="wTitle">La Terrazza del Sole<span>di Mondello</span></h1>
@@ -326,9 +331,9 @@ footer .legal a{color:#b9cfd8}
 </header>
 
 <section class="hero" id="top">
-  <img src="img/hero.webp" alt="Terrazza panoramica con vista sul golfo di Mondello e Monte Pellegrino">
+  <img src="hero.webp" alt="Terrazza panoramica con vista sul golfo di Mondello e Monte Pellegrino">
   <!-- VIDEO DRONE: metti il file in public/video/drone.mp4 e partirà da solo al posto della foto -->
-  <video id="heroVideo" muted loop playsinline preload="none" poster="img/hero.webp" aria-hidden="true"></video>
+  <video id="heroVideo" muted loop playsinline preload="none" poster="hero.webp" aria-hidden="true"></video>
   <div class="wrap">
     <span class="eyebrow" data-i18n="hero.eyebrow">Via Elpide 1 · Mondello, Palermo</span>
     <h1 data-i18n-html="hero.title">Il golfo di Mondello, <em>dalla tua terrazza</em></h1>
@@ -357,8 +362,8 @@ footer .legal a{color:#b9cfd8}
       </div>
     </div>
     <div class="intro-img reveal">
-      <img src="img/vista.webp" alt="Vista su Monte Pellegrino e sul mare di Mondello" loading="lazy" data-lb>
-      <img class="small" src="img/aperitivo.webp" alt="Aperitivo in terrazza con vista mare" loading="lazy" data-lb>
+      <img src="vista.webp" alt="Vista su Monte Pellegrino e sul mare di Mondello" loading="lazy" data-lb>
+      <img class="small" src="aperitivo.webp" alt="Aperitivo in terrazza con vista mare" loading="lazy" data-lb>
     </div>
   </div>
 </section>
@@ -369,10 +374,10 @@ footer .legal a{color:#b9cfd8}
     <h2 data-i18n="terr.title">La terrazza panoramica</h2>
     <p class="lead" data-i18n="terr.lead">Un solarium sul tetto con vista a 180° sul golfo: lettini per prendere il sole, tavoli all'ombra dell'ombrellone e, la sera, luci soffuse e il profilo di Monte Pellegrino che si accende al tramonto.</p>
     <div class="mosaic reveal">
-      <figure data-lb-src="img/terrazza-1.webp"><img src="img/terrazza-1.webp" alt="Terrazza con tavolino e vista su Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c1">Colazione vista mare</figcaption></figure>
-      <figure data-lb-src="img/terrazza-tramonto.webp"><img src="img/terrazza-tramonto.webp" alt="Terrazza al tramonto" loading="lazy"><figcaption data-i18n="terr.c2">Al tramonto</figcaption></figure>
-      <figure data-lb-src="img/terrazza-2.webp"><img src="img/terrazza-2.webp" alt="Area pranzo all'aperto con ombrellone" loading="lazy"><figcaption data-i18n="terr.c3">Pranzo all'aperto</figcaption></figure>
-      <figure class="wide" data-lb-src="img/terrazza-notte.webp"><img src="img/terrazza-notte.webp" alt="Terrazza illuminata di sera" loading="lazy"><figcaption data-i18n="terr.c4">Le serate d'estate</figcaption></figure>
+      <figure data-lb-src="terrazza-1.webp"><img src="terrazza-1.webp" alt="Terrazza con tavolino e vista su Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c1">Colazione vista mare</figcaption></figure>
+      <figure data-lb-src="terrazza-tramonto.webp"><img src="terrazza-tramonto.webp" alt="Terrazza al tramonto" loading="lazy"><figcaption data-i18n="terr.c2">Al tramonto</figcaption></figure>
+      <figure data-lb-src="terrazza-2.webp"><img src="terrazza-2.webp" alt="Area pranzo all'aperto con ombrellone" loading="lazy"><figcaption data-i18n="terr.c3">Pranzo all'aperto</figcaption></figure>
+      <figure class="wide" data-lb-src="terrazza-notte.webp"><img src="terrazza-notte.webp" alt="Terrazza illuminata di sera" loading="lazy"><figcaption data-i18n="terr.c4">Le serate d'estate</figcaption></figure>
     </div>
     <ul class="terr-feat">
       <li data-i18n="terr.f1">☀️ Solarium con lettini</li><li data-i18n="terr.f2">⛱️ Zona pranzo ombreggiata</li><li data-i18n="terr.f3">🌅 Vista su golfo e Monte Pellegrino</li><li data-i18n="terr.f4">✨ Illuminazione serale</li>
@@ -461,6 +466,7 @@ footer .legal a{color:#b9cfd8}
             <label>Email<input name="email" type="email" autocomplete="email" required></label>
             <label><span data-i18n="f.phone">Telefono</span><input name="phone" type="tel" autocomplete="tel"></label>
           </div>
+          <label class="reqonly"><span data-i18n="f.dates">Date che ti interessano (es. dal 12 al 16 agosto)</span><input name="dates" autocomplete="off"></label>
           <label><span data-i18n="f.notes">Note (orario di arrivo, richieste…)</span><textarea name="notes"></textarea></label>
           <div class="msg" id="msg"></div>
           <div class="actions">
@@ -480,7 +486,7 @@ footer .legal a{color:#b9cfd8}
 
 <section id="mondello" style="padding:0">
   <div class="band">
-    <img src="img/mondello-aerea.webp" alt="Veduta aerea della spiaggia di Mondello al tramonto" loading="lazy">
+    <img src="mondello-aerea.webp" alt="Veduta aerea della spiaggia di Mondello al tramonto" loading="lazy">
     <div class="wrap">
       <span class="eyebrow" style="color:#ffcf88" data-i18n="mo.eyebrow">La zona</span>
       <h2 data-i18n="mo.title">Mondello, la spiaggia di Palermo</h2>
@@ -489,9 +495,9 @@ footer .legal a{color:#b9cfd8}
   </div>
   <div class="wrap" style="padding-bottom:96px">
     <div class="places">
-      <div class="place reveal" data-lb-src="img/mondello-lido.webp"><img src="img/mondello-lido.webp" alt="Lido con ombrelloni sulla spiaggia di Mondello" loading="lazy"><div><span data-i18n="mo.p1t">A 50 metri</span><b data-i18n="mo.p1">La spiaggia</b><p data-i18n="mo.p1d">Lidi attrezzati e spiaggia libera, acqua bassa e cristallina: ci arrivi a piedi in pochi minuti.</p></div></div>
-      <div class="place reveal" data-lb-src="img/mondello-charleston.webp"><img src="img/mondello-charleston.webp" alt="Antico stabilimento balneare in stile Liberty sul mare di Mondello" loading="lazy"><div><span data-i18n="mo.p2t">Icona Liberty</span><b data-i18n="mo.p2">L'Antico Stabilimento</b><p data-i18n="mo.p2d">Il palazzo Liberty su palafitte, simbolo di Mondello, da ammirare durante una passeggiata sul lungomare.</p></div></div>
-      <div class="place reveal" data-lb-src="img/capo-gallo.webp"><img src="img/capo-gallo.webp" alt="Riserva naturale di Capo Gallo" loading="lazy"><div><span data-i18n="mo.p3t">Natura</span><b data-i18n="mo.p3">Riserva di Capo Gallo</b><p data-i18n="mo.p3d">Sentieri a picco sul mare, calette e il faro: perfetta per trekking e snorkeling.</p></div></div>
+      <div class="place reveal" data-lb-src="mondello-lido.webp"><img src="mondello-lido.webp" alt="Lido con ombrelloni sulla spiaggia di Mondello" loading="lazy"><div><span data-i18n="mo.p1t">A 50 metri</span><b data-i18n="mo.p1">La spiaggia</b><p data-i18n="mo.p1d">Lidi attrezzati e spiaggia libera, acqua bassa e cristallina: ci arrivi a piedi in pochi minuti.</p></div></div>
+      <div class="place reveal" data-lb-src="mondello-charleston.webp"><img src="mondello-charleston.webp" alt="Antico stabilimento balneare in stile Liberty sul mare di Mondello" loading="lazy"><div><span data-i18n="mo.p2t">Icona Liberty</span><b data-i18n="mo.p2">L'Antico Stabilimento</b><p data-i18n="mo.p2d">Il palazzo Liberty su palafitte, simbolo di Mondello, da ammirare durante una passeggiata sul lungomare.</p></div></div>
+      <div class="place reveal" data-lb-src="capo-gallo.webp"><img src="capo-gallo.webp" alt="Riserva naturale di Capo Gallo" loading="lazy"><div><span data-i18n="mo.p3t">Natura</span><b data-i18n="mo.p3">Riserva di Capo Gallo</b><p data-i18n="mo.p3d">Sentieri a picco sul mare, calette e il faro: perfetta per trekking e snorkeling.</p></div></div>
     </div>
     <div class="golfo">
       <span class="eyebrow" data-i18n="gal.eyebrow">Mondello in immagini</span>
@@ -510,7 +516,7 @@ footer .legal a{color:#b9cfd8}
           <li><span data-i18n="mo.d5">Aeroporto Falcone-Borsellino</span><b>21 km</b></li>
         </ul>
       </div>
-      <a class="map reveal maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Elpide+1,+90151+Palermo" target="_blank" rel="noopener"><img src="img/golfo-mondello.webp" alt="Il golfo di Mondello" loading="lazy"><span>📍 Via Elpide 1 · Google Maps ↗</span></a>
+      <a class="map reveal maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Elpide+1,+90151+Palermo" target="_blank" rel="noopener"><img src="golfo-mondello.webp" alt="Il golfo di Mondello" loading="lazy"><span>📍 Via Elpide 1 · Google Maps ↗</span></a>
     </div>
   </div>
 </section>
@@ -1507,6 +1513,11 @@ const T = {
 let LANG = "it";
 const t = (k, v = {}) => (T[LANG][k] ?? T.it[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
 
+/* ---- Modalità SOLO RICHIESTE (calendario e pagamento disattivati). Per riattivarli: REQUEST_ONLY = false ---- */
+const REQUEST_ONLY = true; document.documentElement.classList.add("req");
+const REQ_T = {"it": {"bk.title": "Richiedi disponibilità", "bk.lead": "Scegli la camera, scrivici le date che ti interessano e invia la richiesta su WhatsApp o via email: ti rispondiamo di persona con disponibilità e prezzo.", "bk.w2": "Risposta diretta", "bk.w2d": "Ti rispondiamo noi, senza intermediari", "f.dates": "Date che ti interessano (es. dal 12 al 16 agosto)", "f.or": "Invia la richiesta senza impegno", "msg.dates": "Date", "cta.dates": "Richiedi disponibilità"}, "en": {"bk.title": "Check availability", "bk.lead": "Choose the room, tell us the dates you have in mind and send your request on WhatsApp or by email: we reply personally with availability and price.", "bk.w2": "Direct reply", "bk.w2d": "You hear from us, no middlemen", "f.dates": "Dates you have in mind (e.g. 12–16 August)", "f.or": "Send your request, no commitment", "msg.dates": "Dates", "cta.dates": "Check availability"}, "es": {"bk.title": "Consulta disponibilidad", "bk.lead": "Elige la habitación, dinos las fechas que te interesan y envía la solicitud por WhatsApp o por correo: te respondemos personalmente con disponibilidad y precio.", "bk.w2": "Respuesta directa", "bk.w2d": "Te respondemos nosotros, sin intermediarios", "f.dates": "Fechas que te interesan (p. ej. 12–16 de agosto)", "f.or": "Envía tu solicitud sin compromiso", "msg.dates": "Fechas", "cta.dates": "Consultar disponibilidad"}, "de": {"bk.title": "Verfügbarkeit anfragen", "bk.lead": "Wählen Sie das Zimmer, nennen Sie uns Ihre Wunschdaten und senden Sie die Anfrage per WhatsApp oder E-Mail: Wir antworten persönlich mit Verfügbarkeit und Preis.", "bk.w2": "Direkte Antwort", "bk.w2d": "Sie hören von uns, ohne Zwischenhändler", "f.dates": "Gewünschte Reisedaten (z. B. 12.–16. August)", "f.or": "Anfrage unverbindlich senden", "msg.dates": "Reisedaten", "cta.dates": "Verfügbarkeit anfragen"}, "fr": {"bk.title": "Demander la disponibilité", "bk.lead": "Choisissez la chambre, indiquez-nous vos dates et envoyez votre demande par WhatsApp ou par e-mail : nous vous répondons personnellement avec disponibilités et tarif.", "bk.w2": "Réponse directe", "bk.w2d": "Vous échangez avec nous, sans intermédiaire", "f.dates": "Dates souhaitées (ex. du 12 au 16 août)", "f.or": "Envoyez votre demande sans engagement", "msg.dates": "Dates", "cta.dates": "Demander la disponibilité"}, "ru": {"bk.title": "Запросить наличие мест", "bk.lead": "Выберите номер, укажите нужные даты и отправьте запрос в WhatsApp или по e-mail: мы лично ответим о наличии и цене.", "bk.w2": "Прямой ответ", "bk.w2d": "Вы общаетесь с нами, без посредников", "f.dates": "Нужные даты (например, 12–16 августа)", "f.or": "Отправьте запрос без обязательств", "msg.dates": "Даты", "cta.dates": "Запросить наличие"}, "nl": {"bk.title": "Beschikbaarheid aanvragen", "bk.lead": "Kies de kamer, geef de gewenste data door en stuur je aanvraag via WhatsApp of e-mail: wij antwoorden persoonlijk met beschikbaarheid en prijs.", "bk.w2": "Direct antwoord", "bk.w2d": "Je hoort van ons, zonder tussenpersonen", "f.dates": "Gewenste data (bijv. 12–16 augustus)", "f.or": "Verstuur je aanvraag vrijblijvend", "msg.dates": "Data", "cta.dates": "Beschikbaarheid aanvragen"}, "pl": {"bk.title": "Zapytaj o dostępność", "bk.lead": "Wybierz pokój, podaj interesujące Cię terminy i wyślij zapytanie przez WhatsApp lub e-mail: odpowiemy osobiście, podając dostępność i cenę.", "bk.w2": "Bezpośrednia odpowiedź", "bk.w2d": "Odpowiadamy my, bez pośredników", "f.dates": "Interesujące terminy (np. 12–16 sierpnia)", "f.or": "Wyślij zapytanie bez zobowiązań", "msg.dates": "Terminy", "cta.dates": "Zapytaj o dostępność"}, "pt": {"bk.title": "Pedir disponibilidade", "bk.lead": "Escolha o quarto, indique as datas que lhe interessam e envie o pedido por WhatsApp ou e-mail: respondemos pessoalmente com disponibilidade e preço.", "bk.w2": "Resposta direta", "bk.w2d": "Fala connosco, sem intermediários", "f.dates": "Datas pretendidas (ex. 12 a 16 de agosto)", "f.or": "Envie o pedido sem compromisso", "msg.dates": "Datas", "cta.dates": "Pedir disponibilidade"}, "sv": {"bk.title": "Fråga om tillgänglighet", "bk.lead": "Välj rum, berätta vilka datum du är intresserad av och skicka din förfrågan via WhatsApp eller e-post: vi svarar personligen med tillgänglighet och pris.", "bk.w2": "Direkt svar", "bk.w2d": "Du pratar med oss, utan mellanhänder", "f.dates": "Önskade datum (t.ex. 12–16 augusti)", "f.or": "Skicka din förfrågan utan förbindelse", "msg.dates": "Datum", "cta.dates": "Fråga om tillgänglighet"}};
+if (REQUEST_ONLY) for (const l in REQ_T) if (T[l]) Object.assign(T[l], REQ_T[l]);
+
 /* ---------------- camere ---------------- */
 const ROOMS = {
   "camera-verde": {
@@ -1558,9 +1569,9 @@ const GOLFO = [
 ];
 function renderGolfo() {
   document.getElementById("gal").innerHTML = GOLFO.map(([img, cls, cap]) =>
-    `<figure class="${cls}" data-lb-src="img/${img}.webp"><img src="img/${img}.webp" alt="${cap[LANG] || cap.it}" loading="lazy"><figcaption>${cap[LANG] || cap.it}</figcaption></figure>`).join("");
+    `<figure class="${cls}" data-lb-src="${img}.webp"><img src="${img}.webp" alt="${cap[LANG] || cap.it}" loading="lazy"><figcaption>${cap[LANG] || cap.it}</figcaption></figure>`).join("");
 }
-const ALL_PHOTOS = ["hero","terrazza-1","terrazza-2","terrazza-3","terrazza-4","terrazza-tramonto","terrazza-notte","vista","vista-strada","aperitivo","verde-1","verde-2","verde-3","verde-4","verde-bagno","blu-1","blu-2","blu-3","blu-4","blu-bagno","cucina-1","cucina-2","cucina-3","soggiorno","balcone-1","balcone-2","balcone-3","bagno-doccia","dettaglio-bagno","maioliche","scala","esterno"].map(n => `img/${n}.webp`);
+const ALL_PHOTOS = ["hero","terrazza-1","terrazza-2","terrazza-3","terrazza-4","terrazza-tramonto","terrazza-notte","vista","vista-strada","aperitivo","verde-1","verde-2","verde-3","verde-4","verde-bagno","blu-1","blu-2","blu-3","blu-4","blu-bagno","cucina-1","cucina-2","cucina-3","soggiorno","balcone-1","balcone-2","balcone-3","bagno-doccia","dettaglio-bagno","maioliche","scala","esterno"].map(n => `${n}.webp`);
 
 /* Configurazione di riserva per l'anteprima (online arriva da /api/availability) */
 const FALLBACK = {
@@ -1613,8 +1624,8 @@ function renderRooms() {
     const L = r[LANG], from = Math.min(...Object.values(u.prices));
     return `<article class="room ${i % 2 ? "flip" : ""} reveal in" id="${u.id}">
       <div class="room-gal">
-        <div class="room-main" data-room="${u.id}"><img src="img/${r.photos[0]}.webp" alt="${unitName(u)}" loading="lazy"></div>
-        <div class="thumbs">${r.photos.map((p, j) => `<button class="${j ? "" : "on"}" data-room="${u.id}" data-p="${p}" aria-label="Foto ${j + 1}"><img src="img/${p}.webp" alt="" loading="lazy"></button>`).join("")}</div>
+        <div class="room-main" data-room="${u.id}"><img src="${r.photos[0]}.webp" alt="${unitName(u)}" loading="lazy"></div>
+        <div class="thumbs">${r.photos.map((p, j) => `<button class="${j ? "" : "on"}" data-room="${u.id}" data-p="${p}" aria-label="Foto ${j + 1}"><img src="${p}.webp" alt="" loading="lazy"></button>`).join("")}</div>
       </div>
       <div>
         <span class="tag"><i style="background:${r.color}"></i>${L.tag}</span>
@@ -1629,12 +1640,12 @@ function renderRooms() {
   }).join("");
   document.querySelectorAll(".thumbs button").forEach(b => b.onclick = () => {
     const main = document.querySelector(`.room-main[data-room="${b.dataset.room}"] img`);
-    main.style.opacity = 0; setTimeout(() => { main.src = `img/${b.dataset.p}.webp`; main.style.opacity = 1; }, 180);
+    main.style.opacity = 0; setTimeout(() => { main.src = `${b.dataset.p}.webp`; main.style.opacity = 1; }, 180);
     b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   });
   document.querySelectorAll(".room-main").forEach(m => m.onclick = () => {
     const r = ROOMS[m.dataset.room]; const cur = m.querySelector("img").getAttribute("src");
-    openLB(r.photos.map(p => `img/${p}.webp`), cur);
+    openLB(r.photos.map(p => `${p}.webp`), cur);
   });
   document.querySelectorAll("[data-pick]").forEach(a => a.onclick = () => selectUnit(a.dataset.pick));
   const minP = Math.min(...CFG.units.flatMap(u => Object.values(u.prices)));
@@ -1642,7 +1653,7 @@ function renderRooms() {
 }
 function renderSpaces() {
   document.getElementById("strip").innerHTML = SPACES.map(([img, txt]) =>
-    `<figure data-lb-src="img/${img}.webp"><img src="img/${img}.webp" alt="${txt[LANG][0]}" loading="lazy"><figcaption><b>${txt[LANG][0]}</b><span>${txt[LANG][1]}</span></figcaption></figure>`).join("");
+    `<figure data-lb-src="${img}.webp"><img src="${img}.webp" alt="${txt[LANG][0]}" loading="lazy"><figcaption><b>${txt[LANG][0]}</b><span>${txt[LANG][1]}</span></figcaption></figure>`).join("");
   bindLB();
 }
 
@@ -1685,6 +1696,7 @@ function monthHTML(y, m) {
   return h + "</div></div>";
 }
 function render() {
+  if (REQUEST_ONLY) { ["waBtn","mailBtn"].forEach(id => document.getElementById(id).disabled = false); return; }
   const [y, m] = state.month;
   document.getElementById("months").innerHTML = monthHTML(y, m) + monthHTML(m === 11 ? y + 1 : y, (m + 1) % 12);
   document.querySelectorAll(".day[data-d]").forEach(b => b.onclick = () => pick(b.dataset.d));
@@ -1718,6 +1730,11 @@ function pick(d) {
 function showMsg(x, kind = "err") { const m = document.getElementById("msg"); m.textContent = x; m.className = "msg" + (x ? " show " + kind : ""); }
 const formData = () => Object.fromEntries(new FormData(document.getElementById("form")));
 function requestText(f) {
+  if (REQUEST_ONLY) {
+    const u0 = unit();
+    return `${t("msg.hello", { u: unitName(u0) })}\n${t("msg.dates")}: ${f.dates || "—"}\n${t("msg.guests")}: ${f.guests}\n${t("msg.name")}: ${f.name}` +
+      (f.phone ? `\n${t("msg.phone")}: ${f.phone}` : "") + (f.email ? `\nEmail: ${f.email}` : "") + (f.notes ? `\n${t("msg.notes")}: ${f.notes}` : "");
+  }
   const u = unit(), q = quote(u, state.start, state.end);
   return `${t("msg.hello", { u: unitName(u) })}\n${t("msg.in")}: ${nice(state.start)}\n${t("msg.out")}: ${nice(state.end)} (${q.nights} ${t("bk.nights")})\n${t("msg.guests")}: ${f.guests}\n${t("msg.price")}: ${eur(q.total)}\n${t("msg.name")}: ${f.name}` +
     (f.phone ? `\n${t("msg.phone")}: ${f.phone}` : "") + (f.email ? `\nEmail: ${f.email}` : "") + (f.notes ? `\n${t("msg.notes")}: ${f.notes}` : "");
@@ -1794,11 +1811,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.
   document.getElementById("footMail").href = "mailto:" + CONTATTI.email;
   document.getElementById("footWa").href = "https://wa.me/" + CONTATTI.whatsapp;
   try {
-    if (location.protocol === "file:") throw 0;
+    if (REQUEST_ONLY || location.protocol === "file:") throw 0;
     const r = await fetch("/api/availability"); if (!r.ok) throw 0;
     const data = await r.json(); if (!data.busy) throw 0;
     CFG = data; BUSY = data.busy;
-  } catch { DEMO = true; BUSY = demoBusy(); document.getElementById("demoNote").hidden = false; }
+  } catch { DEMO = true; BUSY = demoBusy(); if (!REQUEST_ONLY) document.getElementById("demoNote").hidden = false; }
   state.unit = CFG.units[0].id;
   let saved = null; try { saved = localStorage.getItem("lang"); } catch {}
   const nav = (navigator.language || "it").slice(0, 2);
