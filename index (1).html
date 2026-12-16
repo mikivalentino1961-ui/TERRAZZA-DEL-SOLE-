@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+.req .cal-box,.req .dates,.req #rows,.req #payBtn,.req .secure,.req .demo,.req #unitTitle{display:none!important}
+.req .book{grid-template-columns:minmax(0,600px)}
+.req .side{position:static}
+</style>
+</head><body>
+<title>La Terrazza del Sole di Mondello</title>
+<meta name="description" content="Camere con balcone vista mare e terrazza panoramica su Monte Pellegrino, a 50 metri dalla spiaggia di Mondello (Palermo). Prenota direttamente al miglior prezzo.">
+<meta property="og:title" content="La Terrazza del Sole di Mondello">
+<meta property="og:description" content="Terrazza panoramica sul golfo di Mondello, a 50 m dalla spiaggia. Prenota diretto.">
+<meta property="og:image" content="hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0d5b7a; --sea-deep:#08394d; --sea-ink:#062a39; --sky:#e7f3f7; --sun:#f4b740; --terra:#c4613a; --terra-d:#a94f2c;
+  --sand:#faf6ef; --sand-2:#f3ecdf; --ink:#1c272c; --muted:#5a6870; --line:#e5dccd; --white:#fff;
+  --ok:#2f7d5b; --busy:#efe8de; --r:18px; --shadow:0 18px 40px -20px rgba(8,57,77,.35);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);color:var(--ink);background:var(--sand);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;color:var(--sea-deep);letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+h3{font-size:2rem}
+a{color:var(--sea)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:96px 0}
+.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:14px;display:block}
+.lead{color:var(--muted);max-width:640px;font-size:1.08rem;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 24px;font:600 .95rem var(--sans);cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,opacity .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--terra);color:#fff;box-shadow:0 8px 20px -8px rgba(196,97,58,.7)}
+.btn-primary:hover{background:var(--terra-d)}
+.btn-sea{background:var(--sea);color:#fff}
+.btn-light{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+.btn-ghost{background:#fff;color:var(--sea-deep);border:1px solid var(--line)}
+.btn-wa{background:#1f9d55;color:#fff}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- welcome ---------- */
+.welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;color:#fff;overflow:auto;transition:opacity .7s ease,visibility .7s}
+.w-rating{margin:38px auto 8px;width:fit-content;text-align:left}@media(max-width:520px){.w-rating{margin-top:20px;padding:8px 18px 8px 8px}.w-rating b{font-size:1.5rem}}
+.welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome>img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;animation:kbw 24s ease-out forwards}
+@keyframes kbw{from{transform:scale(1.12)}to{transform:scale(1)}}
+.welcome::before{content:"";position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse 70% 60% at center,rgba(6,42,57,.42) 0%,rgba(6,42,57,.12) 70%),linear-gradient(180deg,rgba(6,42,57,.25) 0%,rgba(6,42,57,0) 30%,rgba(6,42,57,0) 65%,rgba(6,42,57,.5) 100%)}
+.w-in{position:relative;z-index:2;text-align:center;padding:40px 20px;max-width:900px;width:100%}
+.w-logo{margin:0 auto 14px;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.3))}
+.welcome h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45);font-size:clamp(2.6rem,7.5vw,5.6rem);line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.welcome h1 span{display:block;font-style:italic;font-weight:500;color:#ffe2a3;font-size:.55em;margin-top:8px}
+.w-hello{font-size:1.05rem;letter-spacing:.24em;text-transform:uppercase;margin:26px 0 22px;min-height:1.6em;opacity:.95;transition:opacity .4s}
+.w-langs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:820px;margin:0 auto}
+.w-langs button{background:rgba(6,42,57,.38);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:14px;padding:14px 8px;cursor:pointer;font:600 1rem var(--sans);transition:background .2s,transform .2s,border-color .2s;display:flex;flex-direction:column;align-items:center;gap:2px}
+.w-langs button small{font-weight:500;font-size:.68rem;letter-spacing:.14em;opacity:.75}
+.w-langs button:hover,.w-langs button:focus-visible{background:#fff;color:var(--sea-deep);transform:translateY(-2px);outline:none}
+.w-langs button.cur{border-color:#ffe2a3;box-shadow:0 0 0 1px #ffe2a3 inset}
+.w-foot{margin-top:28px;font-size:.82rem;opacity:.8;letter-spacing:.06em}
+@media(max-width:760px){.w-langs{grid-template-columns:repeat(2,1fr)}.w-langs button{padding:12px 8px}}
+@media (prefers-reduced-motion:reduce){.welcome>img{animation:none}}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(250,246,239,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.35rem;color:#fff;text-decoration:none;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;opacity:.85;margin-top:3px}
+header.solid .logo{color:var(--sea-deep)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;color:#fff;font-weight:500;font-size:.93rem;opacity:.92}
+header.solid .nav ul a{color:var(--ink)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 12px;color:#fff;background:none;font:600 .8rem var(--sans);cursor:pointer}
+header.solid .lang{border-color:var(--line);color:var(--ink)}
+.lang:hover{background:rgba(255,255,255,.15)}
+.nav .btn{padding:10px 20px}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:520px){.nav .btn{display:none}.logo{font-size:1.1rem}.logo small{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden;background:var(--sea-deep)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.04);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero video.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,57,.5) 0%,rgba(6,42,57,0) 22%,rgba(6,42,57,.05) 40%,rgba(6,42,57,.8) 100%),linear-gradient(90deg,rgba(6,42,57,.55) 0%,rgba(6,42,57,.15) 55%,rgba(6,42,57,0) 80%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.hero .eyebrow{color:#fff;opacity:.9}
+.hero h1{color:#fff;font-size:clamp(3rem,8vw,6.2rem);max-width:900px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1 em{font-style:italic;font-weight:500;color:#ffe2a3}
+.hero p{font-size:1.15rem;max-width:560px;margin:18px 0 28px;opacity:.95}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.rating{display:inline-flex;align-items:center;gap:12px;margin-top:30px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);padding:8px 16px 8px 8px;border-radius:999px;font-size:.88rem}
+.rating b{background:#003b95;color:#fff;border-radius:8px 8px 8px 0;padding:6px 9px;font-size:1rem}
+.rating span strong{display:block;font-size:.95rem}
+.rating.big{margin:0 0 28px;padding:10px 24px 10px 10px;gap:16px;background:#fff;color:#0b2a3a;border:0;box-shadow:0 8px 28px rgba(0,0,0,.28);font-size:1.02rem;text-decoration:none}.rating.big b{font-size:1.9rem;padding:10px 14px;border-radius:12px 12px 12px 0}.rating.big span strong{font-size:1.15rem}.rating.big span span{color:#44606d}
+
+.scroll-cue{position:absolute;right:24px;bottom:28px;z-index:2;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.75}
+@media(max-width:700px){.scroll-cue{display:none}}
+
+/* ---------- intro ---------- */
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.stat{border-top:2px solid var(--sea);padding-top:12px}
+.stat b{font-family:var(--serif);font-size:2.6rem;color:var(--sea-deep);line-height:1;display:block}
+.stat span{font-size:.85rem;color:var(--muted)}
+.intro-img{position:relative}
+.intro-img img{border-radius:var(--r);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%}
+.intro-img img.small{position:absolute;width:48%;aspect-ratio:1;left:-14%;bottom:-8%;border:6px solid var(--sand)}
+.signature{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--terra);margin-top:22px}
+@media(max-width:900px){.intro{grid-template-columns:1fr;gap:48px}.intro-img img.small{left:auto;right:-4%;width:42%}}
+
+/* ---------- terrace mosaic ---------- */
+#terrazza{background:var(--sea-ink);color:#d9e8ee}
+#terrazza h2{color:#fff}
+#terrazza .lead{color:#b8d0da}
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px;margin-top:44px}
+.mosaic figure{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.mosaic figure:hover img{transform:scale(1.05)}
+.mosaic figcaption{position:absolute;left:14px;bottom:12px;font-size:.8rem;font-weight:500;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);padding:4px 12px;border-radius:999px}
+.mosaic figure.wide{grid-column:span 2}
+.terr-feat{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.terr-feat li{list-style:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 14px;font-size:.86rem}
+@media(max-width:820px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mosaic figure{aspect-ratio:4/3}.mosaic figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}.mosaic figure.wide{grid-column:span 2}}
+
+/* ---------- rooms ---------- */
+.room{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-top:64px}
+.room.flip{grid-template-columns:1fr 1.25fr}
+.room.flip .room-gal{order:2}
+.room-main{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow);cursor:zoom-in;background:var(--sand-2)}
+.room-main img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.thumbs button{border:0;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;opacity:.6;transition:opacity .2s;outline-offset:2px}
+.thumbs button.on,.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.room .tag{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.room .tag i{width:14px;height:14px;border-radius:50%}
+.room h3{font-size:clamp(2.4rem,4vw,3.2rem);margin:8px 0 12px}
+.room p{color:var(--muted)}
+.amen{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:22px 0 26px;list-style:none}
+.amen li{display:flex;gap:10px;align-items:center;font-size:.92rem}
+.amen svg{flex:none;color:var(--sea)}
+.pricebox{margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 30px;max-width:640px;box-shadow:0 10px 30px rgba(11,42,58,.06)}
+.pricebox h3{margin:0 0 6px;font-family:var(--serif);font-size:1.6rem}.pricebox p{margin:0 0 18px;color:var(--muted)}
+.pr-head,.pr-row{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pr-head{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pr-row b{font-family:var(--serif);font-size:1.3rem}.pr-old{color:var(--muted);text-decoration:line-through}
+.pricebox small{display:block;margin-top:14px;color:var(--muted)}
+@media(max-width:520px){.pricebox{padding:22px 18px}.pr-head,.pr-row{grid-template-columns:1.5fr 1fr 1fr;gap:6px;font-size:.92rem}}
+.room-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--line)}
+.from{font-size:.9rem;color:var(--muted)}.from b{font-family:var(--serif);font-size:2rem;color:var(--ink);font-weight:600}
+@media(max-width:900px){.room,.room.flip{grid-template-columns:1fr;gap:28px}.room.flip .room-gal{order:0}}
+
+/* ---------- shared spaces strip ---------- */
+#spazi{background:var(--sand-2);padding-bottom:60px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 0 18px;scrollbar-width:thin}
+.strip figure{scroll-snap-align:start;cursor:zoom-in}
+.strip img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.strip figcaption{font-size:.9rem;margin-top:10px}
+.strip figcaption b{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--sea-deep)}
+.strip figcaption span{color:var(--muted)}
+@media(max-width:700px){.strip{grid-auto-columns:78%}}
+
+/* ---------- reviews ---------- */
+#recensioni{background:linear-gradient(180deg,var(--sea) 0%,var(--sea-deep) 100%);color:#e6f1f5}
+.rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+#recensioni h2{color:#fff;max-width:560px}
+.score{display:flex;align-items:center;gap:16px}
+.score b{font-family:var(--serif);font-size:4.5rem;line-height:1;color:#fff}
+.score span{font-size:.9rem;opacity:.85}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.quote{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:28px}
+.quote p{font-family:var(--serif);font-size:1.3rem;line-height:1.35;color:#fff}
+.quote small{display:block;margin-top:16px;font-size:.8rem;opacity:.75;letter-spacing:.04em}
+.stars{color:var(--sun);letter-spacing:2px;margin-bottom:10px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+
+/* ---------- booking ---------- */
+#prenota{background:#fff}
+.demo{background:#fff6e0;border:1px solid #f1d590;color:#7a5a12;padding:10px 14px;border-radius:10px;font-size:.88rem;margin:22px 0 0}
+.tabs{display:inline-flex;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:4px;margin:28px 0 22px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 20px;border-radius:999px;font:600 .92rem var(--sans);color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button i{width:10px;height:10px;border-radius:50%}
+.tabs button.on{background:var(--sea);color:#fff}
+.book{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+@media(max-width:960px){.book{grid-template-columns:1fr}}
+.cal-box{border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-head button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.15rem;color:var(--sea-deep)}
+.cal-head button:disabled{opacity:.3;cursor:default}
+.cal-head strong{font-family:var(--serif);font-size:1.5rem;color:var(--sea-deep)}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:620px){.months{grid-template-columns:1fr}.months .month:nth-child(2){display:none}}
+.month h4{text-align:center;font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--sea-deep);margin-bottom:10px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dow{font-size:.72rem;text-align:center;color:var(--muted);font-weight:600;padding-bottom:4px}
+.day{aspect-ratio:1;border:0;background:none;border-radius:8px;font:500 .9rem var(--sans);color:var(--ink);cursor:pointer;position:relative}
+.day:hover:not(:disabled):not(.start):not(.end){background:var(--sky)}
+.day:disabled{cursor:default}
+.day.past,.day.nogo{color:#c3c8ca}
+.day.busy{background:var(--busy);color:#a99a86;text-decoration:line-through}
+.day.today::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--terra)}
+.day.range{background:#d8ecf3;border-radius:0}
+.day.start,.day.end{background:var(--sea);color:#fff;text-decoration:none}
+.day.start{border-radius:8px 0 0 8px}.day.end{border-radius:0 8px 8px 0}.day.start.solo{border-radius:8px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hint{font-size:.9rem;color:var(--muted);margin-top:10px;min-height:1.4em}
+.side{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--sand);position:sticky;top:88px}
+@media(max-width:960px){.side{position:static}}
+.side h3{font-size:1.7rem;margin-bottom:14px}
+.dates{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:14px}
+.dates div{padding:10px 14px}.dates div+div{border-left:1px solid var(--line)}
+.dates small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.rows{font-size:.92rem;margin:6px 0 16px}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.rows .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:600;font-size:1.02rem}
+.rows .dep{color:var(--terra);font-weight:600}
+.note{font-size:.78rem;color:var(--muted);display:block}
+form{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:.78rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
+input,select,textarea{font:inherit;font-size:.94rem;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fd0df;border-color:var(--sea)}
+textarea{resize:vertical;min-height:64px}
+.actions{display:grid;gap:8px;margin-top:6px}
+.or{text-align:center;font-size:.78rem;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{font-size:.86rem;padding:10px 12px;border-radius:10px;display:none}
+.msg.show{display:block}.msg.err{background:#fbe7e3;color:#8f2f22}.msg.ok{background:#e3f3ea;color:#1f5f43}
+.secure{font-size:.76rem;color:var(--muted);text-align:center}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.why div{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.why b{color:var(--ink);display:block}
+.why svg{flex:none;color:var(--terra);margin-top:3px}
+@media(max-width:700px){.why{grid-template-columns:1fr}}
+
+/* ---------- mondello ---------- */
+.band{position:relative;height:70vh;min-height:420px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,42,57,0) 35%,rgba(6,42,57,.82))}
+.band .wrap{position:relative;z-index:2;padding-bottom:140px;width:100%}
+@media(max-width:900px){.band .wrap{padding-bottom:100px}}
+.band h2{color:#fff;max-width:760px}
+.band p{max-width:580px;margin-top:14px;font-size:1.08rem;opacity:.95}
+.places{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:-90px;position:relative;z-index:3}
+.place{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in}
+.place img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.place div{padding:18px 20px 22px}
+.place b{font-family:var(--serif);font-size:1.5rem;color:var(--sea-deep);display:block;line-height:1.1}
+.place span{font-size:.8rem;font-weight:600;color:var(--terra);letter-spacing:.06em;text-transform:uppercase}
+.place p{font-size:.92rem;color:var(--muted);margin-top:6px}
+@media(max-width:900px){.places{grid-template-columns:1fr;margin-top:-60px}}
+.where{display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:center;margin-top:80px}
+.dist{list-style:none;margin-top:22px;display:grid;gap:2px}
+.dist li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+.dist li b{font-weight:600;color:var(--sea-deep)}
+.map{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;background:var(--sky)}
+.maplink{position:relative;display:block;text-decoration:none}
+.maplink img{width:100%;height:100%;object-fit:cover}
+.maplink span{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--sea-deep);font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow)}
+@media(max-width:900px){.where{grid-template-columns:1fr}}
+
+.golfo{margin-top:90px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:36px}
+.gal figure{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;background:var(--sand-2)}
+.gal figure.big{grid-column:span 2;grid-row:span 2}
+.gal figure.wide{grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:.84rem;font-weight:500;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+@media(max-width:900px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal figure.big{grid-row:span 2}}
+@media(max-width:520px){.gal{grid-auto-rows:140px}}
+
+/* ---------- footer ---------- */
+footer{background:var(--sea-ink);color:#b9cfd8;padding:64px 0 100px;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-family:var(--serif);font-size:1.5rem;margin-bottom:10px;font-weight:600}
+footer a{color:#fff}
+footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:.78rem;color:#86a6b3}
+footer .legal a{color:#b9cfd8}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+
+/* ---------- mobile bar ---------- */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -10px 30px -18px rgba(0,0,0,.3);transform:translateY(100%);transition:transform .3s}
+.mbar.show{transform:none}
+.mbar small{display:block;color:var(--muted);font-size:.75rem}
+.mbar b{font-family:var(--serif);font-size:1.4rem}
+.mbar .btn{padding:11px 18px}
+@media(max-width:760px){.mbar{display:flex}}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(4,22,30,.96);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:84vh;border-radius:8px;object-fit:contain}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.lb .x{top:18px;right:18px}.lb .p{left:18px;top:50%;transform:translateY(-50%)}.lb .n{right:18px;top:50%;transform:translateY(-50%)}
+.lb .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#cfe0e6;font-size:.88rem}
+.all-photos{margin-top:30px}
+.toast{position:fixed;left:50%;top:86px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:14px 22px;border-radius:12px;box-shadow:var(--shadow);z-index:70;font-weight:500;max-width:90vw}
+</style>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <img src="benvenuto.webp" alt="Il golfo di Mondello visto dall'alto">
+  <div class="w-in">
+    <svg class="w-logo" width="54" height="54" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="8" fill="#f4b740"/><path d="M2 24q7.5-5 15 0t15 0v8H2z" fill="#fff"/></svg>
+    <h1 id="wTitle">La Terrazza del Sole<span>di Mondello</span></h1>
+    <div class="rating big w-rating"><b>9,7</b><span><strong data-i18n="hero.exc">Eccezionale</strong><span data-i18n="hero.reviews">66 recensioni su Booking.com</span></span></div>
+    <p class="w-hello" id="wHello">Benvenuti</p>
+    <div class="w-langs" id="wLangs"></div>
+    <p class="w-foot">Via Elpide 1 · Mondello, Palermo</p>
+  </div>
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="8" fill="#f4b740"/><path d="M2 24q7.5-5 15 0t15 0v8H2z" fill="currentColor" opacity=".9"/></svg>
+      <span>La Terrazza del Sole<small>di Mondello · Palermo</small></span>
+    </a>
+    <ul>
+      <li><a href="#terrazza" data-i18n="nav.terrace">La terrazza</a></li>
+      <li><a href="#camere" data-i18n="nav.rooms">Camere</a></li>
+      <li><a href="#recensioni" data-i18n="nav.reviews">Recensioni</a></li>
+      <li><a href="#mondello">Mondello</a></li>
+      <li><a href="#prenota" data-i18n="nav.avail">Disponibilità</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="lang" id="langBtn" aria-label="Lingua / Language"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="langCode">IT</span></button>
+      <a class="btn btn-primary" href="#prenota" data-i18n="cta.book">Prenota</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="hero.webp" alt="Terrazza panoramica con vista sul golfo di Mondello e Monte Pellegrino">
+  <!-- VIDEO DRONE: metti il file in public/video/drone.mp4 e partirà da solo al posto della foto -->
+  <video id="heroVideo" muted loop playsinline preload="none" poster="hero.webp" aria-hidden="true"></video>
+  <div class="wrap">
+    <a class="rating big" href="#recensioni"><b>9,7</b><span><strong data-i18n="hero.exc">Eccezionale</strong><span data-i18n="hero.reviews">66 recensioni su Booking.com</span></span></a>
+    <span class="eyebrow" data-i18n="hero.eyebrow">Via Elpide 1 · Mondello, Palermo</span>
+    <h1 data-i18n-html="hero.title">Il golfo di Mondello, <em>dalla tua terrazza</em></h1>
+    <p data-i18n="hero.sub">Camere eleganti con balcone vista mare e un solarium panoramico affacciato su Monte Pellegrino, a 50 metri dalla spiaggia.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#prenota" data-i18n="cta.check">Verifica disponibilità</a>
+      <a class="btn btn-light" href="#terrazza" data-i18n="cta.discover">Scopri la struttura</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">scroll ↓</div>
+</section>
+
+<section id="benvenuti">
+  <div class="wrap intro">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="intro.eyebrow">Benvenuti</span>
+      <h2 data-i18n="intro.title">Una casa sul mare, curata come la nostra</h2>
+      <p class="lead" data-i18n="intro.p1">La Terrazza del Sole è una piccola struttura appena ristrutturata nel cuore di Mondello: due camere matrimoniali con balcone vista mare, una cucina comune completamente attrezzata e una grande terrazza panoramica dove fare colazione al sole e brindare al tramonto.</p>
+      <p class="lead" data-i18n="intro.p2">Siamo Michele e Rosy, e ci piace accogliere i nostri ospiti come amici: consigli sulle spiagge più belle, sui ristoranti di pesce e sulle gite intorno a Palermo sono sempre inclusi.</p>
+      <div class="signature">Michele &amp; Rosy</div>
+      <div class="stats">
+        <div class="stat"><b>50 m</b><span data-i18n="intro.s1">dalla spiaggia di Mondello</span></div>
+        <div class="stat"><b>9,7</b><span data-i18n="intro.s2">valutazione degli ospiti</span></div>
+        <div class="stat"><b>2</b><span data-i18n="intro.s3">camere con balcone vista mare</span></div>
+      </div>
+    </div>
+    <div class="intro-img reveal">
+      <img src="vista.webp" alt="Vista su Monte Pellegrino e sul mare di Mondello" loading="lazy" data-lb>
+      <img class="small" src="aperitivo.webp" alt="Aperitivo in terrazza con vista mare" loading="lazy" data-lb>
+    </div>
+  </div>
+</section>
+
+<section id="terrazza">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="terr.eyebrow">Il cuore della casa</span>
+    <h2 data-i18n="terr.title">La terrazza panoramica</h2>
+    <p class="lead" data-i18n="terr.lead">Un solarium sul tetto con vista a 180° sul golfo: lettini per prendere il sole, tavoli all'ombra dell'ombrellone e, la sera, luci soffuse e il profilo di Monte Pellegrino che si accende al tramonto.</p>
+    <div class="mosaic reveal">
+      <figure data-lb-src="terrazza-1.webp"><img src="terrazza-1.webp" alt="Terrazza con tavolino e vista su Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c1">Colazione vista mare</figcaption></figure>
+      <figure data-lb-src="terrazza-tramonto.webp"><img src="terrazza-tramonto.webp" alt="Terrazza al tramonto" loading="lazy"><figcaption data-i18n="terr.c2">Al tramonto</figcaption></figure>
+      <figure data-lb-src="terrazza-2.webp"><img src="terrazza-2.webp" alt="Area pranzo all'aperto con ombrellone" loading="lazy"><figcaption data-i18n="terr.c3">Pranzo all'aperto</figcaption></figure>
+      <figure class="wide" data-lb-src="terrazza-notte.webp"><img src="terrazza-notte.webp" alt="Terrazza illuminata di sera" loading="lazy"><figcaption data-i18n="terr.c4">Le serate d'estate</figcaption></figure>
+    </div>
+    <ul class="terr-feat">
+      <li data-i18n="terr.f1">☀️ Solarium con lettini</li><li data-i18n="terr.f2">⛱️ Zona pranzo ombreggiata</li><li data-i18n="terr.f3">🌅 Vista su golfo e Monte Pellegrino</li><li data-i18n="terr.f4">✨ Illuminazione serale</li>
+    </ul>
+  </div>
+</section>
+
+<section id="camere">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="rooms.eyebrow">Le camere</span>
+    <h2 data-i18n="rooms.title">Due colori del Mediterraneo</h2>
+    <p class="lead" data-i18n="rooms.lead">Camere matrimoniali Deluxe con balcone e vista mare, arredate con gusto e pulite in modo impeccabile. Ognuna ha il suo bagno privato.</p>
+    <div id="roomsList"></div>
+    <div class="pricebox reveal in">
+      <h3 data-i18n="pr.title">Prezzi a notte, per camera</h3>
+      <p data-i18n="pr.sub">Prenotando direttamente con noi paghi il 20% in meno rispetto ai portali.</p>
+      <div class="pr-head"><span data-i18n="pr.period">Periodo</span><span data-i18n="pr.portal">Sui portali</span><span data-i18n="pr.direct">Con noi</span></div>
+      <div id="priceTable"></div>
+      <small data-i18n="pr.note">Prezzo per camera e per notte. Tassa di soggiorno esclusa.</small>
+    </div>
+  </div>
+</section>
+
+<section id="spazi">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="sp.eyebrow">Spazi da vivere</span>
+    <h2 data-i18n="sp.title">Cucina, balconi e angoli di relax</h2>
+    <div class="strip" id="strip"></div>
+    <button class="btn btn-ghost all-photos" id="allPhotos" data-i18n="sp.all">Guarda tutte le foto</button>
+  </div>
+</section>
+
+<section id="recensioni">
+  <div class="wrap">
+    <div class="rev-head">
+      <div>
+        <span class="eyebrow" style="color:#ffcf88" data-i18n="rev.eyebrow">Dicono di noi</span>
+        <h2 data-i18n="rev.title">Gli ospiti tornano a casa con il sole addosso</h2>
+      </div>
+      <div class="score"><b>9,7</b><span data-i18n-html="rev.score">Eccezionale<br>66 recensioni verificate<br>su Booking.com</span></div>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal"><div class="stars">★★★★★</div><p data-i18n="rev.q1">«L'appartamento è nuovo, rifinito nei minimi dettagli e con gusto. Pulizia impeccabile… il vero fiore all'occhiello è la splendida terrazza panoramica.»</p><small data-i18n="rev.src">Ospite verificato · Booking.com</small></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><p data-i18n="rev.q2">«Struttura accogliente e ben curata, gestita con grande disponibilità da Michele e Rosy. Gentilissimi davvero!! Camere pulite e una cucina super attrezzata.»</p><small data-i18n="rev.src">Ospite verificato · Booking.com</small></div>
+      <div class="quote reveal"><div class="stars">★★★★★</div><p data-i18n="rev.q3">«…elegante, arredato con gusto ed estremamente pulito. Molto accogliente il terrazzo che dà verso il mare.»</p><small>Carlo · Booking.com</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="prenota">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="bk.eyebrow">Prenotazione diretta</span>
+    <h2 data-i18n="bk.title">Scegli le tue date</h2>
+    <p class="lead" data-i18n="bk.lead">Seleziona arrivo e partenza sul calendario. Puoi confermare subito con un acconto online, oppure inviarci una richiesta senza impegno.</p>
+    <div class="why">
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b data-i18n="bk.w1">Miglior prezzo</b><span data-i18n="bk.w1d">Nessuna commissione dei portali</span></span></div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b data-i18n="bk.w2">Calendario aggiornato</b><span data-i18n="bk.w2d">Sincronizzato con Booking e Airbnb</span></span></div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b data-i18n="bk.w3">Contatto diretto</b><span data-i18n="bk.w3d">Parli con noi, non con un call center</span></span></div>
+    </div>
+    <div class="demo" id="demoNote" hidden data-i18n="bk.demo">Anteprima: le date occupate sono di esempio. Online, il calendario mostrerà quelle reali importate da Booking e Airbnb.</div>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+
+    <div class="book">
+      <div class="cal-box">
+        <div class="cal-head">
+          <button id="prev" aria-label="‹">‹</button>
+          <strong id="unitTitle"></strong>
+          <button id="next" aria-label="›">›</button>
+        </div>
+        <div class="months" id="months"></div>
+        <div class="legend">
+          <span><i style="background:#fff;border:1px solid var(--line)"></i><span data-i18n="bk.free">Libero</span></span>
+          <span><i style="background:var(--busy)"></i><span data-i18n="bk.busy">Occupato</span></span>
+          <span><i style="background:var(--sea)"></i><span data-i18n="bk.sel">Selezionato</span></span>
+        </div>
+        <p class="hint" id="hint"></p>
+      </div>
+
+      <aside class="side">
+        <h3 data-i18n="bk.stay">Il tuo soggiorno</h3>
+        <div class="dates">
+          <div><small data-i18n="bk.in">Arrivo</small><b id="inLbl">—</b></div>
+          <div><small data-i18n="bk.out">Partenza</small><b id="outLbl">—</b></div>
+        </div>
+        <div class="rows" id="rows"></div>
+        <form id="form" novalidate>
+          <div class="two">
+            <label><span data-i18n="f.name">Nome e cognome</span><input name="name" autocomplete="name" required></label>
+            <label><span data-i18n="f.guests">Ospiti</span><select name="guests" id="guests"></select></label>
+          </div>
+          <div class="two">
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label><span data-i18n="f.phone">Telefono</span><input name="phone" type="tel" autocomplete="tel"></label>
+          </div>
+          <label class="reqonly"><span data-i18n="f.dates">Date che ti interessano (es. dal 12 al 16 agosto)</span><input name="dates" autocomplete="off"></label>
+          <label><span data-i18n="f.notes">Note (orario di arrivo, richieste…)</span><textarea name="notes"></textarea></label>
+          <div class="msg" id="msg"></div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="payBtn" disabled></button>
+            <div class="or" data-i18n="f.or">oppure invia una richiesta senza impegno</div>
+            <div class="split">
+              <button type="button" class="btn btn-wa" id="waBtn" disabled>WhatsApp</button>
+              <button type="button" class="btn btn-ghost" id="mailBtn" disabled>Email</button>
+            </div>
+            <p class="secure" data-i18n="f.secure">Pagamento sicuro con Stripe · carta, Apple Pay, Google Pay</p>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="mondello" style="padding:0">
+  <div class="band">
+    <img src="mondello-aerea.webp" alt="Veduta aerea della spiaggia di Mondello al tramonto" loading="lazy">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#ffcf88" data-i18n="mo.eyebrow">La zona</span>
+      <h2 data-i18n="mo.title">Mondello, la spiaggia di Palermo</h2>
+      <p data-i18n="mo.lead">Sabbia bianca, acqua turchese e il borgo dei pescatori: Mondello è il posto perfetto per il mare d'estate e per scoprire Palermo tutto l'anno.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:96px">
+    <div class="places">
+      <div class="place reveal" data-lb-src="mondello-lido.webp"><img src="mondello-lido.webp" alt="Lido con ombrelloni sulla spiaggia di Mondello" loading="lazy"><div><span data-i18n="mo.p1t">A 50 metri</span><b data-i18n="mo.p1">La spiaggia</b><p data-i18n="mo.p1d">Lidi attrezzati e spiaggia libera, acqua bassa e cristallina: ci arrivi a piedi in pochi minuti.</p></div></div>
+      <div class="place reveal" data-lb-src="mondello-charleston.webp"><img src="mondello-charleston.webp" alt="Antico stabilimento balneare in stile Liberty sul mare di Mondello" loading="lazy"><div><span data-i18n="mo.p2t">Icona Liberty</span><b data-i18n="mo.p2">L'Antico Stabilimento</b><p data-i18n="mo.p2d">Il palazzo Liberty su palafitte, simbolo di Mondello, da ammirare durante una passeggiata sul lungomare.</p></div></div>
+      <div class="place reveal" data-lb-src="capo-gallo.webp"><img src="capo-gallo.webp" alt="Riserva naturale di Capo Gallo" loading="lazy"><div><span data-i18n="mo.p3t">Natura</span><b data-i18n="mo.p3">Riserva di Capo Gallo</b><p data-i18n="mo.p3d">Sentieri a picco sul mare, calette e il faro: perfetta per trekking e snorkeling.</p></div></div>
+    </div>
+    <div class="golfo">
+      <span class="eyebrow" data-i18n="gal.eyebrow">Mondello in immagini</span>
+      <h2 data-i18n="gal.title">Il golfo più bello di Palermo</h2>
+      <div class="gal" id="gal"></div>
+    </div>
+    <div class="where">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="mo.where">Dove siamo</span>
+        <h2 style="font-size:2.4rem">Via Elpide 1, 1° piano<br>90151 Mondello (PA)</h2>
+        <ul class="dist">
+          <li><span data-i18n="mo.d1">Spiaggia di Mondello</span><b>50 m</b></li>
+          <li><span data-i18n="mo.d2">Riserva di Capo Gallo</span><b data-i18n="mo.d2v">pochi minuti</b></li>
+          <li><span data-i18n="mo.d3">Cattedrale di Palermo</span><b>13 km</b></li>
+          <li><span data-i18n="mo.d4">Fontana Pretoria</span><b>13 km</b></li>
+          <li><span data-i18n="mo.d5">Aeroporto Falcone-Borsellino</span><b>21 km</b></li>
+        </ul>
+      </div>
+      <a class="map reveal maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Elpide+1,+90151+Palermo" target="_blank" rel="noopener"><img src="golfo-mondello.webp" alt="Il golfo di Mondello" loading="lazy"><span>📍 Via Elpide 1 · Google Maps ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<footer id="contatti">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>La Terrazza del Sole di Mondello</h4>
+        <p>Via Elpide 1, 1° piano · 90151 Mondello, Palermo (PA)</p>
+        <p style="margin-top:10px" data-i18n="ft.hosts">I vostri host: Michele &amp; Rosy</p>
+      </div>
+      <div>
+        <h4 data-i18n="ft.contacts">Contatti</h4>
+        <p><a id="footMail" href="#"></a><br><a id="footWa" href="#">WhatsApp</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="ft.also">Ci trovi anche su</h4>
+        <p><a href="https://www.booking.com/hotel/it/la-terrazza-del-sole-di-mondello.it.html" target="_blank" rel="noopener">Booking.com</a><br><a href="https://www.airbnb.it/rooms/1189008697244116043" target="_blank" rel="noopener">Airbnb · Camera Blu</a><br><a href="https://www.airbnb.it/rooms/1209164453336187707" target="_blank" rel="noopener">Airbnb · Camera Verde</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      CIN: IT082053C2AXT9TOXZ · <span data-i18n="ft.tax">Imposta di soggiorno esclusa, da versare all'arrivo.</span> · <a href="#">Privacy</a> · <a href="#cancellazione" id="polLink" data-i18n="ft.cancel">Condizioni di cancellazione</a><br><br>
+      <span data-i18n="ft.credits">Foto di Mondello da Wikimedia Commons:</span>
+      <a href="https://commons.wikimedia.org/wiki/File:Mondello_Beach_in_Spring.jpg" target="_blank" rel="noopener">Joefromthebay</a> (CC BY 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Mondello_palermo.jpg" target="_blank" rel="noopener">Dedda71</a> (CC BY 3.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Stabilimento_Balneare,_Mondello.jpg" target="_blank" rel="noopener">Archeologo</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Riserva_di_Capo_Gallo.jpg" target="_blank" rel="noopener">AlbertoL6</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Mondello-_Mare_e_cielo.jpg" target="_blank" rel="noopener">Pietro Columba</a> (CC BY 2.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Il_golfo_di_Mondello.jpg" target="_blank" rel="noopener">Andrea Calcagno</a> (CC BY-SA 2.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Mount_Pellegrino_from_the_northern_cliff_of_Mondello_Bay.jpg" target="_blank" rel="noopener">Joefromthebay</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Golfo_di_Mondello_visto_dalla_piazza_della_Sirenetta.JPG" target="_blank" rel="noopener">Giovanni Fasola</a> (CC BY-SA 3.0).
+      Unsplash: Henrique Ferreira, Meizhi Lang, Jeremy Daley, Mircea Solomiea.
+    </div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <div><small data-i18n="mb.from">Prenota diretto, da</small><b id="mbarPrice">€ —</b> <small style="display:inline" data-i18n="mb.night">/ notte</small></div>
+  <a class="btn btn-primary" href="#prenota" data-i18n="cta.dates">Scegli le date</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galleria">
+  <img id="lbImg" alt="">
+  <button class="x" aria-label="Chiudi">✕</button><button class="p" aria-label="Precedente">‹</button><button class="n" aria-label="Successiva">›</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<div class="pol" id="pol" role="dialog" aria-modal="true" aria-labelledby="polT"><div class="pol-box"><h3 id="polT" data-i18n="pol.title">Condizioni di cancellazione</h3><div data-i18n-html="pol.body"></div><button class="btn btn-sea" id="polX" data-i18n="pol.close">Chiudi</button></div></div>
+<script>
+/* ====================================================================
+   CONTATTI — da personalizzare
+   ==================================================================== */
+const CONTATTI = {
+  whatsapp: "393285620091",           // numero con prefisso internazionale, senza + né spazi
+  email: "mikivalentino1961@gmail.com",
+};
+
+/* ---------------- testi IT / EN ---------------- */
+const T = {
+  it: {
+    "nav.terrace":"La terrazza","nav.rooms":"Camere","nav.reviews":"Recensioni","nav.avail":"Disponibilità",
+    "cta.book":"Prenota","cta.check":"Verifica disponibilità","cta.discover":"Scopri la struttura","cta.dates":"Scegli le date",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo","hero.title":"Il golfo di Mondello, <em>dalla tua terrazza</em>",
+    "hero.sub":"Camere eleganti con balcone vista mare e un solarium panoramico affacciato su Monte Pellegrino, a 50 metri dalla spiaggia.",
+    "hero.exc":"Eccezionale","hero.reviews":"66 recensioni su Booking.com",
+    "intro.eyebrow":"Benvenuti","intro.title":"Una casa sul mare, curata come la nostra",
+    "intro.p1":"La Terrazza del Sole è una piccola struttura appena ristrutturata nel cuore di Mondello: due camere matrimoniali con balcone vista mare, una cucina comune completamente attrezzata e una grande terrazza panoramica dove fare colazione al sole e brindare al tramonto.",
+    "intro.p2":"Siamo Michele e Rosy, e ci piace accogliere i nostri ospiti come amici: consigli sulle spiagge più belle, sui ristoranti di pesce e sulle gite intorno a Palermo sono sempre inclusi.",
+    "intro.s1":"dalla spiaggia di Mondello","intro.s2":"valutazione degli ospiti","intro.s3":"camere con balcone vista mare",
+    "terr.eyebrow":"Il cuore della casa","terr.title":"La terrazza panoramica",
+    "terr.lead":"Un solarium sul tetto con vista sul golfo: lettini per prendere il sole, tavoli all'ombra dell'ombrellone e, la sera, luci soffuse e il profilo di Monte Pellegrino che si accende al tramonto.",
+    "terr.c1":"Colazione vista mare","terr.c2":"Al tramonto","terr.c3":"Pranzo all'aperto","terr.c4":"Le serate d'estate",
+    "terr.f1":"☀️ Solarium con lettini","terr.f2":"⛱️ Zona pranzo ombreggiata","terr.f3":"🌅 Vista su golfo e Monte Pellegrino","terr.f4":"✨ Illuminazione serale",
+    "rooms.eyebrow":"Le camere","rooms.title":"Due colori del Mediterraneo",
+    "rooms.lead":"Camere matrimoniali Deluxe con balcone e vista mare, arredate con gusto e pulite in modo impeccabile. Ognuna ha il suo bagno privato.",
+    "sp.eyebrow":"Spazi da vivere","sp.title":"Cucina, balconi e angoli di relax","sp.all":"Guarda tutte le foto",
+    "rev.eyebrow":"Dicono di noi","rev.title":"Gli ospiti tornano a casa con il sole addosso",
+    "rev.score":"Eccezionale<br>66 recensioni verificate<br>su Booking.com","rev.src":"Ospite verificato · Booking.com",
+    "bk.eyebrow":"Prenotazione diretta","bk.title":"Scegli le tue date",
+    "bk.lead":"Seleziona arrivo e partenza sul calendario. Puoi confermare subito con un acconto online, oppure inviarci una richiesta senza impegno.",
+    "bk.w1":"Miglior prezzo","bk.w1d":"Nessuna commissione dei portali","bk.w2":"Calendario aggiornato","bk.w2d":"Sincronizzato con Booking e Airbnb","bk.w3":"Contatto diretto","bk.w3d":"Parli con noi, non con un call center",
+    "bk.demo":"Anteprima: le date occupate sono di esempio. Online, il calendario mostrerà quelle reali importate da Booking e Airbnb.",
+    "bk.free":"Libero","bk.busy":"Occupato","bk.sel":"Selezionato","bk.stay":"Il tuo soggiorno","bk.in":"Arrivo","bk.out":"Partenza",
+    "bk.pick":"Seleziona le date per vedere il prezzo.","bk.h1":"Clicca sul giorno di arrivo.","bk.h2":"Ora scegli la partenza (minimo {n} notti).","bk.h3":"Perfetto! Completa i dati qui a fianco.",
+    "bk.night":"notte","bk.nights":"notti","bk.clean":"Pulizia finale","bk.total":"Totale","bk.dep":"Acconto online","bk.bal":"Saldo all'arrivo","bk.tax":"Imposta di soggiorno esclusa.",
+    "season.bassa":"Bassa stagione","season.media":"Media stagione","season.alta":"Alta stagione",
+    "f.name":"Nome e cognome","f.guests":"Ospiti","f.phone":"Telefono","f.notes":"Note (orario di arrivo, richieste…)","f.or":"oppure invia una richiesta senza impegno",
+    "f.secure":"Pagamento sicuro con Stripe · carta, Apple Pay, Google Pay","f.pay":"Paga l'acconto e conferma","f.payN":"Paga l'acconto di {x} e conferma",
+    "f.errName":"Inserisci il tuo nome.","f.errPay":"Per pagare servono nome ed email validi.","f.wait":"Attendi…",
+    "f.demoPay":"Anteprima: qui l'ospite verrebbe portato alla pagina di pagamento sicura di Stripe. Si attiva quando il sito è online.",
+    "f.fallback":". Puoi anche inviarci una richiesta su WhatsApp o via email.","f.ok":"Pagamento ricevuto, grazie! Riceverai a breve la conferma via email.",
+    "msg.hello":"Ciao Michele e Rosy! Vorrei prenotare la {u}.","msg.in":"Arrivo","msg.out":"Partenza","msg.guests":"Ospiti","msg.price":"Prezzo indicato sul sito","msg.name":"Nome","msg.phone":"Telefono","msg.notes":"Note","msg.subj":"Richiesta prenotazione",
+    "mo.eyebrow":"La zona","mo.title":"Mondello, la spiaggia di Palermo","mo.lead":"Sabbia bianca, acqua turchese e il borgo dei pescatori: Mondello è il posto perfetto per il mare d'estate e per scoprire Palermo tutto l'anno.",
+    "mo.p1t":"A 50 metri","mo.p1":"La spiaggia","mo.p1d":"Lidi attrezzati e spiaggia libera, acqua bassa e cristallina: ci arrivi a piedi in pochi minuti.",
+    "mo.p2t":"Icona Liberty","mo.p2":"L'Antico Stabilimento","mo.p2d":"Il palazzo Liberty su palafitte, simbolo di Mondello, da ammirare durante una passeggiata sul lungomare.",
+    "mo.p3t":"Natura","mo.p3":"Riserva di Capo Gallo","mo.p3d":"Sentieri a picco sul mare, calette e il faro: perfetta per trekking e snorkeling.",
+    "mo.where":"Dove siamo","mo.d1":"Spiaggia di Mondello","mo.d2":"Riserva di Capo Gallo","mo.d2v":"pochi minuti","mo.d3":"Cattedrale di Palermo","mo.d4":"Fontana Pretoria","mo.d5":"Aeroporto Falcone-Borsellino",
+    "ft.hosts":"I vostri host: Michele & Rosy","ft.contacts":"Contatti","ft.also":"Ci trovi anche su","ft.tax":"Imposta di soggiorno esclusa, da versare all'arrivo.","pol.title":"Condizioni di cancellazione","pol.body":"<p><b>Cancellazione flessibile.</b> Puoi cancellare gratuitamente fino a 28 giorni prima dell'arrivo: ti restituiamo l'acconto per intero.</p><p>Se cancelli a meno di 28 giorni dall'arrivo, ti restituiamo il 50% dell'acconto.</p><p><b>Soggiorni a lungo termine (14 notti o più).</b> Si applica una formula semirigida: fino a 28 giorni prima dell'arrivo ti restituiamo il 50% dell'acconto, dopo non è previsto rimborso.</p><p>Per qualsiasi dubbio scrivici su WhatsApp o via email.</p>","pol.close":"Chiudi","ft.cancel":"Condizioni di cancellazione","ft.credits":"Foto di Mondello da Wikimedia Commons:",
+    "gal.eyebrow":"Mondello in immagini","gal.title":"Il golfo più bello di Palermo","mb.from":"Prenota diretto, da","mb.night":"/ notte","from":"da","perNight":"/ notte","seeDates":"Verifica le date",
+  },
+  en: {
+    "nav.terrace":"The terrace","nav.rooms":"Rooms","nav.reviews":"Reviews","nav.avail":"Availability",
+    "cta.book":"Book","cta.check":"Check availability","cta.discover":"Discover the place","cta.dates":"Choose dates",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo","hero.title":"The bay of Mondello, <em>from your terrace</em>",
+    "hero.sub":"Elegant rooms with sea-view balconies and a panoramic rooftop facing Monte Pellegrino, just 50 metres from the beach.",
+    "hero.exc":"Exceptional","hero.reviews":"66 reviews on Booking.com",
+    "intro.eyebrow":"Welcome","intro.title":"A home by the sea, cared for like our own",
+    "intro.p1":"La Terrazza del Sole is a small, newly renovated guesthouse in the heart of Mondello: two double rooms with sea-view balconies, a fully equipped shared kitchen and a large panoramic terrace for breakfast in the sun and drinks at sunset.",
+    "intro.p2":"We are Michele and Rosy, and we love welcoming guests like friends: tips on the best beaches, seafood restaurants and day trips around Palermo are always included.",
+    "intro.s1":"from Mondello beach","intro.s2":"guest rating","intro.s3":"rooms with sea-view balcony",
+    "terr.eyebrow":"The heart of the house","terr.title":"The panoramic terrace",
+    "terr.lead":"A rooftop sun deck overlooking the bay: loungers for sunbathing, tables in the shade of the umbrella and, in the evening, soft lights and the outline of Monte Pellegrino glowing at sunset.",
+    "terr.c1":"Breakfast with a view","terr.c2":"At sunset","terr.c3":"Lunch outdoors","terr.c4":"Summer evenings",
+    "terr.f1":"☀️ Sun deck with loungers","terr.f2":"⛱️ Shaded dining area","terr.f3":"🌅 Bay & Monte Pellegrino views","terr.f4":"✨ Evening lighting",
+    "rooms.eyebrow":"The rooms","rooms.title":"Two colours of the Mediterranean",
+    "rooms.lead":"Deluxe double rooms with balcony and sea view, tastefully furnished and spotlessly clean. Each has its own private bathroom.",
+    "sp.eyebrow":"Spaces to enjoy","sp.title":"Kitchen, balconies and quiet corners","sp.all":"See all photos",
+    "rev.eyebrow":"What guests say","rev.title":"Guests go home with the sun on their skin",
+    "rev.score":"Exceptional<br>66 verified reviews<br>on Booking.com","rev.src":"Verified guest · Booking.com",
+    "bk.eyebrow":"Book direct","bk.title":"Choose your dates",
+    "bk.lead":"Select arrival and departure on the calendar. Confirm right away with an online deposit, or send us a no-obligation request.",
+    "bk.w1":"Best price","bk.w1d":"No booking-site fees","bk.w2":"Live calendar","bk.w2d":"Synced with Booking and Airbnb","bk.w3":"Direct contact","bk.w3d":"Talk to us, not a call centre",
+    "bk.demo":"Preview: booked dates are examples. Once online, the calendar will show the real ones imported from Booking and Airbnb.",
+    "bk.free":"Available","bk.busy":"Booked","bk.sel":"Selected","bk.stay":"Your stay","bk.in":"Check-in","bk.out":"Check-out",
+    "bk.pick":"Select your dates to see the price.","bk.h1":"Click your arrival day.","bk.h2":"Now choose departure (minimum {n} nights).","bk.h3":"Great! Fill in your details.",
+    "bk.night":"night","bk.nights":"nights","bk.clean":"Final cleaning","bk.total":"Total","bk.dep":"Online deposit","bk.bal":"Balance on arrival","bk.tax":"City tax not included.",
+    "season.bassa":"Low season","season.media":"Mid season","season.alta":"High season",
+    "f.name":"Full name","f.guests":"Guests","f.phone":"Phone","f.notes":"Notes (arrival time, requests…)","f.or":"or send a no-obligation request",
+    "f.secure":"Secure payment with Stripe · card, Apple Pay, Google Pay","f.pay":"Pay deposit and confirm","f.payN":"Pay {x} deposit and confirm",
+    "f.errName":"Please enter your name.","f.errPay":"A valid name and email are required to pay.","f.wait":"Please wait…",
+    "f.demoPay":"Preview: guests would now be taken to Stripe's secure payment page. This works once the site is online.",
+    "f.fallback":". You can also send us a request via WhatsApp or email.","f.ok":"Payment received, thank you! You'll get a confirmation email shortly.",
+    "msg.hello":"Hi Michele and Rosy! I'd like to book the {u}.","msg.in":"Check-in","msg.out":"Check-out","msg.guests":"Guests","msg.price":"Price shown on the website","msg.name":"Name","msg.phone":"Phone","msg.notes":"Notes","msg.subj":"Booking request",
+    "mo.eyebrow":"The area","mo.title":"Mondello, Palermo's beach","mo.lead":"White sand, turquoise water and an old fishing village: Mondello is perfect for summer by the sea and for exploring Palermo all year round.",
+    "mo.p1t":"50 metres away","mo.p1":"The beach","mo.p1d":"Beach clubs and free beach, shallow crystal-clear water: a few minutes' walk away.",
+    "mo.p2t":"Art Nouveau icon","mo.p2":"The historic bathhouse","mo.p2d":"The Liberty-style pavilion on stilts, symbol of Mondello, best admired on a stroll along the seafront.",
+    "mo.p3t":"Nature","mo.p3":"Capo Gallo Reserve","mo.p3d":"Cliff-top trails, small coves and the lighthouse: ideal for hiking and snorkelling.",
+    "mo.where":"Where we are","mo.d1":"Mondello beach","mo.d2":"Capo Gallo Reserve","mo.d2v":"a few minutes","mo.d3":"Palermo Cathedral","mo.d4":"Fontana Pretoria","mo.d5":"Falcone-Borsellino Airport",
+    "ft.hosts":"Your hosts: Michele & Rosy","ft.contacts":"Contact","ft.also":"Also on","ft.tax":"City tax not included, payable on arrival.","pol.title":"Cancellation policy","pol.body":"<p><b>Flexible cancellation.</b> You can cancel free of charge up to 28 days before arrival and we refund your deposit in full.</p><p>If you cancel less than 28 days before arrival, we refund 50% of the deposit.</p><p><b>Long stays (14 nights or more).</b> A semi-strict policy applies: up to 28 days before arrival we refund 50% of the deposit; after that there is no refund.</p><p>If in doubt, write to us on WhatsApp or by email.</p>","pol.close":"Close","ft.cancel":"Cancellation policy","ft.credits":"Mondello photos from Wikimedia Commons:",
+    "gal.eyebrow":"Mondello in pictures","gal.title":"Palermo's most beautiful bay","mb.from":"Book direct, from","mb.night":"/ night","from":"from","perNight":"/ night","seeDates":"Check dates",
+  },
+  es: {
+    "nav.terrace":"La terraza","nav.rooms":"Habitaciones","nav.reviews":"Opiniones","nav.avail":"Disponibilidad",
+    "cta.book":"Reservar","cta.check":"Ver disponibilidad","cta.discover":"Descubre el alojamiento","cta.dates":"Elegir fechas",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo","hero.title":"El golfo de Mondello, <em>desde tu terraza</em>",
+    "hero.sub":"Habitaciones elegantes con balcón y vistas al mar, y una terraza panorámica frente al Monte Pellegrino, a solo 50 metros de la playa.",
+    "hero.exc":"Excepcional","hero.reviews":"66 opiniones en Booking.com",
+    "intro.eyebrow":"Bienvenidos","intro.title":"Una casa junto al mar, cuidada como la nuestra",
+    "intro.p1":"La Terrazza del Sole es un pequeño alojamiento recién reformado en el corazón de Mondello: dos habitaciones dobles con balcón y vistas al mar, una cocina compartida totalmente equipada y una gran terraza panorámica para desayunar al sol y brindar al atardecer.",
+    "intro.p2":"Somos Michele y Rosy, y nos encanta recibir a nuestros huéspedes como amigos: siempre incluimos consejos sobre las mejores playas, restaurantes de pescado y excursiones por Palermo.",
+    "intro.s1":"de la playa de Mondello","intro.s2":"puntuación de los huéspedes","intro.s3":"habitaciones con balcón al mar",
+    "terr.eyebrow":"El corazón de la casa","terr.title":"La terraza panorámica",
+    "terr.lead":"Un solárium en la azotea con vistas al golfo: tumbonas para tomar el sol, mesas a la sombra de la sombrilla y, por la noche, luces suaves y la silueta del Monte Pellegrino iluminada por el atardecer.",
+    "terr.c1":"Desayuno con vistas al mar","terr.c2":"Al atardecer","terr.c3":"Comida al aire libre","terr.c4":"Noches de verano",
+    "terr.f1":"☀️ Solárium con tumbonas","terr.f2":"⛱️ Zona de comedor con sombra","terr.f3":"🌅 Vistas al golfo y al Monte Pellegrino","terr.f4":"✨ Iluminación nocturna",
+    "rooms.eyebrow":"Las habitaciones","rooms.title":"Dos colores del Mediterráneo",
+    "rooms.lead":"Habitaciones dobles Deluxe con balcón y vistas al mar, decoradas con gusto e impecablemente limpias. Cada una tiene su baño privado.",
+    "sp.eyebrow":"Espacios para disfrutar","sp.title":"Cocina, balcones y rincones de relax","sp.all":"Ver todas las fotos",
+    "rev.eyebrow":"Lo que dicen de nosotros","rev.title":"Los huéspedes vuelven a casa con el sol en la piel",
+    "rev.score":"Excepcional<br>66 opiniones verificadas<br>en Booking.com","rev.src":"Huésped verificado · Booking.com",
+    "bk.eyebrow":"Reserva directa","bk.title":"Elige tus fechas",
+    "bk.lead":"Selecciona llegada y salida en el calendario. Puedes confirmar al momento con un depósito online o enviarnos una solicitud sin compromiso.",
+    "bk.w1":"Mejor precio","bk.w1d":"Sin comisiones de los portales","bk.w2":"Calendario actualizado","bk.w2d":"Sincronizado con Booking y Airbnb","bk.w3":"Contacto directo","bk.w3d":"Hablas con nosotros, no con un call center",
+    "bk.demo":"Vista previa: las fechas ocupadas son de ejemplo. Una vez online, el calendario mostrará las reales importadas de Booking y Airbnb.",
+    "bk.free":"Libre","bk.busy":"Ocupado","bk.sel":"Seleccionado","bk.stay":"Tu estancia","bk.in":"Llegada","bk.out":"Salida",
+    "bk.pick":"Selecciona las fechas para ver el precio.","bk.h1":"Haz clic en el día de llegada.","bk.h2":"Ahora elige la salida (mínimo {n} noches).","bk.h3":"¡Perfecto! Completa tus datos.",
+    "bk.night":"noche","bk.nights":"noches","bk.clean":"Limpieza final","bk.total":"Total","bk.dep":"Depósito online","bk.bal":"Resto a la llegada","bk.tax":"Tasa turística no incluida.",
+    "season.bassa":"Temporada baja","season.media":"Temporada media","season.alta":"Temporada alta",
+    "f.name":"Nombre y apellidos","f.guests":"Huéspedes","f.phone":"Teléfono","f.notes":"Notas (hora de llegada, peticiones…)","f.or":"o envía una solicitud sin compromiso",
+    "f.secure":"Pago seguro con Stripe · tarjeta, Apple Pay, Google Pay","f.pay":"Paga el depósito y confirma","f.payN":"Paga el depósito de {x} y confirma",
+    "f.errName":"Introduce tu nombre.","f.errPay":"Para pagar se necesitan un nombre y un email válidos.","f.wait":"Espera…",
+    "f.demoPay":"Vista previa: aquí el huésped iría a la página de pago seguro de Stripe. Se activa cuando el sitio está online.",
+    "f.fallback":". También puedes enviarnos una solicitud por WhatsApp o email.","f.ok":"¡Pago recibido, gracias! Recibirás en breve la confirmación por email.",
+    "msg.hello":"¡Hola Michele y Rosy! Me gustaría reservar la {u}.","msg.in":"Llegada","msg.out":"Salida","msg.guests":"Huéspedes","msg.price":"Precio indicado en la web","msg.name":"Nombre","msg.phone":"Teléfono","msg.notes":"Notas","msg.subj":"Solicitud de reserva",
+    "mo.eyebrow":"La zona","mo.title":"Mondello, la playa de Palermo","mo.lead":"Arena blanca, agua turquesa y el antiguo pueblo de pescadores: Mondello es perfecto para el mar en verano y para descubrir Palermo todo el año.",
+    "mo.p1t":"A 50 metros","mo.p1":"La playa","mo.p1d":"Balnearios y playa libre, agua poco profunda y cristalina: llegas a pie en pocos minutos.",
+    "mo.p2t":"Icono modernista","mo.p2":"El antiguo balneario","mo.p2d":"El edificio Liberty sobre pilotes, símbolo de Mondello, para admirar paseando por el paseo marítimo.",
+    "mo.p3t":"Naturaleza","mo.p3":"Reserva de Capo Gallo","mo.p3d":"Senderos sobre el mar, calas y el faro: ideal para senderismo y snorkel.",
+    "mo.where":"Dónde estamos","mo.d1":"Playa de Mondello","mo.d2":"Reserva de Capo Gallo","mo.d2v":"pocos minutos","mo.d3":"Catedral de Palermo","mo.d4":"Fontana Pretoria","mo.d5":"Aeropuerto Falcone-Borsellino",
+    "ft.hosts":"Vuestros anfitriones: Michele y Rosy","ft.contacts":"Contacto","ft.also":"También estamos en","ft.tax":"Tasa turística no incluida, se paga a la llegada.","ft.cancel":"Condiciones de cancelación","ft.credits":"Fotos de Mondello de Wikimedia Commons:",
+    "gal.eyebrow":"Mondello en imágenes","gal.title":"El golfo más bonito de Palermo","mb.from":"Reserva directa, desde","mb.night":"/ noche","from":"desde","perNight":"/ noche","seeDates":"Ver fechas",
+  },
+  de: {
+    "nav.terrace":"Die Terrasse","nav.rooms":"Zimmer","nav.reviews":"Bewertungen","nav.avail":"Verfügbarkeit",
+    "cta.book":"Buchen","cta.check":"Verfügbarkeit prüfen","cta.discover":"Unterkunft entdecken","cta.dates":"Daten wählen",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo","hero.title":"Der Golf von Mondello, <em>von deiner Terrasse</em>",
+    "hero.sub":"Elegante Zimmer mit Balkon und Meerblick und eine Panorama-Dachterrasse mit Blick auf den Monte Pellegrino – nur 50 Meter vom Strand.",
+    "hero.exc":"Hervorragend","hero.reviews":"66 Bewertungen auf Booking.com",
+    "intro.eyebrow":"Willkommen","intro.title":"Ein Haus am Meer, gepflegt wie unser eigenes",
+    "intro.p1":"La Terrazza del Sole ist eine kleine, frisch renovierte Unterkunft im Herzen von Mondello: zwei Doppelzimmer mit Meerblick-Balkon, eine voll ausgestattete Gemeinschaftsküche und eine große Panoramaterrasse für das Frühstück in der Sonne und einen Drink bei Sonnenuntergang.",
+    "intro.p2":"Wir sind Michele und Rosy und empfangen unsere Gäste gerne wie Freunde: Tipps zu den schönsten Stränden, Fischrestaurants und Ausflügen rund um Palermo gibt es immer dazu.",
+    "intro.s1":"zum Strand von Mondello","intro.s2":"Gästebewertung","intro.s3":"Zimmer mit Meerblick-Balkon",
+    "terr.eyebrow":"Das Herz des Hauses","terr.title":"Die Panoramaterrasse",
+    "terr.lead":"Ein Sonnendeck auf dem Dach mit Blick über den Golf: Liegen zum Sonnenbaden, Tische im Schatten des Sonnenschirms und abends sanftes Licht und die Silhouette des Monte Pellegrino im Abendrot.",
+    "terr.c1":"Frühstück mit Meerblick","terr.c2":"Bei Sonnenuntergang","terr.c3":"Mittagessen im Freien","terr.c4":"Sommerabende",
+    "terr.f1":"☀️ Sonnendeck mit Liegen","terr.f2":"⛱️ Schattiger Essbereich","terr.f3":"🌅 Blick auf Golf und Monte Pellegrino","terr.f4":"✨ Abendbeleuchtung",
+    "rooms.eyebrow":"Die Zimmer","rooms.title":"Zwei Farben des Mittelmeers",
+    "rooms.lead":"Deluxe-Doppelzimmer mit Balkon und Meerblick, geschmackvoll eingerichtet und makellos sauber. Jedes mit eigenem Bad.",
+    "sp.eyebrow":"Räume zum Wohlfühlen","sp.title":"Küche, Balkone und ruhige Ecken","sp.all":"Alle Fotos ansehen",
+    "rev.eyebrow":"Das sagen unsere Gäste","rev.title":"Unsere Gäste nehmen die Sonne mit nach Hause",
+    "rev.score":"Hervorragend<br>66 verifizierte Bewertungen<br>auf Booking.com","rev.src":"Verifizierter Gast · Booking.com",
+    "bk.eyebrow":"Direkt buchen","bk.title":"Wähle deine Reisedaten",
+    "bk.lead":"Wähle An- und Abreise im Kalender. Du kannst sofort mit einer Online-Anzahlung bestätigen oder uns eine unverbindliche Anfrage senden.",
+    "bk.w1":"Bester Preis","bk.w1d":"Keine Portalgebühren","bk.w2":"Aktueller Kalender","bk.w2d":"Synchronisiert mit Booking und Airbnb","bk.w3":"Direkter Kontakt","bk.w3d":"Du sprichst mit uns, nicht mit einem Callcenter",
+    "bk.demo":"Vorschau: Die belegten Daten sind Beispiele. Online zeigt der Kalender die echten Daten aus Booking und Airbnb.",
+    "bk.free":"Frei","bk.busy":"Belegt","bk.sel":"Ausgewählt","bk.stay":"Dein Aufenthalt","bk.in":"Anreise","bk.out":"Abreise",
+    "bk.pick":"Wähle deine Daten, um den Preis zu sehen.","bk.h1":"Klicke auf den Anreisetag.","bk.h2":"Wähle jetzt die Abreise (mindestens {n} Nächte).","bk.h3":"Perfekt! Ergänze deine Angaben.",
+    "bk.night":"Nacht","bk.nights":"Nächte","bk.clean":"Endreinigung","bk.total":"Gesamt","bk.dep":"Online-Anzahlung","bk.bal":"Restbetrag bei Ankunft","bk.tax":"Kurtaxe nicht inbegriffen.",
+    "season.bassa":"Nebensaison","season.media":"Zwischensaison","season.alta":"Hochsaison",
+    "f.name":"Vor- und Nachname","f.guests":"Gäste","f.phone":"Telefon","f.notes":"Anmerkungen (Ankunftszeit, Wünsche…)","f.or":"oder unverbindlich anfragen",
+    "f.secure":"Sichere Zahlung mit Stripe · Karte, Apple Pay, Google Pay","f.pay":"Anzahlung leisten und bestätigen","f.payN":"Anzahlung von {x} leisten und bestätigen",
+    "f.errName":"Bitte gib deinen Namen ein.","f.errPay":"Für die Zahlung sind ein gültiger Name und eine E-Mail nötig.","f.wait":"Bitte warten…",
+    "f.demoPay":"Vorschau: Hier würde der Gast zur sicheren Zahlungsseite von Stripe weitergeleitet. Funktioniert, sobald die Seite online ist.",
+    "f.fallback":". Du kannst uns auch per WhatsApp oder E-Mail anfragen.","f.ok":"Zahlung erhalten, danke! Du erhältst in Kürze eine Bestätigung per E-Mail.",
+    "msg.hello":"Hallo Michele und Rosy! Ich möchte gerne folgendes Zimmer buchen: {u}.","msg.in":"Anreise","msg.out":"Abreise","msg.guests":"Gäste","msg.price":"Preis laut Website","msg.name":"Name","msg.phone":"Telefon","msg.notes":"Anmerkungen","msg.subj":"Buchungsanfrage",
+    "mo.eyebrow":"Die Umgebung","mo.title":"Mondello, der Strand von Palermo","mo.lead":"Weißer Sand, türkisfarbenes Wasser und das alte Fischerdorf: Mondello ist ideal für Badeurlaub im Sommer und um Palermo das ganze Jahr zu entdecken.",
+    "mo.p1t":"50 Meter entfernt","mo.p1":"Der Strand","mo.p1d":"Strandbäder und freier Strand, flaches, kristallklares Wasser: in wenigen Minuten zu Fuß erreichbar.",
+    "mo.p2t":"Jugendstil-Ikone","mo.p2":"Das historische Strandbad","mo.p2d":"Der Jugendstil-Pavillon auf Pfählen, Wahrzeichen von Mondello – am schönsten bei einem Spaziergang an der Promenade.",
+    "mo.p3t":"Natur","mo.p3":"Naturreservat Capo Gallo","mo.p3d":"Wanderwege über dem Meer, kleine Buchten und der Leuchtturm: ideal zum Wandern und Schnorcheln.",
+    "mo.where":"So findest du uns","mo.d1":"Strand von Mondello","mo.d2":"Naturreservat Capo Gallo","mo.d2v":"wenige Minuten","mo.d3":"Kathedrale von Palermo","mo.d4":"Fontana Pretoria","mo.d5":"Flughafen Falcone-Borsellino",
+    "ft.hosts":"Eure Gastgeber: Michele & Rosy","ft.contacts":"Kontakt","ft.also":"Auch auf","ft.tax":"Kurtaxe nicht inbegriffen, bei Ankunft zu zahlen.","ft.cancel":"Stornobedingungen","ft.credits":"Fotos von Mondello aus Wikimedia Commons:",
+    "gal.eyebrow":"Mondello in Bildern","gal.title":"Die schönste Bucht Palermos","mb.from":"Direkt buchen, ab","mb.night":"/ Nacht","from":"ab","perNight":"/ Nacht","seeDates":"Daten prüfen",
+  },
+  fr: {
+    "nav.terrace":"La terrasse",
+    "nav.rooms":"Chambres",
+    "nav.reviews":"Avis",
+    "nav.avail":"Disponibilités",
+    "cta.book":"Réserver",
+    "cta.check":"Voir les disponibilités",
+    "cta.discover":"Découvrir le lieu",
+    "cta.dates":"Choisir les dates",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palerme",
+    "hero.title":"Le golfe de Mondello, <em>depuis votre terrasse</em>",
+    "hero.sub":"Des chambres élégantes avec balcon vue mer et un toit-terrasse panoramique face au Monte Pellegrino, à seulement 50 mètres de la plage.",
+    "hero.exc":"Exceptionnel",
+    "hero.reviews":"66 avis sur Booking.com",
+    "intro.eyebrow":"Bienvenue",
+    "intro.title":"Une maison au bord de la mer, soignée comme la nôtre",
+    "intro.p1":"La Terrazza del Sole est une petite maison d'hôtes entièrement rénovée au cœur de Mondello : deux chambres doubles avec balcon vue mer, une cuisine commune entièrement équipée et une grande terrasse panoramique pour le petit-déjeuner au soleil et l'apéritif au coucher du soleil.",
+    "intro.p2":"Nous sommes Michele et Rosy, et nous aimons accueillir nos hôtes comme des amis : conseils sur les plus belles plages, les restaurants de poisson et les excursions autour de Palerme toujours inclus.",
+    "intro.s1":"de la plage de Mondello",
+    "intro.s2":"note des voyageurs",
+    "intro.s3":"chambres avec balcon vue mer",
+    "terr.eyebrow":"Le cœur de la maison",
+    "terr.title":"La terrasse panoramique",
+    "terr.lead":"Un solarium sur le toit avec vue sur le golfe : transats pour bronzer, tables à l'ombre du parasol et, le soir, des lumières douces et la silhouette du Monte Pellegrino qui s'embrase au coucher du soleil.",
+    "terr.c1":"Petit-déjeuner vue mer",
+    "terr.c2":"Au coucher du soleil",
+    "terr.c3":"Déjeuner en plein air",
+    "terr.c4":"Soirées d'été",
+    "terr.f1":"☀️ Solarium avec transats",
+    "terr.f2":"⛱️ Coin repas ombragé",
+    "terr.f3":"🌅 Vue sur le golfe et le Monte Pellegrino",
+    "terr.f4":"✨ Éclairage du soir",
+    "rooms.eyebrow":"Les chambres",
+    "rooms.title":"Deux couleurs de la Méditerranée",
+    "rooms.lead":"Chambres doubles Deluxe avec balcon et vue mer, décorées avec goût et d'une propreté impeccable. Chacune a sa salle de bain privée.",
+    "sp.eyebrow":"Des espaces à vivre",
+    "sp.title":"Cuisine, balcons et coins détente",
+    "sp.all":"Voir toutes les photos",
+    "rev.eyebrow":"Ils parlent de nous",
+    "rev.title":"Nos hôtes repartent avec le soleil sur la peau",
+    "rev.score":"Exceptionnel<br>66 avis vérifiés<br>sur Booking.com",
+    "rev.src":"Client vérifié · Booking.com",
+    "bk.eyebrow":"Réservation directe",
+    "bk.title":"Choisissez vos dates",
+    "bk.lead":"Sélectionnez l'arrivée et le départ sur le calendrier. Confirmez tout de suite avec un acompte en ligne, ou envoyez-nous une demande sans engagement.",
+    "bk.w1":"Meilleur prix",
+    "bk.w1d":"Aucune commission de plateforme",
+    "bk.w2":"Calendrier à jour",
+    "bk.w2d":"Synchronisé avec Booking et Airbnb",
+    "bk.w3":"Contact direct",
+    "bk.w3d":"Vous parlez avec nous, pas avec un centre d'appels",
+    "bk.demo":"Aperçu : les dates occupées sont des exemples. En ligne, le calendrier affichera les vraies dates importées de Booking et Airbnb.",
+    "bk.free":"Libre",
+    "bk.busy":"Occupé",
+    "bk.sel":"Sélectionné",
+    "bk.stay":"Votre séjour",
+    "bk.in":"Arrivée",
+    "bk.out":"Départ",
+    "bk.pick":"Sélectionnez vos dates pour voir le prix.",
+    "bk.h1":"Cliquez sur le jour d'arrivée.",
+    "bk.h2":"Choisissez maintenant le départ (minimum {n} nuits).",
+    "bk.h3":"Parfait ! Complétez vos coordonnées.",
+    "bk.night":"nuit",
+    "bk.nights":"nuits",
+    "bk.clean":"Ménage de fin de séjour",
+    "bk.total":"Total",
+    "bk.dep":"Acompte en ligne",
+    "bk.bal":"Solde à l'arrivée",
+    "bk.tax":"Taxe de séjour non incluse.",
+    "season.bassa":"Basse saison",
+    "season.media":"Moyenne saison",
+    "season.alta":"Haute saison",
+    "f.name":"Nom et prénom",
+    "f.guests":"Voyageurs",
+    "f.phone":"Téléphone",
+    "f.notes":"Remarques (heure d'arrivée, demandes…)",
+    "f.or":"ou envoyez une demande sans engagement",
+    "f.secure":"Paiement sécurisé avec Stripe · carte, Apple Pay, Google Pay",
+    "f.pay":"Payer l'acompte et confirmer",
+    "f.payN":"Payer l'acompte de {x} et confirmer",
+    "f.errName":"Veuillez saisir votre nom.",
+    "f.errPay":"Un nom et une adresse e-mail valides sont nécessaires pour payer.",
+    "f.wait":"Veuillez patienter…",
+    "f.demoPay":"Aperçu : le voyageur serait redirigé ici vers la page de paiement sécurisée de Stripe. Fonctionne une fois le site en ligne.",
+    "f.fallback":". Vous pouvez aussi nous envoyer une demande par WhatsApp ou e-mail.",
+    "f.ok":"Paiement reçu, merci ! Vous recevrez bientôt une confirmation par e-mail.",
+    "msg.hello":"Bonjour Michele et Rosy ! Je souhaiterais réserver la {u}.",
+    "msg.in":"Arrivée",
+    "msg.out":"Départ",
+    "msg.guests":"Voyageurs",
+    "msg.price":"Prix indiqué sur le site",
+    "msg.name":"Nom",
+    "msg.phone":"Téléphone",
+    "msg.notes":"Remarques",
+    "msg.subj":"Demande de réservation",
+    "mo.eyebrow":"Le quartier",
+    "mo.title":"Mondello, la plage de Palerme",
+    "mo.lead":"Sable blanc, eau turquoise et le vieux village de pêcheurs : Mondello est parfait pour la mer en été et pour découvrir Palerme toute l'année.",
+    "mo.p1t":"À 50 mètres",
+    "mo.p1":"La plage",
+    "mo.p1d":"Plages privées et plage libre, eau peu profonde et cristalline : à quelques pas de la maison.",
+    "mo.p2t":"Icône Art nouveau",
+    "mo.p2":"L'ancien établissement balnéaire",
+    "mo.p2d":"Le pavillon Liberty sur pilotis, symbole de Mondello, à admirer en se promenant sur le front de mer.",
+    "mo.p3t":"Nature",
+    "mo.p3":"Réserve de Capo Gallo",
+    "mo.p3d":"Sentiers à flanc de falaise, petites criques et le phare : idéal pour la randonnée et le snorkeling.",
+    "mo.where":"Où nous trouver",
+    "mo.d1":"Plage de Mondello",
+    "mo.d2":"Réserve de Capo Gallo",
+    "mo.d2v":"quelques minutes",
+    "mo.d3":"Cathédrale de Palerme",
+    "mo.d4":"Fontaine Pretoria",
+    "mo.d5":"Aéroport Falcone-Borsellino",
+    "ft.hosts":"Vos hôtes : Michele & Rosy",
+    "ft.contacts":"Contact",
+    "ft.also":"Retrouvez-nous aussi sur",
+    "ft.tax":"Taxe de séjour non incluse, à régler à l'arrivée.",
+    "ft.cancel":"Conditions d'annulation",
+    "ft.credits":"Photos de Mondello de Wikimedia Commons :",
+    "gal.eyebrow":"Mondello en images",
+    "gal.title":"Le plus beau golfe de Palerme",
+    "mb.from":"Réservez en direct, dès",
+    "mb.night":"/ nuit",
+    "from":"dès",
+    "perNight":"/ nuit",
+    "seeDates":"Voir les dates",
+  },
+  ru: {
+    "nav.terrace":"Терраса",
+    "nav.rooms":"Номера",
+    "nav.reviews":"Отзывы",
+    "nav.avail":"Наличие мест",
+    "cta.book":"Забронировать",
+    "cta.check":"Проверить наличие",
+    "cta.discover":"Узнать больше",
+    "cta.dates":"Выбрать даты",
+    "hero.eyebrow":"Via Elpide 1 · Монделло, Палермо",
+    "hero.title":"Залив Монделло <em>с вашей террасы</em>",
+    "hero.sub":"Элегантные номера с балконом и видом на море и панорамная терраса на крыше с видом на гору Пеллегрино — всего в 50 метрах от пляжа.",
+    "hero.exc":"Превосходно",
+    "hero.reviews":"66 отзывов на Booking.com",
+    "intro.eyebrow":"Добро пожаловать",
+    "intro.title":"Дом у моря, о котором мы заботимся, как о своём",
+    "intro.p1":"La Terrazza del Sole — небольшой, недавно отремонтированный гостевой дом в самом сердце Монделло: два двухместных номера с балконом и видом на море, полностью оборудованная общая кухня и большая панорамная терраса для завтрака на солнце и бокала вина на закате.",
+    "intro.p2":"Мы — Микеле и Рози, и мы любим принимать гостей как друзей: всегда подскажем лучшие пляжи, рыбные рестораны и интересные поездки по окрестностям Палермо.",
+    "intro.s1":"до пляжа Монделло",
+    "intro.s2":"оценка гостей",
+    "intro.s3":"номера с балконом и видом на море",
+    "terr.eyebrow":"Сердце дома",
+    "terr.title":"Панорамная терраса",
+    "terr.lead":"Солярий на крыше с видом на залив: шезлонги для загара, столики в тени зонта, а вечером — мягкий свет и силуэт горы Пеллегрино в лучах заката.",
+    "terr.c1":"Завтрак с видом на море",
+    "terr.c2":"На закате",
+    "terr.c3":"Обед на свежем воздухе",
+    "terr.c4":"Летние вечера",
+    "terr.f1":"☀️ Солярий с шезлонгами",
+    "terr.f2":"⛱️ Обеденная зона в тени",
+    "terr.f3":"🌅 Вид на залив и гору Пеллегрино",
+    "terr.f4":"✨ Вечерняя подсветка",
+    "rooms.eyebrow":"Номера",
+    "rooms.title":"Два цвета Средиземноморья",
+    "rooms.lead":"Двухместные номера Делюкс с балконом и видом на море, со вкусом обставленные и безупречно чистые. В каждом — собственная ванная комната.",
+    "sp.eyebrow":"Пространства для отдыха",
+    "sp.title":"Кухня, балконы и уютные уголки",
+    "sp.all":"Смотреть все фото",
+    "rev.eyebrow":"Отзывы гостей",
+    "rev.title":"Гости увозят домой частичку солнца",
+    "rev.score":"Превосходно<br>66 проверенных отзывов<br>на Booking.com",
+    "rev.src":"Проверенный гость · Booking.com",
+    "bk.eyebrow":"Прямое бронирование",
+    "bk.title":"Выберите даты",
+    "bk.lead":"Выберите даты заезда и выезда в календаре. Можно сразу подтвердить бронь онлайн-предоплатой или отправить нам запрос без обязательств.",
+    "bk.w1":"Лучшая цена",
+    "bk.w1d":"Без комиссий сервисов бронирования",
+    "bk.w2":"Актуальный календарь",
+    "bk.w2d":"Синхронизирован с Booking и Airbnb",
+    "bk.w3":"Прямой контакт",
+    "bk.w3d":"Вы общаетесь с нами, а не с колл-центром",
+    "bk.demo":"Предпросмотр: занятые даты указаны для примера. На сайте календарь будет показывать реальные даты из Booking и Airbnb.",
+    "bk.free":"Свободно",
+    "bk.busy":"Занято",
+    "bk.sel":"Выбрано",
+    "bk.stay":"Ваше пребывание",
+    "bk.in":"Заезд",
+    "bk.out":"Выезд",
+    "bk.pick":"Выберите даты, чтобы увидеть цену.",
+    "bk.h1":"Нажмите на дату заезда.",
+    "bk.h2":"Теперь выберите дату выезда (минимум ночей: {n}).",
+    "bk.h3":"Отлично! Заполните ваши данные.",
+    "bk.night":"ночь",
+    "bk.nights":"ноч.",
+    "bk.clean":"Финальная уборка",
+    "bk.total":"Итого",
+    "bk.dep":"Онлайн-предоплата",
+    "bk.bal":"Остаток при заезде",
+    "bk.tax":"Туристический налог не включён.",
+    "season.bassa":"Низкий сезон",
+    "season.media":"Средний сезон",
+    "season.alta":"Высокий сезон",
+    "f.name":"Имя и фамилия",
+    "f.guests":"Гости",
+    "f.phone":"Телефон",
+    "f.notes":"Примечания (время прибытия, пожелания…)",
+    "f.or":"или отправьте запрос без обязательств",
+    "f.secure":"Безопасная оплата через Stripe · карта, Apple Pay, Google Pay",
+    "f.pay":"Внести предоплату и подтвердить",
+    "f.payN":"Внести предоплату {x} и подтвердить",
+    "f.errName":"Пожалуйста, укажите имя.",
+    "f.errPay":"Для оплаты нужны имя и действительный e-mail.",
+    "f.wait":"Подождите…",
+    "f.demoPay":"Предпросмотр: здесь гость перешёл бы на защищённую страницу оплаты Stripe. Работает, когда сайт опубликован.",
+    "f.fallback":". Вы также можете отправить запрос через WhatsApp или по e-mail.",
+    "f.ok":"Оплата получена, спасибо! Подтверждение придёт на e-mail в ближайшее время.",
+    "msg.hello":"Здравствуйте, Микеле и Рози! Я хотел(а) бы забронировать: {u}.",
+    "msg.in":"Заезд",
+    "msg.out":"Выезд",
+    "msg.guests":"Гости",
+    "msg.price":"Цена на сайте",
+    "msg.name":"Имя",
+    "msg.phone":"Телефон",
+    "msg.notes":"Примечания",
+    "msg.subj":"Запрос на бронирование",
+    "mo.eyebrow":"Район",
+    "mo.title":"Монделло — пляж Палермо",
+    "mo.lead":"Белый песок, бирюзовая вода и старая рыбацкая деревня: Монделло идеален для пляжного отдыха летом и для знакомства с Палермо в любое время года.",
+    "mo.p1t":"В 50 метрах",
+    "mo.p1":"Пляж",
+    "mo.p1d":"Оборудованные пляжи и свободный пляж, мелкая и кристально чистая вода — буквально в двух шагах.",
+    "mo.p2t":"Икона модерна",
+    "mo.p2":"Старинная купальня",
+    "mo.p2d":"Павильон в стиле либерти на сваях — символ Монделло, которым приятно любоваться во время прогулки по набережной.",
+    "mo.p3t":"Природа",
+    "mo.p3":"Заповедник Капо-Галло",
+    "mo.p3d":"Тропы над морем, маленькие бухты и маяк: идеально для треккинга и снорклинга.",
+    "mo.where":"Где мы находимся",
+    "mo.d1":"Пляж Монделло",
+    "mo.d2":"Заповедник Капо-Галло",
+    "mo.d2v":"несколько минут",
+    "mo.d3":"Кафедральный собор Палермо",
+    "mo.d4":"Фонтан Претория",
+    "mo.d5":"Аэропорт Фальконе-Борселлино",
+    "ft.hosts":"Ваши хозяева: Микеле и Рози",
+    "ft.contacts":"Контакты",
+    "ft.also":"Мы также на",
+    "ft.tax":"Туристический налог не включён, оплачивается при заезде.",
+    "ft.cancel":"Условия отмены",
+    "ft.credits":"Фото Монделло с Wikimedia Commons:",
+    "gal.eyebrow":"Монделло в фотографиях",
+    "gal.title":"Самый красивый залив Палермо",
+    "mb.from":"Прямое бронирование, от",
+    "mb.night":"/ ночь",
+    "from":"от",
+    "perNight":"/ ночь",
+    "seeDates":"Проверить даты",
+  },
+  nl: {
+    "nav.terrace":"Het terras",
+    "nav.rooms":"Kamers",
+    "nav.reviews":"Beoordelingen",
+    "nav.avail":"Beschikbaarheid",
+    "cta.book":"Boeken",
+    "cta.check":"Beschikbaarheid bekijken",
+    "cta.discover":"Ontdek de accommodatie",
+    "cta.dates":"Kies data",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo",
+    "hero.title":"De baai van Mondello, <em>vanaf jouw terras</em>",
+    "hero.sub":"Elegante kamers met balkon en zeezicht en een panoramisch dakterras met uitzicht op de Monte Pellegrino, op slechts 50 meter van het strand.",
+    "hero.exc":"Uitzonderlijk",
+    "hero.reviews":"66 beoordelingen op Booking.com",
+    "intro.eyebrow":"Welkom",
+    "intro.title":"Een huis aan zee, verzorgd als ons eigen huis",
+    "intro.p1":"La Terrazza del Sole is een kleine, net gerenoveerde accommodatie in het hart van Mondello: twee tweepersoonskamers met balkon en zeezicht, een volledig uitgeruste gedeelde keuken en een groot panoramisch terras om in de zon te ontbijten en te proosten bij zonsondergang.",
+    "intro.p2":"Wij zijn Michele en Rosy en we ontvangen onze gasten graag als vrienden: tips over de mooiste stranden, visrestaurants en uitstapjes rond Palermo krijg je er altijd bij.",
+    "intro.s1":"van het strand van Mondello",
+    "intro.s2":"gastenbeoordeling",
+    "intro.s3":"kamers met balkon en zeezicht",
+    "terr.eyebrow":"Het hart van het huis",
+    "terr.title":"Het panoramische terras",
+    "terr.lead":"Een zonneterras op het dak met uitzicht over de baai: ligbedden om te zonnen, tafels in de schaduw van de parasol en 's avonds zacht licht en het silhouet van de Monte Pellegrino in de ondergaande zon.",
+    "terr.c1":"Ontbijt met zeezicht",
+    "terr.c2":"Bij zonsondergang",
+    "terr.c3":"Lunch in de buitenlucht",
+    "terr.c4":"Zomeravonden",
+    "terr.f1":"☀️ Zonneterras met ligbedden",
+    "terr.f2":"⛱️ Schaduwrijke eethoek",
+    "terr.f3":"🌅 Uitzicht op baai en Monte Pellegrino",
+    "terr.f4":"✨ Avondverlichting",
+    "rooms.eyebrow":"De kamers",
+    "rooms.title":"Twee kleuren van de Middellandse Zee",
+    "rooms.lead":"Deluxe tweepersoonskamers met balkon en zeezicht, smaakvol ingericht en brandschoon. Elke kamer heeft een eigen badkamer.",
+    "sp.eyebrow":"Ruimtes om van te genieten",
+    "sp.title":"Keuken, balkons en rustige hoekjes",
+    "sp.all":"Bekijk alle foto's",
+    "rev.eyebrow":"Wat gasten zeggen",
+    "rev.title":"Gasten gaan naar huis met de zon op hun huid",
+    "rev.score":"Uitzonderlijk<br>66 geverifieerde beoordelingen<br>op Booking.com",
+    "rev.src":"Geverifieerde gast · Booking.com",
+    "bk.eyebrow":"Direct boeken",
+    "bk.title":"Kies je data",
+    "bk.lead":"Selecteer aankomst en vertrek in de kalender. Bevestig direct met een online aanbetaling of stuur ons een vrijblijvende aanvraag.",
+    "bk.w1":"Beste prijs",
+    "bk.w1d":"Geen commissie van boekingssites",
+    "bk.w2":"Actuele kalender",
+    "bk.w2d":"Gesynchroniseerd met Booking en Airbnb",
+    "bk.w3":"Direct contact",
+    "bk.w3d":"Je spreekt met ons, niet met een callcenter",
+    "bk.demo":"Voorbeeld: de bezette data zijn fictief. Online toont de kalender de echte data uit Booking en Airbnb.",
+    "bk.free":"Vrij",
+    "bk.busy":"Bezet",
+    "bk.sel":"Geselecteerd",
+    "bk.stay":"Jouw verblijf",
+    "bk.in":"Aankomst",
+    "bk.out":"Vertrek",
+    "bk.pick":"Selecteer je data om de prijs te zien.",
+    "bk.h1":"Klik op je aankomstdag.",
+    "bk.h2":"Kies nu je vertrek (minimaal {n} nachten).",
+    "bk.h3":"Perfect! Vul je gegevens in.",
+    "bk.night":"nacht",
+    "bk.nights":"nachten",
+    "bk.clean":"Eindschoonmaak",
+    "bk.total":"Totaal",
+    "bk.dep":"Online aanbetaling",
+    "bk.bal":"Restbedrag bij aankomst",
+    "bk.tax":"Toeristenbelasting niet inbegrepen.",
+    "season.bassa":"Laagseizoen",
+    "season.media":"Tussenseizoen",
+    "season.alta":"Hoogseizoen",
+    "f.name":"Voor- en achternaam",
+    "f.guests":"Gasten",
+    "f.phone":"Telefoon",
+    "f.notes":"Opmerkingen (aankomsttijd, wensen…)",
+    "f.or":"of stuur een vrijblijvende aanvraag",
+    "f.secure":"Veilig betalen met Stripe · kaart, Apple Pay, Google Pay",
+    "f.pay":"Aanbetaling doen en bevestigen",
+    "f.payN":"Aanbetaling van {x} doen en bevestigen",
+    "f.errName":"Vul je naam in.",
+    "f.errPay":"Om te betalen zijn een geldige naam en e-mail nodig.",
+    "f.wait":"Even geduld…",
+    "f.demoPay":"Voorbeeld: hier zou de gast naar de beveiligde betaalpagina van Stripe gaan. Werkt zodra de site online staat.",
+    "f.fallback":". Je kunt ons ook een aanvraag sturen via WhatsApp of e-mail.",
+    "f.ok":"Betaling ontvangen, bedankt! Je ontvangt binnenkort een bevestiging per e-mail.",
+    "msg.hello":"Hallo Michele en Rosy! Ik wil graag de volgende kamer boeken: {u}.",
+    "msg.in":"Aankomst",
+    "msg.out":"Vertrek",
+    "msg.guests":"Gasten",
+    "msg.price":"Prijs op de website",
+    "msg.name":"Naam",
+    "msg.phone":"Telefoon",
+    "msg.notes":"Opmerkingen",
+    "msg.subj":"Boekingsaanvraag",
+    "mo.eyebrow":"De omgeving",
+    "mo.title":"Mondello, het strand van Palermo",
+    "mo.lead":"Wit zand, turquoise water en het oude vissersdorp: Mondello is perfect voor een strandvakantie in de zomer en om Palermo het hele jaar te ontdekken.",
+    "mo.p1t":"Op 50 meter",
+    "mo.p1":"Het strand",
+    "mo.p1d":"Strandclubs en vrij strand, ondiep en kristalhelder water: op een paar stappen van het huis.",
+    "mo.p2t":"Art-nouveau-icoon",
+    "mo.p2":"Het historische badhuis",
+    "mo.p2d":"Het Liberty-paviljoen op palen, symbool van Mondello, om te bewonderen tijdens een wandeling over de boulevard.",
+    "mo.p3t":"Natuur",
+    "mo.p3":"Natuurreservaat Capo Gallo",
+    "mo.p3d":"Wandelpaden boven zee, kleine baaien en de vuurtoren: ideaal om te wandelen en te snorkelen.",
+    "mo.where":"Waar we zijn",
+    "mo.d1":"Strand van Mondello",
+    "mo.d2":"Natuurreservaat Capo Gallo",
+    "mo.d2v":"een paar minuten",
+    "mo.d3":"Kathedraal van Palermo",
+    "mo.d4":"Fontana Pretoria",
+    "mo.d5":"Luchthaven Falcone-Borsellino",
+    "ft.hosts":"Jullie gastheren: Michele & Rosy",
+    "ft.contacts":"Contact",
+    "ft.also":"Ook te vinden op",
+    "ft.tax":"Toeristenbelasting niet inbegrepen, te betalen bij aankomst.",
+    "ft.cancel":"Annuleringsvoorwaarden",
+    "ft.credits":"Foto's van Mondello van Wikimedia Commons:",
+    "gal.eyebrow":"Mondello in beeld",
+    "gal.title":"De mooiste baai van Palermo",
+    "mb.from":"Direct boeken, vanaf",
+    "mb.night":"/ nacht",
+    "from":"vanaf",
+    "perNight":"/ nacht",
+    "seeDates":"Bekijk data",
+  },
+  pl: {
+    "nav.terrace":"Taras",
+    "nav.rooms":"Pokoje",
+    "nav.reviews":"Opinie",
+    "nav.avail":"Dostępność",
+    "cta.book":"Zarezerwuj",
+    "cta.check":"Sprawdź dostępność",
+    "cta.discover":"Poznaj obiekt",
+    "cta.dates":"Wybierz daty",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo",
+    "hero.title":"Zatoka Mondello <em>z Twojego tarasu</em>",
+    "hero.sub":"Eleganckie pokoje z balkonem z widokiem na morze i panoramiczny taras na dachu z widokiem na Monte Pellegrino – zaledwie 50 metrów od plaży.",
+    "hero.exc":"Wyjątkowy",
+    "hero.reviews":"66 opinii na Booking.com",
+    "intro.eyebrow":"Witamy",
+    "intro.title":"Dom nad morzem, o który dbamy jak o własny",
+    "intro.p1":"La Terrazza del Sole to mały, świeżo wyremontowany obiekt w samym sercu Mondello: dwa pokoje dwuosobowe z balkonem z widokiem na morze, w pełni wyposażona wspólna kuchnia i duży panoramiczny taras na śniadanie w słońcu i lampkę wina o zachodzie słońca.",
+    "intro.p2":"Jesteśmy Michele i Rosy i lubimy przyjmować gości jak przyjaciół: zawsze doradzimy najpiękniejsze plaże, restauracje rybne i wycieczki w okolicach Palermo.",
+    "intro.s1":"od plaży Mondello",
+    "intro.s2":"ocena gości",
+    "intro.s3":"pokoje z balkonem z widokiem na morze",
+    "terr.eyebrow":"Serce domu",
+    "terr.title":"Taras panoramiczny",
+    "terr.lead":"Solarium na dachu z widokiem na zatokę: leżaki do opalania, stoliki w cieniu parasola, a wieczorem delikatne światła i sylwetka Monte Pellegrino w promieniach zachodzącego słońca.",
+    "terr.c1":"Śniadanie z widokiem na morze",
+    "terr.c2":"O zachodzie słońca",
+    "terr.c3":"Obiad na świeżym powietrzu",
+    "terr.c4":"Letnie wieczory",
+    "terr.f1":"☀️ Solarium z leżakami",
+    "terr.f2":"⛱️ Zacieniona strefa jadalna",
+    "terr.f3":"🌅 Widok na zatokę i Monte Pellegrino",
+    "terr.f4":"✨ Wieczorne oświetlenie",
+    "rooms.eyebrow":"Pokoje",
+    "rooms.title":"Dwa kolory Morza Śródziemnego",
+    "rooms.lead":"Pokoje dwuosobowe Deluxe z balkonem i widokiem na morze, gustownie urządzone i nieskazitelnie czyste. Każdy z prywatną łazienką.",
+    "sp.eyebrow":"Przestrzenie do odpoczynku",
+    "sp.title":"Kuchnia, balkony i zaciszne kąty",
+    "sp.all":"Zobacz wszystkie zdjęcia",
+    "rev.eyebrow":"Opinie gości",
+    "rev.title":"Goście wracają do domu ze słońcem na skórze",
+    "rev.score":"Wyjątkowy<br>66 zweryfikowanych opinii<br>na Booking.com",
+    "rev.src":"Zweryfikowany gość · Booking.com",
+    "bk.eyebrow":"Rezerwacja bezpośrednia",
+    "bk.title":"Wybierz daty",
+    "bk.lead":"Wybierz przyjazd i wyjazd w kalendarzu. Możesz od razu potwierdzić zaliczką online lub wysłać nam niezobowiązujące zapytanie.",
+    "bk.w1":"Najlepsza cena",
+    "bk.w1d":"Bez prowizji portali",
+    "bk.w2":"Aktualny kalendarz",
+    "bk.w2d":"Zsynchronizowany z Booking i Airbnb",
+    "bk.w3":"Bezpośredni kontakt",
+    "bk.w3d":"Rozmawiasz z nami, nie z call center",
+    "bk.demo":"Podgląd: zajęte daty są przykładowe. Na stronie kalendarz pokaże prawdziwe daty z Booking i Airbnb.",
+    "bk.free":"Wolne",
+    "bk.busy":"Zajęte",
+    "bk.sel":"Wybrane",
+    "bk.stay":"Twój pobyt",
+    "bk.in":"Przyjazd",
+    "bk.out":"Wyjazd",
+    "bk.pick":"Wybierz daty, aby zobaczyć cenę.",
+    "bk.h1":"Kliknij dzień przyjazdu.",
+    "bk.h2":"Teraz wybierz wyjazd (minimum nocy: {n}).",
+    "bk.h3":"Świetnie! Uzupełnij swoje dane.",
+    "bk.night":"noc",
+    "bk.nights":"noce",
+    "bk.clean":"Sprzątanie końcowe",
+    "bk.total":"Razem",
+    "bk.dep":"Zaliczka online",
+    "bk.bal":"Reszta przy przyjeździe",
+    "bk.tax":"Opłata miejscowa nie jest wliczona.",
+    "season.bassa":"Niski sezon",
+    "season.media":"Średni sezon",
+    "season.alta":"Wysoki sezon",
+    "f.name":"Imię i nazwisko",
+    "f.guests":"Goście",
+    "f.phone":"Telefon",
+    "f.notes":"Uwagi (godzina przyjazdu, prośby…)",
+    "f.or":"lub wyślij niezobowiązujące zapytanie",
+    "f.secure":"Bezpieczna płatność przez Stripe · karta, Apple Pay, Google Pay",
+    "f.pay":"Wpłać zaliczkę i potwierdź",
+    "f.payN":"Wpłać zaliczkę {x} i potwierdź",
+    "f.errName":"Podaj swoje imię.",
+    "f.errPay":"Do płatności potrzebne są imię i prawidłowy e-mail.",
+    "f.wait":"Proszę czekać…",
+    "f.demoPay":"Podgląd: tutaj gość zostałby przekierowany na bezpieczną stronę płatności Stripe. Działa, gdy strona jest online.",
+    "f.fallback":". Możesz też wysłać nam zapytanie przez WhatsApp lub e-mail.",
+    "f.ok":"Płatność otrzymana, dziękujemy! Wkrótce otrzymasz potwierdzenie e-mailem.",
+    "msg.hello":"Dzień dobry Michele i Rosy! Chciałbym/Chciałabym zarezerwować: {u}.",
+    "msg.in":"Przyjazd",
+    "msg.out":"Wyjazd",
+    "msg.guests":"Goście",
+    "msg.price":"Cena na stronie",
+    "msg.name":"Imię",
+    "msg.phone":"Telefon",
+    "msg.notes":"Uwagi",
+    "msg.subj":"Zapytanie o rezerwację",
+    "mo.eyebrow":"Okolica",
+    "mo.title":"Mondello, plaża Palermo",
+    "mo.lead":"Biały piasek, turkusowa woda i stara wioska rybacka: Mondello jest idealne na letni wypoczynek nad morzem i zwiedzanie Palermo przez cały rok.",
+    "mo.p1t":"50 metrów",
+    "mo.p1":"Plaża",
+    "mo.p1d":"Plaże z leżakami i plaża publiczna, płytka i krystalicznie czysta woda – kilka kroków od domu.",
+    "mo.p2t":"Ikona secesji",
+    "mo.p2":"Zabytkowe kąpielisko",
+    "mo.p2d":"Secesyjny pawilon na palach, symbol Mondello – najpiękniej prezentuje się podczas spaceru promenadą.",
+    "mo.p3t":"Przyroda",
+    "mo.p3":"Rezerwat Capo Gallo",
+    "mo.p3d":"Szlaki nad morzem, małe zatoczki i latarnia morska: idealne na trekking i snorkeling.",
+    "mo.where":"Gdzie jesteśmy",
+    "mo.d1":"Plaża Mondello",
+    "mo.d2":"Rezerwat Capo Gallo",
+    "mo.d2v":"kilka minut",
+    "mo.d3":"Katedra w Palermo",
+    "mo.d4":"Fontanna Pretoria",
+    "mo.d5":"Lotnisko Falcone-Borsellino",
+    "ft.hosts":"Wasi gospodarze: Michele i Rosy",
+    "ft.contacts":"Kontakt",
+    "ft.also":"Znajdziesz nas też na",
+    "ft.tax":"Opłata miejscowa nie jest wliczona, płatna przy przyjeździe.",
+    "ft.cancel":"Warunki anulowania",
+    "ft.credits":"Zdjęcia Mondello z Wikimedia Commons:",
+    "gal.eyebrow":"Mondello na zdjęciach",
+    "gal.title":"Najpiękniejsza zatoka Palermo",
+    "mb.from":"Rezerwuj bezpośrednio, od",
+    "mb.night":"/ noc",
+    "from":"od",
+    "perNight":"/ noc",
+    "seeDates":"Sprawdź daty",
+  },
+  pt: {
+    "nav.terrace":"O terraço",
+    "nav.rooms":"Quartos",
+    "nav.reviews":"Avaliações",
+    "nav.avail":"Disponibilidade",
+    "cta.book":"Reservar",
+    "cta.check":"Ver disponibilidade",
+    "cta.discover":"Conhecer o alojamento",
+    "cta.dates":"Escolher datas",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo",
+    "hero.title":"O golfo de Mondello, <em>do seu terraço</em>",
+    "hero.sub":"Quartos elegantes com varanda e vista mar e um terraço panorâmico no telhado virado para o Monte Pellegrino, a apenas 50 metros da praia.",
+    "hero.exc":"Excecional",
+    "hero.reviews":"66 avaliações no Booking.com",
+    "intro.eyebrow":"Bem-vindos",
+    "intro.title":"Uma casa junto ao mar, cuidada como a nossa",
+    "intro.p1":"La Terrazza del Sole é um pequeno alojamento recém-renovado no coração de Mondello: dois quartos duplos com varanda e vista mar, uma cozinha partilhada totalmente equipada e um grande terraço panorâmico para tomar o pequeno-almoço ao sol e brindar ao pôr do sol.",
+    "intro.p2":"Somos o Michele e a Rosy e gostamos de receber os nossos hóspedes como amigos: dicas sobre as melhores praias, restaurantes de peixe e passeios pelos arredores de Palermo estão sempre incluídas.",
+    "intro.s1":"da praia de Mondello",
+    "intro.s2":"avaliação dos hóspedes",
+    "intro.s3":"quartos com varanda e vista mar",
+    "terr.eyebrow":"O coração da casa",
+    "terr.title":"O terraço panorâmico",
+    "terr.lead":"Um solário no telhado com vista para o golfo: espreguiçadeiras para apanhar sol, mesas à sombra do guarda-sol e, à noite, luzes suaves e a silhueta do Monte Pellegrino iluminada pelo pôr do sol.",
+    "terr.c1":"Pequeno-almoço com vista mar",
+    "terr.c2":"Ao pôr do sol",
+    "terr.c3":"Almoço ao ar livre",
+    "terr.c4":"Noites de verão",
+    "terr.f1":"☀️ Solário com espreguiçadeiras",
+    "terr.f2":"⛱️ Zona de refeições à sombra",
+    "terr.f3":"🌅 Vista para o golfo e o Monte Pellegrino",
+    "terr.f4":"✨ Iluminação noturna",
+    "rooms.eyebrow":"Os quartos",
+    "rooms.title":"Duas cores do Mediterrâneo",
+    "rooms.lead":"Quartos duplos Deluxe com varanda e vista mar, decorados com gosto e impecavelmente limpos. Cada um com casa de banho privativa.",
+    "sp.eyebrow":"Espaços para desfrutar",
+    "sp.title":"Cozinha, varandas e cantos de descanso",
+    "sp.all":"Ver todas as fotos",
+    "rev.eyebrow":"O que dizem de nós",
+    "rev.title":"Os hóspedes voltam para casa com o sol na pele",
+    "rev.score":"Excecional<br>66 avaliações verificadas<br>no Booking.com",
+    "rev.src":"Hóspede verificado · Booking.com",
+    "bk.eyebrow":"Reserva direta",
+    "bk.title":"Escolha as suas datas",
+    "bk.lead":"Selecione a chegada e a partida no calendário. Pode confirmar já com um sinal online ou enviar-nos um pedido sem compromisso.",
+    "bk.w1":"Melhor preço",
+    "bk.w1d":"Sem comissões das plataformas",
+    "bk.w2":"Calendário atualizado",
+    "bk.w2d":"Sincronizado com Booking e Airbnb",
+    "bk.w3":"Contacto direto",
+    "bk.w3d":"Fala connosco, não com um call center",
+    "bk.demo":"Pré-visualização: as datas ocupadas são exemplos. Online, o calendário mostrará as datas reais do Booking e do Airbnb.",
+    "bk.free":"Livre",
+    "bk.busy":"Ocupado",
+    "bk.sel":"Selecionado",
+    "bk.stay":"A sua estadia",
+    "bk.in":"Chegada",
+    "bk.out":"Partida",
+    "bk.pick":"Selecione as datas para ver o preço.",
+    "bk.h1":"Clique no dia de chegada.",
+    "bk.h2":"Agora escolha a partida (mínimo {n} noites).",
+    "bk.h3":"Perfeito! Preencha os seus dados.",
+    "bk.night":"noite",
+    "bk.nights":"noites",
+    "bk.clean":"Limpeza final",
+    "bk.total":"Total",
+    "bk.dep":"Sinal online",
+    "bk.bal":"Restante à chegada",
+    "bk.tax":"Taxa turística não incluída.",
+    "season.bassa":"Época baixa",
+    "season.media":"Época média",
+    "season.alta":"Época alta",
+    "f.name":"Nome e apelido",
+    "f.guests":"Hóspedes",
+    "f.phone":"Telefone",
+    "f.notes":"Notas (hora de chegada, pedidos…)",
+    "f.or":"ou envie um pedido sem compromisso",
+    "f.secure":"Pagamento seguro com Stripe · cartão, Apple Pay, Google Pay",
+    "f.pay":"Pagar o sinal e confirmar",
+    "f.payN":"Pagar o sinal de {x} e confirmar",
+    "f.errName":"Indique o seu nome.",
+    "f.errPay":"Para pagar são necessários um nome e um e-mail válidos.",
+    "f.wait":"Aguarde…",
+    "f.demoPay":"Pré-visualização: aqui o hóspede seria levado para a página de pagamento seguro da Stripe. Funciona quando o site estiver online.",
+    "f.fallback":". Também pode enviar-nos um pedido por WhatsApp ou e-mail.",
+    "f.ok":"Pagamento recebido, obrigado! Receberá em breve a confirmação por e-mail.",
+    "msg.hello":"Olá Michele e Rosy! Gostaria de reservar: {u}.",
+    "msg.in":"Chegada",
+    "msg.out":"Partida",
+    "msg.guests":"Hóspedes",
+    "msg.price":"Preço indicado no site",
+    "msg.name":"Nome",
+    "msg.phone":"Telefone",
+    "msg.notes":"Notas",
+    "msg.subj":"Pedido de reserva",
+    "mo.eyebrow":"A zona",
+    "mo.title":"Mondello, a praia de Palermo",
+    "mo.lead":"Areia branca, água turquesa e a antiga aldeia de pescadores: Mondello é perfeito para praia no verão e para descobrir Palermo durante todo o ano.",
+    "mo.p1t":"A 50 metros",
+    "mo.p1":"A praia",
+    "mo.p1d":"Praias concessionadas e praia livre, água baixa e cristalina: a poucos passos de casa.",
+    "mo.p2t":"Ícone Arte Nova",
+    "mo.p2":"O antigo estabelecimento balnear",
+    "mo.p2d":"O pavilhão Liberty sobre estacas, símbolo de Mondello, para admirar num passeio pela marginal.",
+    "mo.p3t":"Natureza",
+    "mo.p3":"Reserva de Capo Gallo",
+    "mo.p3d":"Trilhos sobre o mar, pequenas enseadas e o farol: ideal para caminhadas e snorkeling.",
+    "mo.where":"Onde estamos",
+    "mo.d1":"Praia de Mondello",
+    "mo.d2":"Reserva de Capo Gallo",
+    "mo.d2v":"poucos minutos",
+    "mo.d3":"Catedral de Palermo",
+    "mo.d4":"Fontana Pretoria",
+    "mo.d5":"Aeroporto Falcone-Borsellino",
+    "ft.hosts":"Os vossos anfitriões: Michele & Rosy",
+    "ft.contacts":"Contactos",
+    "ft.also":"Também estamos no",
+    "ft.tax":"Taxa turística não incluída, a pagar à chegada.",
+    "ft.cancel":"Condições de cancelamento",
+    "ft.credits":"Fotos de Mondello da Wikimedia Commons:",
+    "gal.eyebrow":"Mondello em imagens",
+    "gal.title":"O golfo mais bonito de Palermo",
+    "mb.from":"Reserve direto, desde",
+    "mb.night":"/ noite",
+    "from":"desde",
+    "perNight":"/ noite",
+    "seeDates":"Ver datas",
+  },
+  sv: {
+    "nav.terrace":"Terrassen",
+    "nav.rooms":"Rum",
+    "nav.reviews":"Omdömen",
+    "nav.avail":"Tillgänglighet",
+    "cta.book":"Boka",
+    "cta.check":"Se tillgänglighet",
+    "cta.discover":"Upptäck boendet",
+    "cta.dates":"Välj datum",
+    "hero.eyebrow":"Via Elpide 1 · Mondello, Palermo",
+    "hero.title":"Mondellobukten, <em>från din terrass</em>",
+    "hero.sub":"Eleganta rum med balkong och havsutsikt och en panoramisk takterrass med utsikt mot Monte Pellegrino – bara 50 meter från stranden.",
+    "hero.exc":"Enastående",
+    "hero.reviews":"66 omdömen på Booking.com",
+    "intro.eyebrow":"Välkommen",
+    "intro.title":"Ett hus vid havet, omhändertaget som vårt eget",
+    "intro.p1":"La Terrazza del Sole är ett litet, nyrenoverat boende mitt i Mondello: två dubbelrum med balkong och havsutsikt, ett fullt utrustat gemensamt kök och en stor panoramaterrass för frukost i solen och en drink i solnedgången.",
+    "intro.p2":"Vi heter Michele och Rosy och tar gärna emot våra gäster som vänner: tips om de finaste stränderna, fiskrestaurangerna och utflykterna runt Palermo ingår alltid.",
+    "intro.s1":"till stranden i Mondello",
+    "intro.s2":"gästbetyg",
+    "intro.s3":"rum med balkong och havsutsikt",
+    "terr.eyebrow":"Husets hjärta",
+    "terr.title":"Panoramaterrassen",
+    "terr.lead":"Ett soldäck på taket med utsikt över bukten: solstolar, bord i skuggan av parasollet och på kvällen mjukt ljus och Monte Pellegrinos siluett i solnedgången.",
+    "terr.c1":"Frukost med havsutsikt",
+    "terr.c2":"I solnedgången",
+    "terr.c3":"Lunch utomhus",
+    "terr.c4":"Sommarkvällar",
+    "terr.f1":"☀️ Soldäck med solstolar",
+    "terr.f2":"⛱️ Skuggig matplats",
+    "terr.f3":"🌅 Utsikt över bukten och Monte Pellegrino",
+    "terr.f4":"✨ Kvällsbelysning",
+    "rooms.eyebrow":"Rummen",
+    "rooms.title":"Medelhavets två färger",
+    "rooms.lead":"Deluxe-dubbelrum med balkong och havsutsikt, smakfullt inredda och skinande rena. Alla med eget badrum.",
+    "sp.eyebrow":"Ytor att njuta av",
+    "sp.title":"Kök, balkonger och lugna hörn",
+    "sp.all":"Se alla bilder",
+    "rev.eyebrow":"Vad gästerna säger",
+    "rev.title":"Gästerna åker hem med solen på huden",
+    "rev.score":"Enastående<br>66 verifierade omdömen<br>på Booking.com",
+    "rev.src":"Verifierad gäst · Booking.com",
+    "bk.eyebrow":"Boka direkt",
+    "bk.title":"Välj dina datum",
+    "bk.lead":"Välj ankomst och avresa i kalendern. Bekräfta direkt med en handpenning online eller skicka en förfrågan utan förpliktelser.",
+    "bk.w1":"Bästa pris",
+    "bk.w1d":"Inga avgifter till bokningssajter",
+    "bk.w2":"Uppdaterad kalender",
+    "bk.w2d":"Synkad med Booking och Airbnb",
+    "bk.w3":"Direktkontakt",
+    "bk.w3d":"Du pratar med oss, inte med ett callcenter",
+    "bk.demo":"Förhandsvisning: de bokade datumen är exempel. Online visar kalendern de riktiga datumen från Booking och Airbnb.",
+    "bk.free":"Ledigt",
+    "bk.busy":"Bokat",
+    "bk.sel":"Valt",
+    "bk.stay":"Din vistelse",
+    "bk.in":"Ankomst",
+    "bk.out":"Avresa",
+    "bk.pick":"Välj datum för att se priset.",
+    "bk.h1":"Klicka på ankomstdagen.",
+    "bk.h2":"Välj nu avresa (minst {n} nätter).",
+    "bk.h3":"Perfekt! Fyll i dina uppgifter.",
+    "bk.night":"natt",
+    "bk.nights":"nätter",
+    "bk.clean":"Slutstädning",
+    "bk.total":"Totalt",
+    "bk.dep":"Handpenning online",
+    "bk.bal":"Resterande vid ankomst",
+    "bk.tax":"Turistskatt ingår inte.",
+    "season.bassa":"Lågsäsong",
+    "season.media":"Mellansäsong",
+    "season.alta":"Högsäsong",
+    "f.name":"För- och efternamn",
+    "f.guests":"Gäster",
+    "f.phone":"Telefon",
+    "f.notes":"Anteckningar (ankomsttid, önskemål…)",
+    "f.or":"eller skicka en förfrågan utan förpliktelser",
+    "f.secure":"Säker betalning med Stripe · kort, Apple Pay, Google Pay",
+    "f.pay":"Betala handpenning och bekräfta",
+    "f.payN":"Betala handpenning på {x} och bekräfta",
+    "f.errName":"Ange ditt namn.",
+    "f.errPay":"Ett giltigt namn och e-post krävs för att betala.",
+    "f.wait":"Vänta…",
+    "f.demoPay":"Förhandsvisning: här skulle gästen skickas till Stripes säkra betalsida. Fungerar när sajten är online.",
+    "f.fallback":". Du kan också skicka en förfrågan via WhatsApp eller e-post.",
+    "f.ok":"Betalningen är mottagen, tack! Du får snart en bekräftelse via e-post.",
+    "msg.hello":"Hej Michele och Rosy! Jag vill gärna boka: {u}.",
+    "msg.in":"Ankomst",
+    "msg.out":"Avresa",
+    "msg.guests":"Gäster",
+    "msg.price":"Pris på webbplatsen",
+    "msg.name":"Namn",
+    "msg.phone":"Telefon",
+    "msg.notes":"Anteckningar",
+    "msg.subj":"Bokningsförfrågan",
+    "mo.eyebrow":"Området",
+    "mo.title":"Mondello, Palermos strand",
+    "mo.lead":"Vit sand, turkost vatten och den gamla fiskebyn: Mondello är perfekt för badsemester på sommaren och för att upptäcka Palermo året runt.",
+    "mo.p1t":"50 meter bort",
+    "mo.p1":"Stranden",
+    "mo.p1d":"Strandklubbar och fri strand, grunt och kristallklart vatten – bara några steg från huset.",
+    "mo.p2t":"Jugendikon",
+    "mo.p2":"Det historiska badhuset",
+    "mo.p2d":"Jugendpaviljongen på pålar, Mondellos symbol, vackrast under en promenad längs strandpromenaden.",
+    "mo.p3t":"Natur",
+    "mo.p3":"Naturreservatet Capo Gallo",
+    "mo.p3d":"Stigar ovanför havet, små vikar och fyren: perfekt för vandring och snorkling.",
+    "mo.where":"Här finns vi",
+    "mo.d1":"Mondellos strand",
+    "mo.d2":"Naturreservatet Capo Gallo",
+    "mo.d2v":"några minuter",
+    "mo.d3":"Palermos katedral",
+    "mo.d4":"Fontana Pretoria",
+    "mo.d5":"Flygplatsen Falcone-Borsellino",
+    "ft.hosts":"Era värdar: Michele & Rosy",
+    "ft.contacts":"Kontakt",
+    "ft.also":"Finns även på",
+    "ft.tax":"Turistskatt ingår inte, betalas vid ankomst.",
+    "ft.cancel":"Avbokningsvillkor",
+    "ft.credits":"Bilder på Mondello från Wikimedia Commons:",
+    "gal.eyebrow":"Mondello i bilder",
+    "gal.title":"Palermos vackraste bukt",
+    "mb.from":"Boka direkt, från",
+    "mb.night":"/ natt",
+    "from":"från",
+    "perNight":"/ natt",
+    "seeDates":"Se datum",
+  }
+};
+let LANG = "it";
+const t = (k, v = {}) => (T[LANG][k] ?? T.it[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
+
+const PR_T = {"it": {"pr.title": "Prezzi a notte, per camera", "pr.sub": "Prenotando direttamente con noi paghi il 20% in meno rispetto ai portali.", "pr.period": "Periodo", "pr.portal": "Sui portali", "pr.direct": "Con noi", "pr.note": "Prezzo per camera e per notte. Tassa di soggiorno esclusa."}, "en": {"pr.title": "Nightly rates, per room", "pr.sub": "Book directly with us and pay 20% less than on the booking portals.", "pr.period": "Period", "pr.portal": "On portals", "pr.direct": "With us", "pr.note": "Price per room per night. City tax not included."}, "es": {"pr.title": "Precios por noche, por habitación", "pr.sub": "Reservando directamente con nosotros pagas un 20% menos que en los portales.", "pr.period": "Periodo", "pr.portal": "En portales", "pr.direct": "Con nosotros", "pr.note": "Precio por habitación y noche. Tasa turística no incluida."}, "de": {"pr.title": "Preise pro Nacht und Zimmer", "pr.sub": "Bei Direktbuchung zahlst du 20 % weniger als auf den Buchungsportalen.", "pr.period": "Zeitraum", "pr.portal": "Auf Portalen", "pr.direct": "Bei uns", "pr.note": "Preis pro Zimmer und Nacht. Kurtaxe nicht inbegriffen."}, "fr": {"pr.title": "Tarifs par nuit, par chambre", "pr.sub": "En réservant directement chez nous, vous payez 20 % de moins que sur les portails.", "pr.period": "Période", "pr.portal": "Sur les portails", "pr.direct": "Chez nous", "pr.note": "Prix par chambre et par nuit. Taxe de séjour non incluse."}, "ru": {"pr.title": "Цена за ночь, за номер", "pr.sub": "При прямом бронировании вы платите на 20% меньше, чем на порталах.", "pr.period": "Период", "pr.portal": "На порталах", "pr.direct": "У нас", "pr.note": "Цена за номер за ночь. Туристический налог не включён."}, "nl": {"pr.title": "Prijs per nacht, per kamer", "pr.sub": "Boek je direct bij ons, dan betaal je 20% minder dan op de boekingsportalen.", "pr.period": "Periode", "pr.portal": "Op portalen", "pr.direct": "Bij ons", "pr.note": "Prijs per kamer per nacht. Toeristenbelasting niet inbegrepen."}, "pl": {"pr.title": "Ceny za noc, za pokój", "pr.sub": "Rezerwując bezpośrednio u nas, płacisz o 20% mniej niż na portalach.", "pr.period": "Okres", "pr.portal": "Na portalach", "pr.direct": "U nas", "pr.note": "Cena za pokój za noc. Opłata klimatyczna nie wliczona."}, "pt": {"pr.title": "Preços por noite, por quarto", "pr.sub": "Reservando diretamente connosco paga menos 20% do que nos portais.", "pr.period": "Período", "pr.portal": "Nos portais", "pr.direct": "Connosco", "pr.note": "Preço por quarto e por noite. Taxa turística não incluída."}, "sv": {"pr.title": "Pris per natt och rum", "pr.sub": "Boka direkt hos oss så betalar du 20 % mindre än på bokningsportalerna.", "pr.period": "Period", "pr.portal": "På portaler", "pr.direct": "Hos oss", "pr.note": "Pris per rum och natt. Turistskatt ingår inte."}};
+for (const l in PR_T) if (T[l]) Object.assign(T[l], PR_T[l]);
+const REV_T = {"it": {"rev.q1": "«L'appartamento è nuovo, rifinito nei minimi dettagli e con gusto. Pulizia impeccabile… il vero fiore all'occhiello è la splendida terrazza panoramica.»", "rev.q2": "«Struttura accogliente e ben curata, gestita con grande disponibilità da Michele e Rosy. Gentilissimi davvero!! Camere pulite e una cucina super attrezzata.»", "rev.q3": "«…elegante, arredato con gusto ed estremamente pulito. Molto accogliente il terrazzo che dà verso il mare.»"}, "en": {"rev.q1": "“The apartment is new, finished with great care and taste. Impeccably clean… the real jewel is the splendid panoramic terrace.”", "rev.q2": "“Welcoming, well-kept property, run with great kindness by Michele and Rosy. Truly lovely hosts!! Clean rooms and a super well-equipped kitchen.”", "rev.q3": "“…elegant, tastefully furnished and extremely clean. The terrace facing the sea is very inviting.”"}, "es": {"rev.q1": "«El apartamento es nuevo, acabado con mucho detalle y buen gusto. Limpieza impecable… la verdadera joya es la espléndida terraza panorámica.»", "rev.q2": "«Alojamiento acogedor y muy cuidado, gestionado con gran amabilidad por Michele y Rosy. ¡¡Simpatiquísimos de verdad!! Habitaciones limpias y una cocina superequipada.»", "rev.q3": "«…elegante, decorado con gusto y extremadamente limpio. La terraza con vistas al mar es muy acogedora.»"}, "de": {"rev.q1": "„Die Wohnung ist neu, bis ins kleinste Detail geschmackvoll ausgestattet. Makellos sauber… das wahre Highlight ist die herrliche Panoramaterrasse.“", "rev.q2": "„Gemütliche, gepflegte Unterkunft, mit großer Hilfsbereitschaft von Michele und Rosy geführt. Wirklich superfreundlich!! Saubere Zimmer und eine bestens ausgestattete Küche.“", "rev.q3": "„…elegant, geschmackvoll eingerichtet und außerordentlich sauber. Die Terrasse mit Blick aufs Meer ist sehr einladend.“"}, "fr": {"rev.q1": "« L'appartement est neuf, fini dans les moindres détails et avec goût. Propreté impeccable… le vrai joyau est la splendide terrasse panoramique. »", "rev.q2": "« Hébergement chaleureux et très soigné, géré avec une grande disponibilité par Michele et Rosy. Vraiment adorables !! Chambres propres et cuisine super équipée. »", "rev.q3": "« …élégant, meublé avec goût et extrêmement propre. La terrasse donnant sur la mer est très accueillante. »"}, "ru": {"rev.q1": "«Апартаменты новые, отделаны со вкусом и до мельчайших деталей. Безупречная чистота… настоящая жемчужина — великолепная панорамная терраса.»", "rev.q2": "«Уютное, ухоженное жильё, которым с большой заботой управляют Микеле и Рози. Очень приятные хозяева!! Чистые номера и прекрасно оборудованная кухня.»", "rev.q3": "«…элегантно, со вкусом обставлено и предельно чисто. Очень уютная терраса с видом на море.»"}, "nl": {"rev.q1": "“Het appartement is nieuw, tot in de puntjes en met smaak afgewerkt. Smetteloos schoon… het echte pronkstuk is het prachtige panoramische terras.”", "rev.q2": "“Gezellig en verzorgd verblijf, met veel hulpvaardigheid beheerd door Michele en Rosy. Echt superaardig!! Schone kamers en een ruim uitgeruste keuken.”", "rev.q3": "“…elegant, smaakvol ingericht en uiterst schoon. Het terras met uitzicht op zee is erg gezellig.”"}, "pl": {"rev.q1": "„Apartament jest nowy, wykończony z dbałością o każdy szczegół i ze smakiem. Nienaganna czystość… prawdziwą perłą jest wspaniały taras widokowy.”", "rev.q2": "„Przytulny, zadbany obiekt, prowadzony z wielką uprzejmością przez Michele i Rosy. Naprawdę przemili gospodarze!! Czyste pokoje i świetnie wyposażona kuchnia.”", "rev.q3": "„…elegancki, gustownie urządzony i niezwykle czysty. Taras z widokiem na morze jest bardzo przytulny.”"}, "pt": {"rev.q1": "«O apartamento é novo, acabado ao pormenor e com muito bom gosto. Limpeza impecável… a verdadeira joia é o esplêndido terraço panorâmico.»", "rev.q2": "«Alojamento acolhedor e muito bem cuidado, gerido com grande disponibilidade por Michele e Rosy. Simpatiquíssimos mesmo!! Quartos limpos e uma cozinha super equipada.»", "rev.q3": "«…elegante, decorado com bom gosto e extremamente limpo. O terraço virado para o mar é muito acolhedor.»"}, "sv": {"rev.q1": "”Lägenheten är ny, snyggt och smakfullt avslutad in i minsta detalj. Skinande ren… det riktiga pärlan är den fantastiska panoramaterrassen.”", "rev.q2": "”Mysigt och välskött boende som drivs med stor tillmötesgående av Michele och Rosy. Verkligen supertrevliga!! Rena rum och ett mycket välutrustat kök.”", "rev.q3": "”…elegant, smakfullt inrett och extremt rent. Terrassen med havsutsikt är mycket inbjudande.”"}};
+for (const l in REV_T) if (T[l]) Object.assign(T[l], REV_T[l]);
+/* ---- Modalità SOLO RICHIESTE (calendario e pagamento disattivati). Per riattivarli: REQUEST_ONLY = false ---- */
+const REQUEST_ONLY = true; document.documentElement.classList.add("req");
+const REQ_T = {"it": {"bk.title": "Richiedi disponibilità", "bk.lead": "Scegli la camera, scrivici le date che ti interessano e invia la richiesta su WhatsApp o via email: ti rispondiamo di persona con disponibilità e prezzo.", "bk.w2": "Risposta diretta", "bk.w2d": "Ti rispondiamo noi, senza intermediari", "f.dates": "Date che ti interessano (es. dal 12 al 16 agosto)", "f.or": "Invia la richiesta senza impegno", "msg.dates": "Date", "cta.dates": "Richiedi disponibilità"}, "en": {"bk.title": "Check availability", "bk.lead": "Choose the room, tell us the dates you have in mind and send your request on WhatsApp or by email: we reply personally with availability and price.", "bk.w2": "Direct reply", "bk.w2d": "You hear from us, no middlemen", "f.dates": "Dates you have in mind (e.g. 12–16 August)", "f.or": "Send your request, no commitment", "msg.dates": "Dates", "cta.dates": "Check availability"}, "es": {"bk.title": "Consulta disponibilidad", "bk.lead": "Elige la habitación, dinos las fechas que te interesan y envía la solicitud por WhatsApp o por correo: te respondemos personalmente con disponibilidad y precio.", "bk.w2": "Respuesta directa", "bk.w2d": "Te respondemos nosotros, sin intermediarios", "f.dates": "Fechas que te interesan (p. ej. 12–16 de agosto)", "f.or": "Envía tu solicitud sin compromiso", "msg.dates": "Fechas", "cta.dates": "Consultar disponibilidad"}, "de": {"bk.title": "Verfügbarkeit anfragen", "bk.lead": "Wählen Sie das Zimmer, nennen Sie uns Ihre Wunschdaten und senden Sie die Anfrage per WhatsApp oder E-Mail: Wir antworten persönlich mit Verfügbarkeit und Preis.", "bk.w2": "Direkte Antwort", "bk.w2d": "Sie hören von uns, ohne Zwischenhändler", "f.dates": "Gewünschte Reisedaten (z. B. 12.–16. August)", "f.or": "Anfrage unverbindlich senden", "msg.dates": "Reisedaten", "cta.dates": "Verfügbarkeit anfragen"}, "fr": {"bk.title": "Demander la disponibilité", "bk.lead": "Choisissez la chambre, indiquez-nous vos dates et envoyez votre demande par WhatsApp ou par e-mail : nous vous répondons personnellement avec disponibilités et tarif.", "bk.w2": "Réponse directe", "bk.w2d": "Vous échangez avec nous, sans intermédiaire", "f.dates": "Dates souhaitées (ex. du 12 au 16 août)", "f.or": "Envoyez votre demande sans engagement", "msg.dates": "Dates", "cta.dates": "Demander la disponibilité"}, "ru": {"bk.title": "Запросить наличие мест", "bk.lead": "Выберите номер, укажите нужные даты и отправьте запрос в WhatsApp или по e-mail: мы лично ответим о наличии и цене.", "bk.w2": "Прямой ответ", "bk.w2d": "Вы общаетесь с нами, без посредников", "f.dates": "Нужные даты (например, 12–16 августа)", "f.or": "Отправьте запрос без обязательств", "msg.dates": "Даты", "cta.dates": "Запросить наличие"}, "nl": {"bk.title": "Beschikbaarheid aanvragen", "bk.lead": "Kies de kamer, geef de gewenste data door en stuur je aanvraag via WhatsApp of e-mail: wij antwoorden persoonlijk met beschikbaarheid en prijs.", "bk.w2": "Direct antwoord", "bk.w2d": "Je hoort van ons, zonder tussenpersonen", "f.dates": "Gewenste data (bijv. 12–16 augustus)", "f.or": "Verstuur je aanvraag vrijblijvend", "msg.dates": "Data", "cta.dates": "Beschikbaarheid aanvragen"}, "pl": {"bk.title": "Zapytaj o dostępność", "bk.lead": "Wybierz pokój, podaj interesujące Cię terminy i wyślij zapytanie przez WhatsApp lub e-mail: odpowiemy osobiście, podając dostępność i cenę.", "bk.w2": "Bezpośrednia odpowiedź", "bk.w2d": "Odpowiadamy my, bez pośredników", "f.dates": "Interesujące terminy (np. 12–16 sierpnia)", "f.or": "Wyślij zapytanie bez zobowiązań", "msg.dates": "Terminy", "cta.dates": "Zapytaj o dostępność"}, "pt": {"bk.title": "Pedir disponibilidade", "bk.lead": "Escolha o quarto, indique as datas que lhe interessam e envie o pedido por WhatsApp ou e-mail: respondemos pessoalmente com disponibilidade e preço.", "bk.w2": "Resposta direta", "bk.w2d": "Fala connosco, sem intermediários", "f.dates": "Datas pretendidas (ex. 12 a 16 de agosto)", "f.or": "Envie o pedido sem compromisso", "msg.dates": "Datas", "cta.dates": "Pedir disponibilidade"}, "sv": {"bk.title": "Fråga om tillgänglighet", "bk.lead": "Välj rum, berätta vilka datum du är intresserad av och skicka din förfrågan via WhatsApp eller e-post: vi svarar personligen med tillgänglighet och pris.", "bk.w2": "Direkt svar", "bk.w2d": "Du pratar med oss, utan mellanhänder", "f.dates": "Önskade datum (t.ex. 12–16 augusti)", "f.or": "Skicka din förfrågan utan förbindelse", "msg.dates": "Datum", "cta.dates": "Fråga om tillgänglighet"}};
+if (REQUEST_ONLY) for (const l in REQ_T) if (T[l]) Object.assign(T[l], REQ_T[l]);
+
+/* ---------------- camere ---------------- */
+const ROOMS = {
+  "camera-verde": {
+    color: "#5fae5a",
+    photos: ["verde-1","verde-2","verde-3","verde-4","verde-bagno","blu-bagno"],
+    it: { tag:"Camera matrimoniale Deluxe", d:"Toni verde salvia e legno chiaro, un letto matrimoniale comodissimo e la portafinestra che si apre sul balcone vista mare. Fresca e luminosa, per chi ama svegliarsi con la luce del mattino.", a:["Balcone vista mare","Letto matrimoniale","Bagno privato con doccia","Aria condizionata","Smart TV","Wi-Fi gratuito","Set di cortesia e asciugacapelli","Macchina caffè e bollitore"] },
+    en: { tag:"Deluxe double room", d:"Sage-green tones and light wood, a very comfortable double bed and French doors opening onto the sea-view balcony. Fresh and bright, for those who love waking up to morning light.", a:["Sea-view balcony","Double bed","Private bathroom with shower","Air conditioning","Smart TV","Free Wi-Fi","Toiletries and hairdryer","Coffee machine and kettle"] },
+    es: { tag:"Habitación doble Deluxe", d:"Tonos verde salvia y madera clara, una cama doble muy cómoda y un ventanal que se abre al balcón con vistas al mar. Fresca y luminosa, para quien ama despertarse con la luz de la mañana.", a:["Balcón con vistas al mar","Cama doble","Baño privado con ducha","Aire acondicionado","Smart TV","Wi-Fi gratis","Artículos de aseo y secador","Cafetera y hervidor"] },
+    de: { tag:"Deluxe-Doppelzimmer", d:"Salbeigrüne Töne und helles Holz, ein sehr bequemes Doppelbett und eine Fenstertür zum Balkon mit Meerblick. Frisch und hell – für alle, die gern mit dem Morgenlicht aufwachen.", a:["Balkon mit Meerblick","Doppelbett","Eigenes Bad mit Dusche","Klimaanlage","Smart-TV","Kostenloses WLAN","Pflegeprodukte und Föhn","Kaffeemaschine und Wasserkocher"] },
+    fr: { tag:"Chambre double Deluxe", d:"Tons vert sauge et bois clair, un lit double très confortable et une porte-fenêtre ouvrant sur le balcon vue mer. Fraîche et lumineuse, pour ceux qui aiment se réveiller avec la lumière du matin.", a:["Balcon vue mer","Lit double","Salle de bain privée avec douche","Climatisation","Smart TV","Wi-Fi gratuit","Produits d'accueil et sèche-cheveux","Machine à café et bouilloire"] },
+    ru: { tag:"Двухместный номер Делюкс", d:"Оттенки шалфея и светлое дерево, очень удобная двуспальная кровать и французское окно с выходом на балкон с видом на море. Свежий и светлый номер для тех, кто любит просыпаться с утренним светом.", a:["Балкон с видом на море","Двуспальная кровать","Собственная ванная с душем","Кондиционер","Smart TV","Бесплатный Wi-Fi","Туалетные принадлежности и фен","Кофемашина и чайник"] },
+    nl: {"tag": "Deluxe tweepersoonskamer", "d": "Saliegroene tinten en licht hout, een zeer comfortabel tweepersoonsbed en openslaande deuren naar het balkon met zeezicht. Fris en licht, voor wie graag wakker wordt met het ochtendlicht.", "a": ["Balkon met zeezicht", "Tweepersoonsbed", "Eigen badkamer met douche", "Airconditioning", "Smart-tv", "Gratis wifi", "Toiletartikelen en föhn", "Koffiezetapparaat en waterkoker"]},
+    pl: {"tag": "Pokój dwuosobowy Deluxe", "d": "Odcienie szałwiowej zieleni i jasne drewno, bardzo wygodne podwójne łóżko i porte-fenêtre z wyjściem na balkon z widokiem na morze. Świeży i jasny – dla tych, którzy lubią budzić się z porannym światłem.", "a": ["Balkon z widokiem na morze", "Łóżko podwójne", "Prywatna łazienka z prysznicem", "Klimatyzacja", "Smart TV", "Bezpłatne Wi-Fi", "Kosmetyki i suszarka", "Ekspres do kawy i czajnik"]},
+    pt: {"tag": "Quarto duplo Deluxe", "d": "Tons de verde-salva e madeira clara, uma cama de casal muito confortável e uma porta de sacada que abre para a varanda com vista mar. Fresco e luminoso, para quem gosta de acordar com a luz da manhã.", "a": ["Varanda com vista mar", "Cama de casal", "Casa de banho privativa com duche", "Ar condicionado", "Smart TV", "Wi-Fi gratuito", "Artigos de higiene e secador", "Máquina de café e chaleira"]},
+    sv: {"tag": "Deluxe dubbelrum", "d": "Salviagröna toner och ljust trä, en mycket bekväm dubbelsäng och franska dörrar ut mot balkongen med havsutsikt. Fräscht och ljust – för dig som gillar att vakna med morgonljuset.", "a": ["Balkong med havsutsikt", "Dubbelsäng", "Eget badrum med dusch", "Luftkonditionering", "Smart-TV", "Gratis wifi", "Hygienartiklar och hårtork", "Kaffemaskin och vattenkokare"]},
+  },
+  "camera-blu": {
+    color: "#2563a8",
+    photos: ["blu-1","blu-2","blu-3","blu-4","bagno-doccia","dettaglio-bagno"],
+    it: { tag:"Camera matrimoniale Deluxe", d:"Il blu del mare di Mondello portato in camera: dettagli marinari, scrivania per lo smart working e balcone affacciato sul golfo. Rilassante e piena di carattere.", a:["Balcone vista mare","Letto matrimoniale","Bagno privato con doccia","Aria condizionata","Smart TV","Wi-Fi gratuito","Scrivania","Macchina caffè e bollitore"] },
+    en: { tag:"Deluxe double room", d:"The blue of Mondello's sea brought indoors: nautical touches, a desk for remote work and a balcony overlooking the bay. Relaxing and full of character.", a:["Sea-view balcony","Double bed","Private bathroom with shower","Air conditioning","Smart TV","Free Wi-Fi","Desk","Coffee machine and kettle"] },
+    es: { tag:"Habitación doble Deluxe", d:"El azul del mar de Mondello dentro de la habitación: detalles marineros, escritorio para teletrabajar y balcón con vistas al golfo. Relajante y con mucho carácter.", a:["Balcón con vistas al mar","Cama doble","Baño privado con ducha","Aire acondicionado","Smart TV","Wi-Fi gratis","Escritorio","Cafetera y hervidor"] },
+    de: { tag:"Deluxe-Doppelzimmer", d:"Das Blau des Meeres von Mondello im Zimmer: maritime Details, ein Schreibtisch fürs Homeoffice und ein Balkon mit Blick auf den Golf. Entspannend und voller Charakter.", a:["Balkon mit Meerblick","Doppelbett","Eigenes Bad mit Dusche","Klimaanlage","Smart-TV","Kostenloses WLAN","Schreibtisch","Kaffeemaschine und Wasserkocher"] },
+    fr: { tag:"Chambre double Deluxe", d:"Le bleu de la mer de Mondello dans la chambre : touches marines, bureau pour le télétravail et balcon donnant sur le golfe. Reposante et pleine de caractère.", a:["Balcon vue mer","Lit double","Salle de bain privée avec douche","Climatisation","Smart TV","Wi-Fi gratuit","Bureau","Machine à café et bouilloire"] },
+    ru: { tag:"Двухместный номер Делюкс", d:"Синева моря Монделло в интерьере: морские детали, письменный стол для удалённой работы и балкон с видом на залив. Спокойный номер с характером.", a:["Балкон с видом на море","Двуспальная кровать","Собственная ванная с душем","Кондиционер","Smart TV","Бесплатный Wi-Fi","Письменный стол","Кофемашина и чайник"] },
+    nl: {"tag": "Deluxe tweepersoonskamer", "d": "Het blauw van de zee van Mondello in de kamer: maritieme details, een bureau om te werken en een balkon met uitzicht op de baai. Ontspannend en vol karakter.", "a": ["Balkon met zeezicht", "Tweepersoonsbed", "Eigen badkamer met douche", "Airconditioning", "Smart-tv", "Gratis wifi", "Bureau", "Koffiezetapparaat en waterkoker"]},
+    pl: {"tag": "Pokój dwuosobowy Deluxe", "d": "Błękit morza Mondello we wnętrzu: marynistyczne detale, biurko do pracy zdalnej i balkon z widokiem na zatokę. Relaksujący i pełen charakteru.", "a": ["Balkon z widokiem na morze", "Łóżko podwójne", "Prywatna łazienka z prysznicem", "Klimatyzacja", "Smart TV", "Bezpłatne Wi-Fi", "Biurko", "Ekspres do kawy i czajnik"]},
+    pt: {"tag": "Quarto duplo Deluxe", "d": "O azul do mar de Mondello dentro do quarto: detalhes marítimos, secretária para teletrabalho e varanda com vista para o golfo. Relaxante e cheio de personalidade.", "a": ["Varanda com vista mar", "Cama de casal", "Casa de banho privativa com duche", "Ar condicionado", "Smart TV", "Wi-Fi gratuito", "Secretária", "Máquina de café e chaleira"]},
+    sv: {"tag": "Deluxe dubbelrum", "d": "Mondellos blå hav flyttat inomhus: maritima detaljer, skrivbord för distansarbete och balkong mot bukten. Avkopplande och fullt av karaktär.", "a": ["Balkong med havsutsikt", "Dubbelsäng", "Eget badrum med dusch", "Luftkonditionering", "Smart-TV", "Gratis wifi", "Skrivbord", "Kaffemaskin och vattenkokare"]},
+  },
+};
+const SPACES = [
+  ["cucina-1", {it:["Cucina condivisa","Frigorifero, forno, piano cottura e tutto il necessario"],en:["Shared kitchen","Fridge, oven, hob and everything you need"],es:["Cocina compartida","Nevera, horno, placa y todo lo necesario"],de:["Gemeinschaftsküche","Kühlschrank, Backofen, Herd und alles Nötige"],fr:["Cuisine commune", "Réfrigérateur, four, plaques et tout le nécessaire"],ru:["Общая кухня", "Холодильник, духовка, плита и всё необходимое"],nl:["Gedeelde keuken", "Koelkast, oven, kookplaat en alles wat je nodig hebt"],pl:["Wspólna kuchnia", "Lodówka, piekarnik, płyta i wszystko, czego potrzebujesz"],pt:["Cozinha partilhada", "Frigorífico, forno, placa e tudo o que precisa"],sv:["Gemensamt kök", "Kylskåp, ugn, spis och allt du behöver"]}],
+  ["balcone-1",{it:["Balconi vista mare","Per un caffè all'aria aperta"],en:["Sea-view balconies","For coffee in the fresh air"],es:["Balcones con vistas al mar","Para un café al aire libre"],de:["Balkone mit Meerblick","Für einen Kaffee an der frischen Luft"],fr:["Balcons vue mer", "Pour un café en plein air"],ru:["Балконы с видом на море", "Для чашки кофе на свежем воздухе"],nl:["Balkons met zeezicht", "Voor een kopje koffie in de buitenlucht"],pl:["Balkony z widokiem na morze", "Na kawę na świeżym powietrzu"],pt:["Varandas com vista mar", "Para um café ao ar livre"],sv:["Balkonger med havsutsikt", "För en kopp kaffe i friska luften"]}],
+  ["soggiorno",{it:["Sala comune","Un angolo per leggere e rilassarsi"],en:["Common lounge","A corner to read and unwind"],es:["Sala común","Un rincón para leer y relajarse"],de:["Gemeinschaftsraum","Eine Ecke zum Lesen und Entspannen"],fr:["Salon commun", "Un coin pour lire et se détendre"],ru:["Общая гостиная", "Уголок для чтения и отдыха"],nl:["Gemeenschappelijke lounge", "Een hoekje om te lezen en te ontspannen"],pl:["Wspólny salon", "Kącik do czytania i relaksu"],pt:["Sala comum", "Um canto para ler e relaxar"],sv:["Gemensam lounge", "En hörna för läsning och avkoppling"]}],
+  ["balcone-3",{it:["Angoli all'ombra","Tra il verde e i colori di Sicilia"],en:["Shady corners","Greenery and Sicilian colours"],es:["Rincones a la sombra","Entre plantas y colores de Sicilia"],de:["Schattige Ecken","Zwischen Grün und sizilianischen Farben"],fr:["Coins à l'ombre", "Entre verdure et couleurs de Sicile"],ru:["Уголки в тени", "Зелень и сицилийские краски"],nl:["Schaduwrijke hoekjes", "Tussen het groen en de kleuren van Sicilië"],pl:["Zacienione zakątki", "Wśród zieleni i kolorów Sycylii"],pt:["Cantos à sombra", "Entre o verde e as cores da Sicília"],sv:["Skuggiga hörn", "Bland grönska och sicilianska färger"]}],
+  ["cucina-2", {it:["Pranzo in casa","Tavolo da pranzo luminoso"],en:["Meals at home","Bright dining table"],es:["Comer en casa","Mesa de comedor luminosa"],de:["Essen zu Hause","Heller Esstisch"],fr:["Repas à la maison", "Table à manger lumineuse"],ru:["Обед дома", "Светлый обеденный стол"],nl:["Eten in huis", "Lichte eettafel"],pl:["Posiłki w domu", "Jasny stół jadalny"],pt:["Refeições em casa", "Mesa de jantar luminosa"],sv:["Måltider hemma", "Ljust matbord"]}],
+  ["maioliche",{it:["Maioliche siciliane","I dettagli che fanno la differenza"],en:["Sicilian tiles","Details that make a difference"],es:["Azulejos sicilianos","Los detalles marcan la diferencia"],de:["Sizilianische Fliesen","Details, die den Unterschied machen"],fr:["Carreaux siciliens", "Les détails qui font la différence"],ru:["Сицилийская майолика", "Детали, которые важны"],nl:["Siciliaanse tegels", "De details maken het verschil"],pl:["Sycylijska majolika", "Detale robią różnicę"],pt:["Azulejos sicilianos", "Os detalhes fazem a diferença"],sv:["Sicilianskt kakel", "Detaljerna gör skillnaden"]}],
+];
+const GOLFO = [
+  ["golfo-dall-alto","big",{it:"Il golfo di Mondello dall'alto",en:"The bay of Mondello from above",es:"El golfo de Mondello desde lo alto",de:"Der Golf von Mondello von oben",fr:"Le golfe de Mondello vu d'en haut",ru:"Залив Монделло с высоты",nl:"De baai van Mondello van bovenaf",pl:"Zatoka Mondello z góry",pt:"O golfo de Mondello visto de cima",sv:"Mondellobukten ovanifrån"}],
+  ["pellegrino-da-capo-gallo","",{it:"Monte Pellegrino visto dal lato di Capo Gallo",en:"Monte Pellegrino seen from the Capo Gallo side",es:"El Monte Pellegrino desde el lado de Capo Gallo",de:"Monte Pellegrino von Capo Gallo aus gesehen",fr:"Le Monte Pellegrino vu du côté de Capo Gallo",ru:"Гора Пеллегрино со стороны Капо-Галло",nl:"Monte Pellegrino gezien vanaf Capo Gallo",pl:"Monte Pellegrino od strony Capo Gallo",pt:"O Monte Pellegrino visto do lado de Capo Gallo",sv:"Monte Pellegrino sett från Capo Gallo"}],
+  ["mondello-turchese","",{it:"Acqua turchese",en:"Turquoise water",es:"Agua turquesa",de:"Türkisfarbenes Wasser",fr:"Eau turquoise",ru:"Бирюзовая вода",nl:"Turquoise water",pl:"Turkusowa woda",pt:"Água turquesa",sv:"Turkost vatten"}],
+  ["mondello-golfo-drone","wide",{it:"Il golfo visto dal mare",en:"The bay seen from the sea",es:"El golfo visto desde el mar",de:"Der Golf vom Meer aus",fr:"Le golfe vu de la mer",ru:"Залив с моря",nl:"De baai gezien vanaf zee",pl:"Zatoka od strony morza",pt:"O golfo visto do mar",sv:"Bukten sedd från havet"}],
+  ["golfo-mondello","big",{it:"Il golfo e il borgo",en:"The bay and the village",es:"El golfo y el pueblo",de:"Der Golf und das Dorf",fr:"Le golfe et le village",ru:"Залив и деревня",nl:"De baai en het dorp",pl:"Zatoka i wioska",pt:"O golfo e a aldeia",sv:"Bukten och byn"}],
+  ["mondello-scogliere","",{it:"Scogliere a picco sul mare",en:"Cliffs above the sea",es:"Acantilados sobre el mar",de:"Klippen über dem Meer",fr:"Falaises au-dessus de la mer",ru:"Скалы над морем",nl:"Kliffen boven de zee",pl:"Klify nad morzem",pt:"Falésias sobre o mar",sv:"Klippor över havet"}],
+  ["mondello-barche","",{it:"Le barche dei pescatori",en:"The fishing boats",es:"Las barcas de los pescadores",de:"Die Fischerboote",fr:"Les barques des pêcheurs",ru:"Рыбацкие лодки",nl:"De vissersboten",pl:"Łodzie rybackie",pt:"Os barcos dos pescadores",sv:"Fiskebåtarna"}],
+  ["sirenetta","wide",{it:"La piazza della Sirenetta al tramonto",en:"Piazza della Sirenetta at sunset",es:"La plaza de la Sirenetta al atardecer",de:"Piazza della Sirenetta bei Sonnenuntergang",fr:"La place de la Sirenetta au coucher du soleil",ru:"Площадь Сиренетта на закате",nl:"Het Sirenetta-plein bij zonsondergang",pl:"Plac Sirenetta o zachodzie słońca",pt:"A praça da Sirenetta ao pôr do sol",sv:"Piazza della Sirenetta i solnedgången"}],
+];
+function renderGolfo() {
+  document.getElementById("gal").innerHTML = GOLFO.map(([img, cls, cap]) =>
+    `<figure class="${cls}" data-lb-src="${img}.webp"><img src="${img}.webp" alt="${cap[LANG] || cap.it}" loading="lazy"><figcaption>${cap[LANG] || cap.it}</figcaption></figure>`).join("");
+}
+const ALL_PHOTOS = ["hero","terrazza-1","terrazza-2","terrazza-3","terrazza-4","terrazza-tramonto","terrazza-notte","vista","vista-strada","aperitivo","verde-1","verde-2","verde-3","verde-4","verde-bagno","blu-1","blu-2","blu-3","blu-4","blu-bagno","cucina-1","cucina-2","cucina-3","soggiorno","balcone-1","balcone-2","balcone-3","bagno-doccia","dettaglio-bagno","maioliche","scala","esterno"].map(n => `${n}.webp`);
+
+/* Configurazione di riserva per l'anteprima (online arriva da /api/availability) */
+const FALLBACK = {
+  currency:"EUR", depositPercent:30,
+  seasons:[{id:"alta",from:"06-15",to:"09-15"},{id:"media",from:"04-01",to:"06-14"},{id:"media",from:"09-16",to:"10-31"},{id:"alta",from:"12-23",to:"01-06"}],
+  units:[
+    {id:"camera-verde",name:"Camera Verde",guests:2,minNights:2,cleaning:30,prices:{bassa:75,media:100,alta:145}},
+    {id:"camera-blu",name:"Camera Blu",guests:2,minNights:2,cleaning:30,prices:{bassa:75,media:100,alta:145}},
+  ],
+};
+
+/* ---- Prezzi: listino Airbnb (prezzo a notte) con sconto diretto del 20% ---- */
+const DIRECT_DISCOUNT = 0.20;
+const AIRBNB_RANGES = [["01-01","01-03",107],["01-04","04-14",131],["04-15","04-30",143],["05-01","05-31",154],["06-01","06-14",160],["06-15","06-30",166],["07-01","07-15",172],["07-16","08-22",178],["08-23","08-31",166],["09-01","09-15",160],["09-16","09-30",143],["10-01","12-31",131]];
+const airbnbPrice = ds => { const md = ds.slice(5); for (const [a, b, p] of AIRBNB_RANGES) if (md >= a && md <= b) return p; return 131; };
+const nightPrice = ds => Math.round(airbnbPrice(ds) * (1 - DIRECT_DISCOUNT));
+const DIRECT_PRICES = AIRBNB_RANGES.map(([a, b, p]) => [a, b, Math.round(p * (1 - DIRECT_DISCOUNT)), p]);
+
+/* ---------------- utilità date ---------------- */
+const toDate = s => new Date(s + "T00:00:00Z");
+const fmt = d => d.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = toDate(s); d.setUTCDate(d.getUTCDate() + n); return fmt(d); };
+const nightsBetween = (a, b) => { const o = []; for (let d = a; d < b; d = addDays(d, 1)) o.push(d); return o; };
+const TODAY = (() => { const n = new Date(); return fmt(new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()))); })();
+const loc = () => ({ it:"it-IT", en:"en-GB", es:"es-ES", de:"de-DE", fr:"fr-FR", ru:"ru-RU", nl:"nl-NL", pl:"pl-PL", pt:"pt-PT", sv:"sv-SE" })[LANG];
+const nice = s => toDate(s).toLocaleDateString(loc(), { weekday:"short", day:"numeric", month:"short", timeZone:"UTC" });
+const eur = n => "€ " + n.toLocaleString("it-IT");
+const UNIT_NAMES = { en:{"Camera Verde":"Green Room","Camera Blu":"Blue Room"}, es:{"Camera Verde":"Habitación Verde","Camera Blu":"Habitación Azul"}, de:{"Camera Verde":"Grünes Zimmer","Camera Blu":"Blaues Zimmer"}, fr:{"Camera Verde":"Chambre Verte","Camera Blu":"Chambre Bleue"}, ru:{"Camera Verde":"Зелёный номер","Camera Blu":"Синий номер"}, nl:{"Camera Verde":"Groene Kamer","Camera Blu":"Blauwe Kamer"}, pl:{"Camera Verde":"Pokój Zielony","Camera Blu":"Pokój Niebieski"}, pt:{"Camera Verde":"Quarto Verde","Camera Blu":"Quarto Azul"}, sv:{"Camera Verde":"Gröna rummet","Camera Blu":"Blå rummet"} };
+const unitName = u => UNIT_NAMES[LANG]?.[u.name] || u.name;
+
+let CFG = FALLBACK, BUSY = {}, DEMO = false;
+const state = { unit: "camera-verde", start: null, end: null, month: null };
+
+function seasonFor(ds) {
+  const md = ds.slice(5);
+  for (const s of CFG.seasons) { if (s.from <= s.to ? md >= s.from && md <= s.to : md >= s.from || md <= s.to) return s.id; }
+  return "bassa";
+}
+function quote(u, a, b) {
+  const by = {}; let sub = 0;
+  for (const n of nightsBetween(a, b)) { const p = nightPrice(n), s = "p" + p; sub += p; by[s] ??= { season:s, nights:0, price:p }; by[s].nights++; }
+  const total = sub + u.cleaning;
+  return { nights: nightsBetween(a, b).length, lines: Object.values(by), cleaning: u.cleaning, total, deposit: Math.round(total * CFG.depositPercent / 100) };
+}
+const unit = () => CFG.units.find(u => u.id === state.unit);
+const busySet = () => new Set(BUSY[state.unit] || []);
+function demoBusy() {
+  const mk = (o, l) => nightsBetween(addDays(TODAY, o), addDays(TODAY, o + l));
+  return { "camera-verde":[...mk(3,4),...mk(11,6),...mk(24,3),...mk(40,7)], "camera-blu":[...mk(1,2),...mk(8,5),...mk(19,9),...mk(35,4)] };
+}
+
+/* ---------------- render: camere, spazi ---------------- */
+const icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>';
+function renderRooms() {
+  document.getElementById("roomsList").innerHTML = CFG.units.map((u, i) => {
+    const r = ROOMS[u.id]; if (!r) return "";
+    const L = r[LANG], from = Math.min(...DIRECT_PRICES.map(x => x[2]));
+    return `<article class="room ${i % 2 ? "flip" : ""} reveal in" id="${u.id}">
+      <div class="room-gal">
+        <div class="room-main" data-room="${u.id}"><img src="${r.photos[0]}.webp" alt="${unitName(u)}" loading="lazy"></div>
+        <div class="thumbs">${r.photos.map((p, j) => `<button class="${j ? "" : "on"}" data-room="${u.id}" data-p="${p}" aria-label="Foto ${j + 1}"><img src="${p}.webp" alt="" loading="lazy"></button>`).join("")}</div>
+      </div>
+      <div>
+        <span class="tag"><i style="background:${r.color}"></i>${L.tag}</span>
+        <h3>${unitName(u)}</h3>
+        <p>${L.d}</p>
+        <ul class="amen">${L.a.map(x => `<li>${icon}${x}</li>`).join("")}</ul>
+        <div class="room-foot">
+          <div class="from">${t("from")} <b>${eur(from)}</b> ${t("perNight")}</div>
+          <a class="btn btn-sea" href="#prenota" data-pick="${u.id}">${t("seeDates")}</a>
+        </div>
+      </div></article>`;
+  }).join("");
+  document.querySelectorAll(".thumbs button").forEach(b => b.onclick = () => {
+    const main = document.querySelector(`.room-main[data-room="${b.dataset.room}"] img`);
+    main.style.opacity = 0; setTimeout(() => { main.src = `${b.dataset.p}.webp`; main.style.opacity = 1; }, 180);
+    b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  });
+  document.querySelectorAll(".room-main").forEach(m => m.onclick = () => {
+    const r = ROOMS[m.dataset.room]; const cur = m.querySelector("img").getAttribute("src");
+    openLB(r.photos.map(p => `${p}.webp`), cur);
+  });
+  document.querySelectorAll("[data-pick]").forEach(a => a.onclick = () => selectUnit(a.dataset.pick));
+  const minP = Math.min(...DIRECT_PRICES.map(x => x[2]));
+  document.getElementById("mbarPrice").textContent = eur(minP);
+}
+function renderPrices() {
+  const box = document.getElementById("priceTable"); if (!box) return;
+  const f = md => toDate("2027-" + md).toLocaleDateString(loc(), { day:"numeric", month:"short", timeZone:"UTC" });
+  box.innerHTML = DIRECT_PRICES.map(([a, b, p, ap]) =>
+    `<div class="pr-row"><span>${f(a)} – ${f(b)}</span><span class="pr-old">${eur(ap)}</span><b>${eur(p)}</b></div>`).join("");
+}
+function renderSpaces() {
+  document.getElementById("strip").innerHTML = SPACES.map(([img, txt]) =>
+    `<figure data-lb-src="${img}.webp"><img src="${img}.webp" alt="${txt[LANG][0]}" loading="lazy"><figcaption><b>${txt[LANG][0]}</b><span>${txt[LANG][1]}</span></figcaption></figure>`).join("");
+  bindLB();
+}
+
+/* ---------------- calendario ---------------- */
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = CFG.units.map(u => `<button role="tab" data-u="${u.id}" class="${u.id === state.unit ? "on" : ""}"><i style="background:${ROOMS[u.id]?.color || "#999"}"></i>${unitName(u)}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => selectUnit(b.dataset.u));
+}
+function selectUnit(id) {
+  state.unit = id; state.start = state.end = null;
+  renderTabs();
+  const u = unit();
+  document.getElementById("unitTitle").textContent = unitName(u);
+  document.getElementById("guests").innerHTML = Array.from({ length: u.guests }, (_, i) => `<option value="${i + 1}" ${i === u.guests - 1 ? "selected" : ""}>${i + 1}</option>`).join("");
+  render();
+}
+function canCheckout(d) {
+  const { start } = state; if (!start || d <= start) return false;
+  const n = nightsBetween(start, d), b = busySet();
+  return n.length >= unit().minNights && n.every(x => !b.has(x));
+}
+function monthHTML(y, m) {
+  const first = new Date(Date.UTC(y, m, 1));
+  const title = first.toLocaleDateString(loc(), { month:"long", year:"numeric", timeZone:"UTC" });
+  const lead = (first.getUTCDay() + 6) % 7, days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const b = busySet(), { start, end } = state, picking = start && !end;
+  const dows = ({ it:["L","M","M","G","V","S","D"], en:["M","T","W","T","F","S","S"], es:["L","M","X","J","V","S","D"], de:["M","D","M","D","F","S","S"], fr:["L","M","M","J","V","S","D"], ru:["П","В","С","Ч","П","С","В"], nl:["M","D","W","D","V","Z","Z"], pl:["P","W","Ś","C","P","S","N"], pt:["S","T","Q","Q","S","S","D"], sv:["M","T","O","T","F","L","S"] })[LANG];
+  let h = `<div class="month"><h4>${title}</h4><div class="grid">` + dows.map(x => `<div class="dow">${x}</div>`).join("") + "<div></div>".repeat(lead);
+  for (let i = 1; i <= days; i++) {
+    const ds = fmt(new Date(Date.UTC(y, m, i))), cls = ["day"]; let dis = false;
+    if (ds < TODAY) { cls.push("past"); dis = true; }
+    else if (picking && ds > start) { if (!canCheckout(ds)) { cls.push(b.has(ds) ? "busy" : "nogo"); dis = true; } }
+    else if (b.has(ds)) { cls.push("busy"); dis = true; }
+    if (ds === TODAY) cls.push("today");
+    if (ds === start) { cls.push("start"); if (!end) cls.push("solo"); dis = false; }
+    if (ds === end) cls.push("end");
+    if (start && end && ds > start && ds < end) cls.push("range");
+    h += `<button class="${cls.join(" ")}" data-d="${ds}" ${dis ? "disabled" : ""} aria-label="${nice(ds)}">${i}</button>`;
+  }
+  return h + "</div></div>";
+}
+function render() {
+  if (REQUEST_ONLY) { ["waBtn","mailBtn"].forEach(id => document.getElementById(id).disabled = false); return; }
+  const [y, m] = state.month;
+  document.getElementById("months").innerHTML = monthHTML(y, m) + monthHTML(m === 11 ? y + 1 : y, (m + 1) % 12);
+  document.querySelectorAll(".day[data-d]").forEach(b => b.onclick = () => pick(b.dataset.d));
+  const now = new Date(); document.getElementById("prev").disabled = y === now.getFullYear() && m === now.getMonth();
+  const u = unit();
+  document.getElementById("hint").textContent = !state.start ? t("bk.h1") : !state.end ? t("bk.h2", { n: u.minNights }) : t("bk.h3");
+  document.getElementById("inLbl").textContent = state.start ? nice(state.start) : "—";
+  document.getElementById("outLbl").textContent = state.end ? nice(state.end) : "—";
+  const rows = document.getElementById("rows"), ready = !!(state.start && state.end), pay = document.getElementById("payBtn");
+  if (ready) {
+    const q = quote(u, state.start, state.end);
+    rows.innerHTML = q.lines.map(l => `<div><span>${eur(l.price)} × ${l.nights} ${l.nights > 1 ? t("bk.nights") : t("bk.night")} </span><span>${eur(l.price * l.nights)}</span></div>`).join("") +
+      `<div><span>${t("bk.clean")}</span><span>${eur(q.cleaning)}</span></div>
+       <div class="tot"><span>${t("bk.total")} (${q.nights} ${t("bk.nights")})</span><span>${eur(q.total)}</span></div>
+       <div class="dep"><span>${t("bk.dep")} (${CFG.depositPercent}%)</span><span>${eur(q.deposit)}</span></div>
+       <div><span>${t("bk.bal")}</span><span>${eur(q.total - q.deposit)}</span></div>
+       <span class="note">${t("bk.tax")}</span>`;
+    pay.textContent = t("f.payN", { x: eur(q.deposit) });
+  } else { rows.innerHTML = `<div style="color:var(--muted)">${t("bk.pick")}</div>`; pay.textContent = t("f.pay"); }
+  ["payBtn","waBtn","mailBtn"].forEach(id => document.getElementById(id).disabled = !ready);
+}
+function pick(d) {
+  const b = busySet();
+  if (state.start && !state.end && d > state.start && canCheckout(d)) state.end = d;
+  else if (state.start && !state.end && d === state.start) state.start = null;
+  else if (!b.has(d) && d >= TODAY) { state.start = d; state.end = null; }
+  showMsg(""); render();
+}
+
+/* ---------------- invio ---------------- */
+function showMsg(x, kind = "err") { const m = document.getElementById("msg"); m.textContent = x; m.className = "msg" + (x ? " show " + kind : ""); }
+const formData = () => Object.fromEntries(new FormData(document.getElementById("form")));
+function requestText(f) {
+  if (REQUEST_ONLY) {
+    const u0 = unit();
+    return `${t("msg.hello", { u: unitName(u0) })}\n${t("msg.dates")}: ${f.dates || "—"}\n${t("msg.guests")}: ${f.guests}\n${t("msg.name")}: ${f.name}` +
+      (f.phone ? `\n${t("msg.phone")}: ${f.phone}` : "") + (f.email ? `\nEmail: ${f.email}` : "") + (f.notes ? `\n${t("msg.notes")}: ${f.notes}` : "");
+  }
+  const u = unit(), q = quote(u, state.start, state.end);
+  return `${t("msg.hello", { u: unitName(u) })}\n${t("msg.in")}: ${nice(state.start)}\n${t("msg.out")}: ${nice(state.end)} (${q.nights} ${t("bk.nights")})\n${t("msg.guests")}: ${f.guests}\n${t("msg.price")}: ${eur(q.total)}\n${t("msg.name")}: ${f.name}` +
+    (f.phone ? `\n${t("msg.phone")}: ${f.phone}` : "") + (f.email ? `\nEmail: ${f.email}` : "") + (f.notes ? `\n${t("msg.notes")}: ${f.notes}` : "");
+}
+document.getElementById("waBtn").onclick = () => { const f = formData(); if (!f.name) return showMsg(t("f.errName")); window.open(`https://wa.me/${CONTATTI.whatsapp}?text=${encodeURIComponent(requestText(f))}`, "_blank", "noopener"); };
+document.getElementById("mailBtn").onclick = () => { const f = formData(); if (!f.name) return showMsg(t("f.errName")); location.href = `mailto:${CONTATTI.email}?subject=${encodeURIComponent(t("msg.subj") + " – " + unitName(unit()))}&body=${encodeURIComponent(requestText(f))}`; };
+document.getElementById("payBtn").onclick = async () => {
+  const f = formData();
+  if (!f.name || !/^\S+@\S+\.\S+$/.test(f.email || "")) return showMsg(t("f.errPay"));
+  if (DEMO) return showMsg(t("f.demoPay"), "ok");
+  const btn = document.getElementById("payBtn"); btn.disabled = true; btn.textContent = t("f.wait");
+  try {
+    const r = await fetch("/api/checkout", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ ...f, unitId: state.unit, checkin: state.start, checkout: state.end }) });
+    const data = await r.json(); if (!r.ok) throw new Error(data.error || "Errore");
+    location.href = data.url;
+  } catch (e) { showMsg(e.message + t("f.fallback")); render(); }
+};
+document.getElementById("prev").onclick = () => { let [y, m] = state.month; m--; if (m < 0) { m = 11; y--; } state.month = [y, m]; render(); };
+document.getElementById("next").onclick = () => { let [y, m] = state.month; m++; if (m > 11) { m = 0; y++; } state.month = [y, m]; render(); };
+
+/* ---------------- lightbox ---------------- */
+const lb = { list: [], i: 0 };
+function openLB(list, src) { lb.list = list; lb.i = Math.max(0, list.indexOf(src)); showLB(); document.getElementById("lb").classList.add("open"); document.body.style.overflow = "hidden"; }
+function showLB() { document.getElementById("lbImg").src = lb.list[lb.i]; document.getElementById("lbCap").textContent = `${lb.i + 1} / ${lb.list.length}`; }
+function closeLB() { document.getElementById("lb").classList.remove("open"); document.body.style.overflow = ""; }
+const step = d => { lb.i = (lb.i + d + lb.list.length) % lb.list.length; showLB(); };
+document.querySelector("#lb .x").onclick = closeLB;
+document.querySelector("#lb .p").onclick = () => step(-1);
+document.querySelector("#lb .n").onclick = () => step(1);
+document.getElementById("lb").addEventListener("click", e => { if (e.target.id === "lb") closeLB(); });
+document.addEventListener("keydown", e => { if (!document.getElementById("lb").classList.contains("open")) return; if (e.key === "Escape") closeLB(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+function bindLB() {
+  document.querySelectorAll("[data-lb-src]").forEach(el => el.onclick = () => {
+    const group = [...el.parentElement.querySelectorAll("[data-lb-src]")].map(x => x.dataset.lbSrc);
+    openLB(group, el.dataset.lbSrc);
+  });
+  document.querySelectorAll("img[data-lb]").forEach(el => el.onclick = () => openLB(ALL_PHOTOS, el.getAttribute("src")));
+}
+document.getElementById("allPhotos").onclick = () => openLB(ALL_PHOTOS, ALL_PHOTOS[0]);
+
+/* ---------------- lingua ---------------- */
+function applyLang(l) {
+  LANG = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.getElementById("langCode").textContent = l.toUpperCase();
+  renderRooms(); renderPrices(); renderGolfo(); renderSpaces(); selectUnit(state.unit);
+  try { localStorage.setItem("lang", l); } catch {}
+}
+document.getElementById("langBtn").onclick = () => openWelcome();
+
+/* ---------------- benvenuto / scelta lingua ---------------- */
+const LANGS = [["it","Italiano","Benvenuti"],["en","English","Welcome"],["de","Deutsch","Willkommen"],["fr","Français","Bienvenue"],["es","Español","Bienvenidos"],["nl","Nederlands","Welkom"],["pl","Polski","Witamy"],["pt","Português","Bem-vindos"],["sv","Svenska","Välkommen"],["ru","Русский","Добро пожаловать"]];
+let helloTimer;
+function openWelcome() {
+  const w = document.getElementById("welcome");
+  document.getElementById("wLangs").innerHTML = LANGS.map(([c, n]) => `<button lang="${c}" data-l="${c}" class="${c === LANG ? "cur" : ""}">${n}<small>${c.toUpperCase()}</small></button>`).join("");
+  document.querySelectorAll("#wLangs button").forEach(b => b.onclick = () => chooseLang(b.dataset.l));
+  w.classList.remove("hide"); document.body.style.overflow = "hidden";
+  let i = 0; const h = document.getElementById("wHello"); clearInterval(helloTimer);
+  helloTimer = setInterval(() => { i = (i + 1) % LANGS.length; h.style.opacity = 0; setTimeout(() => { h.textContent = LANGS[i][2]; h.style.opacity = .95; }, 400); }, 2200);
+}
+function chooseLang(l) {
+  applyLang(l); clearInterval(helloTimer);
+  try { localStorage.setItem("langChosen", "1"); } catch {}
+  document.getElementById("welcome").classList.add("hide"); document.body.style.overflow = ""; scrollTo(0, 0);
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("welcome").classList.contains("hide")) chooseLang(LANG); });
+
+/* ---------------- avvio ---------------- */
+(async function init() {
+  const now = new Date(); state.month = [now.getFullYear(), now.getMonth()];
+  document.getElementById("footMail").textContent = CONTATTI.email;
+  document.getElementById("footMail").href = "mailto:" + CONTATTI.email;
+  document.getElementById("footWa").href = "https://wa.me/" + CONTATTI.whatsapp;
+  try {
+    if (REQUEST_ONLY || location.protocol === "file:") throw 0;
+    const r = await fetch("/api/availability"); if (!r.ok) throw 0;
+    const data = await r.json(); if (!data.busy) throw 0;
+    CFG = data; BUSY = data.busy;
+  } catch { DEMO = true; BUSY = demoBusy(); if (!REQUEST_ONLY) document.getElementById("demoNote").hidden = false; }
+  state.unit = CFG.units[0].id;
+  let saved = null; try { saved = localStorage.getItem("lang"); } catch {}
+  const nav = (navigator.language || "it").slice(0, 2);
+  applyLang(T[saved] ? saved : T[nav] ? nav : "en");
+  let chosen = null; try { chosen = localStorage.getItem("langChosen"); } catch {}
+  if (!chosen && !new URLSearchParams(location.search).get("esito")) openWelcome(); else document.getElementById("welcome").classList.add("hide");
+
+  // video drone in apertura (solo se il file esiste e l'utente non ha chiesto meno animazioni)
+  const hv = document.getElementById("heroVideo");
+  if (location.protocol !== "file:" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    fetch("video/drone.mp4", { method: "HEAD" }).then(r => {
+      if (!r.ok) return;
+      hv.src = "video/drone.mp4"; hv.addEventListener("playing", () => hv.classList.add("on"), { once: true }); hv.play().catch(() => {});
+    }).catch(() => {});
+  }
+
+  // header solido dopo l'hero, barra mobile, animazioni
+  const hdr = document.getElementById("hdr"), mbar = document.getElementById("mbar");
+  const onScroll = () => { const y = scrollY; hdr.classList.toggle("solid", y > 60); const pr = document.getElementById("prenota").getBoundingClientRect(); mbar.classList.toggle("show", y > innerHeight * .8 && (pr.top > innerHeight || pr.bottom < 0)); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  if (new URLSearchParams(location.search).get("esito") === "ok") {
+    const x = document.createElement("div"); x.className = "toast"; x.textContent = t("f.ok"); document.body.appendChild(x); setTimeout(() => x.remove(), 7000);
+  }
+})();
+</script>
+<style>
+.pol{position:fixed;inset:0;z-index:80;background:rgba(4,22,30,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.pol.open{display:flex}
+.pol-box{background:#fff;color:#1c272c;border-radius:18px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:30px;box-shadow:0 18px 40px -20px rgba(8,57,77,.5)}
+.pol-box h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;color:#08394d;margin-bottom:14px;line-height:1.1}
+.pol-box p{margin:0 0 12px;line-height:1.6}
+.pol-box .btn{margin-top:8px}
+</style>
+<script>
+(function(){var p=document.getElementById("pol"),l=document.getElementById("polLink");
+l.addEventListener("click",function(e){e.preventDefault();p.classList.add("open")});
+document.getElementById("polX").addEventListener("click",function(){p.classList.remove("open")});
+p.addEventListener("click",function(e){if(e.target===p)p.classList.remove("open")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")p.classList.remove("open")});})();
+</script>
+
+</body></html>
