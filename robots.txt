@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laterrazzadelsoledimondello.it/sitemap.xml
