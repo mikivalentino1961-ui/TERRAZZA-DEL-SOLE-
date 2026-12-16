@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
-.req .cal-box,.req .dates,.req #rows,.req #payBtn,.req .secure,.req .demo,.req #unitTitle{display:none!important}
-.req .book{grid-template-columns:minmax(0,600px)}
-.req .side{position:static}
+.req:not(.cal) .cal-box,.req:not(.cal) .dates,.req:not(.cal) #rows,.req #payBtn,.req .secure,.req .demo,.req #unitTitle{display:none!important}
+.req.cal .reqonly,.req.cal .dep{display:none!important}
+.req:not(.cal) .book{grid-template-columns:minmax(0,600px)}
+.req:not(.cal) .side{position:static}
 </style>
-</head><body>
-<title>La Terrazza del Sole di Mondello</title>
-<meta name="description" content="Camere con balcone vista mare e terrazza panoramica su Monte Pellegrino, a 50 metri dalla spiaggia di Mondello (Palermo). Prenota direttamente al miglior prezzo.">
-<meta property="og:title" content="La Terrazza del Sole di Mondello">
-<meta property="og:description" content="Terrazza panoramica sul golfo di Mondello, a 50 m dalla spiaggia. Prenota diretto.">
-<meta property="og:image" content="hero.webp">
+<title>La Terrazza del Sole di Mondello – Camere vista mare a Mondello, Palermo</title>
+<meta name="description" content="Due camere con balcone vista mare e terrazza panoramica a 50 m dalla spiaggia di Mondello (Palermo). Prenota direttamente e paghi il 20% in meno.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://laterrazzadelsoledimondello.it/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Terrazza del Sole di Mondello">
+<meta property="og:url" content="https://laterrazzadelsoledimondello.it/">
+<meta property="og:title" content="La Terrazza del Sole di Mondello – Camere vista mare a Mondello, Palermo">
+<meta property="og:description" content="Due camere con balcone vista mare e terrazza panoramica a 50 m dalla spiaggia di Mondello (Palermo). Prenota direttamente e paghi il 20% in meno.">
+<meta property="og:image" content="https://laterrazzadelsoledimondello.it/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "La Terrazza del Sole di Mondello", "url": "https://laterrazzadelsoledimondello.it/", "image": ["https://laterrazzadelsoledimondello.it/hero.webp", "https://laterrazzadelsoledimondello.it/terrazza-1.webp", "https://laterrazzadelsoledimondello.it/verde-1.webp", "https://laterrazzadelsoledimondello.it/blu-1.webp"], "description": "Due camere con balcone vista mare e terrazza panoramica a 50 m dalla spiaggia di Mondello (Palermo). Prenota direttamente e paghi il 20% in meno.", "telephone": "+393285620091", "priceRange": "€86–€142", "address": {"@type": "PostalAddress", "streetAddress": "Via Elpide 1", "addressLocality": "Mondello", "addressRegion": "PA", "postalCode": "90151", "addressCountry": "IT"}, "sameAs": ["https://www.booking.com/hotel/it/la-terrazza-del-sole-di-mondello.it.html", "https://www.airbnb.it/rooms/1189008697244116043", "https://www.airbnb.it/rooms/1209164453336187707"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Balcone vista mare", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Terrazza panoramica", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Aria condizionata", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Cucina comune attrezzata", "value": true}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -47,6 +54,7 @@ section{padding:96px 0}
 
 /* ---------- welcome ---------- */
 .welcome{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;color:#fff;overflow:auto;transition:opacity .7s ease,visibility .7s}
+.w-rating{margin:38px auto 8px;width:fit-content;text-align:left}@media(max-width:520px){.w-rating{margin-top:20px;padding:8px 18px 8px 8px}.w-rating b{font-size:1.5rem}}
 .welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
 .welcome>img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;animation:kbw 24s ease-out forwards}
 @keyframes kbw{from{transform:scale(1.12)}to{transform:scale(1)}}
@@ -307,15 +315,18 @@ footer .legal a{color:#b9cfd8}
 .all-photos{margin-top:30px}
 .toast{position:fixed;left:50%;top:86px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:14px 22px;border-radius:12px;box-shadow:var(--shadow);z-index:70;font-weight:500;max-width:90vw}
 </style>
+</head><body>
+
 
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
   <img src="benvenuto.webp" alt="Il golfo di Mondello visto dall'alto">
   <div class="w-in">
     <svg class="w-logo" width="54" height="54" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="14" r="8" fill="#f4b740"/><path d="M2 24q7.5-5 15 0t15 0v8H2z" fill="#fff"/></svg>
     <h1 id="wTitle">La Terrazza del Sole<span>di Mondello</span></h1>
+    <div class="rating big w-rating"><b>9,7</b><span><strong data-i18n="hero.exc">Eccezionale</strong><span data-i18n="hero.reviews">66 recensioni su Booking.com</span></span></div>
     <p class="w-hello" id="wHello">Benvenuti</p>
     <div class="w-langs" id="wLangs"></div>
-    <p class="w-foot">Via Elpide 1 · Mondello, Palermo · ★ 9,7 Booking.com</p>
+    <p class="w-foot">Via Elpide 1 · Mondello, Palermo</p>
   </div>
 </div>
 
@@ -386,7 +397,7 @@ footer .legal a{color:#b9cfd8}
       <figure data-lb-src="terrazza-1.webp"><img src="terrazza-1.webp" alt="Terrazza con tavolino e vista su Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c1">Colazione vista mare</figcaption></figure>
       <figure data-lb-src="terrazza-tramonto.webp"><img src="terrazza-tramonto.webp" alt="Terrazza al tramonto" loading="lazy"><figcaption data-i18n="terr.c2">Al tramonto</figcaption></figure>
       <figure data-lb-src="terrazza-2.webp"><img src="terrazza-2.webp" alt="Area pranzo all'aperto con ombrellone" loading="lazy"><figcaption data-i18n="terr.c3">Pranzo all'aperto</figcaption></figure>
-      <figure class="wide" data-lb-src="terrazza-notte.webp"><img src="terrazza-notte.webp" alt="Terrazza illuminata di sera" loading="lazy"><figcaption data-i18n="terr.c4">Le serate d'estate</figcaption></figure>
+      <figure class="wide" data-lb-src="terrazza-4.webp"><img src="terrazza-4.webp" alt="Terrazza con vista sul golfo di Mondello e Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c4">Le serate d'estate</figcaption></figure>
     </div>
     <ul class="terr-feat">
       <li data-i18n="terr.f1">☀️ Solarium con lettini</li><li data-i18n="terr.f2">⛱️ Zona pranzo ombreggiata</li><li data-i18n="terr.f3">🌅 Vista su golfo e Monte Pellegrino</li><li data-i18n="terr.f4">✨ Illuminazione serale</li>
@@ -605,7 +616,7 @@ const T = {
     "intro.s1":"dalla spiaggia di Mondello","intro.s2":"valutazione degli ospiti","intro.s3":"camere con balcone vista mare",
     "terr.eyebrow":"Il cuore della casa","terr.title":"La terrazza panoramica",
     "terr.lead":"Un solarium sul tetto con vista sul golfo: lettini per prendere il sole, tavoli all'ombra dell'ombrellone e, la sera, luci soffuse e il profilo di Monte Pellegrino che si accende al tramonto.",
-    "terr.c1":"Colazione vista mare","terr.c2":"Al tramonto","terr.c3":"Pranzo all'aperto","terr.c4":"Le serate d'estate",
+    "terr.c1":"Colazione vista mare","terr.c2":"Al tramonto","terr.c3":"Pranzo all'aperto","terr.c4":"Vista sul golfo",
     "terr.f1":"☀️ Solarium con lettini","terr.f2":"⛱️ Zona pranzo ombreggiata","terr.f3":"🌅 Vista su golfo e Monte Pellegrino","terr.f4":"✨ Illuminazione serale",
     "rooms.eyebrow":"Le camere","rooms.title":"Due colori del Mediterraneo",
     "rooms.lead":"Camere matrimoniali Deluxe con balcone e vista mare, arredate con gusto e pulite in modo impeccabile. Ognuna ha il suo bagno privato.",
@@ -646,7 +657,7 @@ const T = {
     "intro.s1":"from Mondello beach","intro.s2":"guest rating","intro.s3":"rooms with sea-view balcony",
     "terr.eyebrow":"The heart of the house","terr.title":"The panoramic terrace",
     "terr.lead":"A rooftop sun deck overlooking the bay: loungers for sunbathing, tables in the shade of the umbrella and, in the evening, soft lights and the outline of Monte Pellegrino glowing at sunset.",
-    "terr.c1":"Breakfast with a view","terr.c2":"At sunset","terr.c3":"Lunch outdoors","terr.c4":"Summer evenings",
+    "terr.c1":"Breakfast with a view","terr.c2":"At sunset","terr.c3":"Lunch outdoors","terr.c4":"View over the bay",
     "terr.f1":"☀️ Sun deck with loungers","terr.f2":"⛱️ Shaded dining area","terr.f3":"🌅 Bay & Monte Pellegrino views","terr.f4":"✨ Evening lighting",
     "rooms.eyebrow":"The rooms","rooms.title":"Two colours of the Mediterranean",
     "rooms.lead":"Deluxe double rooms with balcony and sea view, tastefully furnished and spotlessly clean. Each has its own private bathroom.",
@@ -687,7 +698,7 @@ const T = {
     "intro.s1":"de la playa de Mondello","intro.s2":"puntuación de los huéspedes","intro.s3":"habitaciones con balcón al mar",
     "terr.eyebrow":"El corazón de la casa","terr.title":"La terraza panorámica",
     "terr.lead":"Un solárium en la azotea con vistas al golfo: tumbonas para tomar el sol, mesas a la sombra de la sombrilla y, por la noche, luces suaves y la silueta del Monte Pellegrino iluminada por el atardecer.",
-    "terr.c1":"Desayuno con vistas al mar","terr.c2":"Al atardecer","terr.c3":"Comida al aire libre","terr.c4":"Noches de verano",
+    "terr.c1":"Desayuno con vistas al mar","terr.c2":"Al atardecer","terr.c3":"Comida al aire libre","terr.c4":"Vista al golfo",
     "terr.f1":"☀️ Solárium con tumbonas","terr.f2":"⛱️ Zona de comedor con sombra","terr.f3":"🌅 Vistas al golfo y al Monte Pellegrino","terr.f4":"✨ Iluminación nocturna",
     "rooms.eyebrow":"Las habitaciones","rooms.title":"Dos colores del Mediterráneo",
     "rooms.lead":"Habitaciones dobles Deluxe con balcón y vistas al mar, decoradas con gusto e impecablemente limpias. Cada una tiene su baño privado.",
@@ -728,7 +739,7 @@ const T = {
     "intro.s1":"zum Strand von Mondello","intro.s2":"Gästebewertung","intro.s3":"Zimmer mit Meerblick-Balkon",
     "terr.eyebrow":"Das Herz des Hauses","terr.title":"Die Panoramaterrasse",
     "terr.lead":"Ein Sonnendeck auf dem Dach mit Blick über den Golf: Liegen zum Sonnenbaden, Tische im Schatten des Sonnenschirms und abends sanftes Licht und die Silhouette des Monte Pellegrino im Abendrot.",
-    "terr.c1":"Frühstück mit Meerblick","terr.c2":"Bei Sonnenuntergang","terr.c3":"Mittagessen im Freien","terr.c4":"Sommerabende",
+    "terr.c1":"Frühstück mit Meerblick","terr.c2":"Bei Sonnenuntergang","terr.c3":"Mittagessen im Freien","terr.c4":"Blick auf den Golf",
     "terr.f1":"☀️ Sonnendeck mit Liegen","terr.f2":"⛱️ Schattiger Essbereich","terr.f3":"🌅 Blick auf Golf und Monte Pellegrino","terr.f4":"✨ Abendbeleuchtung",
     "rooms.eyebrow":"Die Zimmer","rooms.title":"Zwei Farben des Mittelmeers",
     "rooms.lead":"Deluxe-Doppelzimmer mit Balkon und Meerblick, geschmackvoll eingerichtet und makellos sauber. Jedes mit eigenem Bad.",
@@ -784,7 +795,7 @@ const T = {
     "terr.c1":"Petit-déjeuner vue mer",
     "terr.c2":"Au coucher du soleil",
     "terr.c3":"Déjeuner en plein air",
-    "terr.c4":"Soirées d'été",
+    "terr.c4":"Vue sur le golfe",
     "terr.f1":"☀️ Solarium avec transats",
     "terr.f2":"⛱️ Coin repas ombragé",
     "terr.f3":"🌅 Vue sur le golfe et le Monte Pellegrino",
@@ -912,7 +923,7 @@ const T = {
     "terr.c1":"Завтрак с видом на море",
     "terr.c2":"На закате",
     "terr.c3":"Обед на свежем воздухе",
-    "terr.c4":"Летние вечера",
+    "terr.c4":"Вид на залив",
     "terr.f1":"☀️ Солярий с шезлонгами",
     "terr.f2":"⛱️ Обеденная зона в тени",
     "terr.f3":"🌅 Вид на залив и гору Пеллегрино",
@@ -1040,7 +1051,7 @@ const T = {
     "terr.c1":"Ontbijt met zeezicht",
     "terr.c2":"Bij zonsondergang",
     "terr.c3":"Lunch in de buitenlucht",
-    "terr.c4":"Zomeravonden",
+    "terr.c4":"Uitzicht op de baai",
     "terr.f1":"☀️ Zonneterras met ligbedden",
     "terr.f2":"⛱️ Schaduwrijke eethoek",
     "terr.f3":"🌅 Uitzicht op baai en Monte Pellegrino",
@@ -1168,7 +1179,7 @@ const T = {
     "terr.c1":"Śniadanie z widokiem na morze",
     "terr.c2":"O zachodzie słońca",
     "terr.c3":"Obiad na świeżym powietrzu",
-    "terr.c4":"Letnie wieczory",
+    "terr.c4":"Widok na zatokę",
     "terr.f1":"☀️ Solarium z leżakami",
     "terr.f2":"⛱️ Zacieniona strefa jadalna",
     "terr.f3":"🌅 Widok na zatokę i Monte Pellegrino",
@@ -1296,7 +1307,7 @@ const T = {
     "terr.c1":"Pequeno-almoço com vista mar",
     "terr.c2":"Ao pôr do sol",
     "terr.c3":"Almoço ao ar livre",
-    "terr.c4":"Noites de verão",
+    "terr.c4":"Vista para o golfo",
     "terr.f1":"☀️ Solário com espreguiçadeiras",
     "terr.f2":"⛱️ Zona de refeições à sombra",
     "terr.f3":"🌅 Vista para o golfo e o Monte Pellegrino",
@@ -1424,7 +1435,7 @@ const T = {
     "terr.c1":"Frukost med havsutsikt",
     "terr.c2":"I solnedgången",
     "terr.c3":"Lunch utomhus",
-    "terr.c4":"Sommarkvällar",
+    "terr.c4":"Utsikt över viken",
     "terr.f1":"☀️ Soldäck med solstolar",
     "terr.f2":"⛱️ Skuggig matplats",
     "terr.f3":"🌅 Utsikt över bukten och Monte Pellegrino",
@@ -1535,6 +1546,7 @@ const REV_T = {"it": {"rev.q1": "«L'appartamento è nuovo, rifinito nei minimi 
 for (const l in REV_T) if (T[l]) Object.assign(T[l], REV_T[l]);
 /* ---- Modalità SOLO RICHIESTE (calendario e pagamento disattivati). Per riattivarli: REQUEST_ONLY = false ---- */
 const REQUEST_ONLY = true; document.documentElement.classList.add("req");
+let CAL = false; /* diventa true solo se /api/availability risponde: calendario con date occupate, senza pagamento */
 const REQ_T = {"it": {"bk.title": "Richiedi disponibilità", "bk.lead": "Scegli la camera, scrivici le date che ti interessano e invia la richiesta su WhatsApp o via email: ti rispondiamo di persona con disponibilità e prezzo.", "bk.w2": "Risposta diretta", "bk.w2d": "Ti rispondiamo noi, senza intermediari", "f.dates": "Date che ti interessano (es. dal 12 al 16 agosto)", "f.or": "Invia la richiesta senza impegno", "msg.dates": "Date", "cta.dates": "Richiedi disponibilità"}, "en": {"bk.title": "Check availability", "bk.lead": "Choose the room, tell us the dates you have in mind and send your request on WhatsApp or by email: we reply personally with availability and price.", "bk.w2": "Direct reply", "bk.w2d": "You hear from us, no middlemen", "f.dates": "Dates you have in mind (e.g. 12–16 August)", "f.or": "Send your request, no commitment", "msg.dates": "Dates", "cta.dates": "Check availability"}, "es": {"bk.title": "Consulta disponibilidad", "bk.lead": "Elige la habitación, dinos las fechas que te interesan y envía la solicitud por WhatsApp o por correo: te respondemos personalmente con disponibilidad y precio.", "bk.w2": "Respuesta directa", "bk.w2d": "Te respondemos nosotros, sin intermediarios", "f.dates": "Fechas que te interesan (p. ej. 12–16 de agosto)", "f.or": "Envía tu solicitud sin compromiso", "msg.dates": "Fechas", "cta.dates": "Consultar disponibilidad"}, "de": {"bk.title": "Verfügbarkeit anfragen", "bk.lead": "Wählen Sie das Zimmer, nennen Sie uns Ihre Wunschdaten und senden Sie die Anfrage per WhatsApp oder E-Mail: Wir antworten persönlich mit Verfügbarkeit und Preis.", "bk.w2": "Direkte Antwort", "bk.w2d": "Sie hören von uns, ohne Zwischenhändler", "f.dates": "Gewünschte Reisedaten (z. B. 12.–16. August)", "f.or": "Anfrage unverbindlich senden", "msg.dates": "Reisedaten", "cta.dates": "Verfügbarkeit anfragen"}, "fr": {"bk.title": "Demander la disponibilité", "bk.lead": "Choisissez la chambre, indiquez-nous vos dates et envoyez votre demande par WhatsApp ou par e-mail : nous vous répondons personnellement avec disponibilités et tarif.", "bk.w2": "Réponse directe", "bk.w2d": "Vous échangez avec nous, sans intermédiaire", "f.dates": "Dates souhaitées (ex. du 12 au 16 août)", "f.or": "Envoyez votre demande sans engagement", "msg.dates": "Dates", "cta.dates": "Demander la disponibilité"}, "ru": {"bk.title": "Запросить наличие мест", "bk.lead": "Выберите номер, укажите нужные даты и отправьте запрос в WhatsApp или по e-mail: мы лично ответим о наличии и цене.", "bk.w2": "Прямой ответ", "bk.w2d": "Вы общаетесь с нами, без посредников", "f.dates": "Нужные даты (например, 12–16 августа)", "f.or": "Отправьте запрос без обязательств", "msg.dates": "Даты", "cta.dates": "Запросить наличие"}, "nl": {"bk.title": "Beschikbaarheid aanvragen", "bk.lead": "Kies de kamer, geef de gewenste data door en stuur je aanvraag via WhatsApp of e-mail: wij antwoorden persoonlijk met beschikbaarheid en prijs.", "bk.w2": "Direct antwoord", "bk.w2d": "Je hoort van ons, zonder tussenpersonen", "f.dates": "Gewenste data (bijv. 12–16 augustus)", "f.or": "Verstuur je aanvraag vrijblijvend", "msg.dates": "Data", "cta.dates": "Beschikbaarheid aanvragen"}, "pl": {"bk.title": "Zapytaj o dostępność", "bk.lead": "Wybierz pokój, podaj interesujące Cię terminy i wyślij zapytanie przez WhatsApp lub e-mail: odpowiemy osobiście, podając dostępność i cenę.", "bk.w2": "Bezpośrednia odpowiedź", "bk.w2d": "Odpowiadamy my, bez pośredników", "f.dates": "Interesujące terminy (np. 12–16 sierpnia)", "f.or": "Wyślij zapytanie bez zobowiązań", "msg.dates": "Terminy", "cta.dates": "Zapytaj o dostępność"}, "pt": {"bk.title": "Pedir disponibilidade", "bk.lead": "Escolha o quarto, indique as datas que lhe interessam e envie o pedido por WhatsApp ou e-mail: respondemos pessoalmente com disponibilidade e preço.", "bk.w2": "Resposta direta", "bk.w2d": "Fala connosco, sem intermediários", "f.dates": "Datas pretendidas (ex. 12 a 16 de agosto)", "f.or": "Envie o pedido sem compromisso", "msg.dates": "Datas", "cta.dates": "Pedir disponibilidade"}, "sv": {"bk.title": "Fråga om tillgänglighet", "bk.lead": "Välj rum, berätta vilka datum du är intresserad av och skicka din förfrågan via WhatsApp eller e-post: vi svarar personligen med tillgänglighet och pris.", "bk.w2": "Direkt svar", "bk.w2d": "Du pratar med oss, utan mellanhänder", "f.dates": "Önskade datum (t.ex. 12–16 augusti)", "f.or": "Skicka din förfrågan utan förbindelse", "msg.dates": "Datum", "cta.dates": "Fråga om tillgänglighet"}};
 if (REQUEST_ONLY) for (const l in REQ_T) if (T[l]) Object.assign(T[l], REQ_T[l]);
 
@@ -1729,7 +1741,7 @@ function monthHTML(y, m) {
   return h + "</div></div>";
 }
 function render() {
-  if (REQUEST_ONLY) { ["waBtn","mailBtn"].forEach(id => document.getElementById(id).disabled = false); return; }
+  if (REQUEST_ONLY && !CAL) { ["waBtn","mailBtn"].forEach(id => document.getElementById(id).disabled = false); return; }
   const [y, m] = state.month;
   document.getElementById("months").innerHTML = monthHTML(y, m) + monthHTML(m === 11 ? y + 1 : y, (m + 1) % 12);
   document.querySelectorAll(".day[data-d]").forEach(b => b.onclick = () => pick(b.dataset.d));
@@ -1742,10 +1754,8 @@ function render() {
   if (ready) {
     const q = quote(u, state.start, state.end);
     rows.innerHTML = q.lines.map(l => `<div><span>${eur(l.price)} × ${l.nights} ${l.nights > 1 ? t("bk.nights") : t("bk.night")} </span><span>${eur(l.price * l.nights)}</span></div>`).join("") +
-      `<div><span>${t("bk.clean")}</span><span>${eur(q.cleaning)}</span></div>
-       <div class="tot"><span>${t("bk.total")} (${q.nights} ${t("bk.nights")})</span><span>${eur(q.total)}</span></div>
-       <div class="dep"><span>${t("bk.dep")} (${CFG.depositPercent}%)</span><span>${eur(q.deposit)}</span></div>
-       <div><span>${t("bk.bal")}</span><span>${eur(q.total - q.deposit)}</span></div>
+      (q.cleaning > 0 ? `<div><span>${t("bk.clean")}</span><span>${eur(q.cleaning)}</span></div>` : "") +
+      `<div class="tot"><span>${t("bk.total")} (${q.nights} ${t("bk.nights")})</span><span>${eur(q.total)}</span></div>
        <span class="note">${t("bk.tax")}</span>`;
     pay.textContent = t("f.payN", { x: eur(q.deposit) });
   } else { rows.innerHTML = `<div style="color:var(--muted)">${t("bk.pick")}</div>`; pay.textContent = t("f.pay"); }
@@ -1763,7 +1773,7 @@ function pick(d) {
 function showMsg(x, kind = "err") { const m = document.getElementById("msg"); m.textContent = x; m.className = "msg" + (x ? " show " + kind : ""); }
 const formData = () => Object.fromEntries(new FormData(document.getElementById("form")));
 function requestText(f) {
-  if (REQUEST_ONLY) {
+  if (REQUEST_ONLY && !CAL) {
     const u0 = unit();
     return `${t("msg.hello", { u: unitName(u0) })}\n${t("msg.dates")}: ${f.dates || "—"}\n${t("msg.guests")}: ${f.guests}\n${t("msg.name")}: ${f.name}` +
       (f.phone ? `\n${t("msg.phone")}: ${f.phone}` : "") + (f.email ? `\nEmail: ${f.email}` : "") + (f.notes ? `\n${t("msg.notes")}: ${f.notes}` : "");
@@ -1809,8 +1819,13 @@ function bindLB() {
 document.getElementById("allPhotos").onclick = () => openLB(ALL_PHOTOS, ALL_PHOTOS[0]);
 
 /* ---------------- lingua ---------------- */
+const SEO_T = {"it": {"t": "La Terrazza del Sole di Mondello – Camere vista mare a Mondello, Palermo", "d": "Due camere con balcone vista mare e terrazza panoramica a 50 m dalla spiaggia di Mondello (Palermo). Prenota direttamente e paghi il 20% in meno."}, "en": {"t": "La Terrazza del Sole di Mondello – Sea-view rooms in Mondello, Palermo", "d": "Two rooms with sea-view balconies and a panoramic terrace, 50 m from Mondello beach (Palermo). Book direct and pay 20% less."}, "es": {"t": "La Terrazza del Sole di Mondello – Habitaciones con vistas al mar en Mondello", "d": "Dos habitaciones con balcón con vistas al mar y terraza panorámica, a 50 m de la playa de Mondello (Palermo). Reserva directo y paga un 20% menos."}, "de": {"t": "La Terrazza del Sole di Mondello – Zimmer mit Meerblick in Mondello, Palermo", "d": "Zwei Zimmer mit Balkon und Meerblick sowie Panoramaterrasse, 50 m vom Strand von Mondello (Palermo). Direkt buchen und 20 % sparen."}, "fr": {"t": "La Terrazza del Sole di Mondello – Chambres vue mer à Mondello, Palerme", "d": "Deux chambres avec balcon vue mer et terrasse panoramique, à 50 m de la plage de Mondello (Palerme). Réservez en direct et payez 20 % de moins."}, "ru": {"t": "La Terrazza del Sole di Mondello – номера с видом на море, Мондело, Палермо", "d": "Два номера с балконом и видом на море и панорамная терраса в 50 м от пляжа Мондело (Палермо). Бронируйте напрямую — на 20% дешевле."}, "nl": {"t": "La Terrazza del Sole di Mondello – Kamers met zeezicht in Mondello, Palermo", "d": "Twee kamers met balkon met zeezicht en een panoramaterras, 50 m van het strand van Mondello (Palermo). Boek direct en betaal 20% minder."}, "pl": {"t": "La Terrazza del Sole di Mondello – Pokoje z widokiem na morze, Mondello, Palermo", "d": "Dwa pokoje z balkonem z widokiem na morze i taras panoramiczny, 50 m od plaży Mondello (Palermo). Rezerwuj bezpośrednio i płać o 20% mniej."}, "pt": {"t": "La Terrazza del Sole di Mondello – Quartos com vista mar em Mondello, Palermo", "d": "Dois quartos com varanda vista mar e terraço panorâmico, a 50 m da praia de Mondello (Palermo). Reserve direto e pague menos 20%."}, "sv": {"t": "La Terrazza del Sole di Mondello – Rum med havsutsikt i Mondello, Palermo", "d": "Två rum med balkong och havsutsikt och panoramaterrass, 50 m från stranden i Mondello (Palermo). Boka direkt och betala 20 % mindre."}};
+function applySEO(l) { const x = SEO_T[l] || SEO_T.it; document.title = x.t; const q = n => document.querySelector(n);
+  q('meta[name="description"]')?.setAttribute("content", x.d); q('meta[property="og:title"]')?.setAttribute("content", x.t); q('meta[property="og:description"]')?.setAttribute("content", x.d); }
+const CAL_LEAD = {"it": "Scegli la camera e le date sul calendario e invia la richiesta su WhatsApp o via email: ti rispondiamo di persona per confermare.", "en": "Choose your room and dates on the calendar and send your request by WhatsApp or email: we will reply personally to confirm.", "es": "Elige la habitación y las fechas en el calendario y envía tu solicitud por WhatsApp o email: te respondemos personalmente para confirmar.", "de": "Wähle Zimmer und Daten im Kalender und sende deine Anfrage per WhatsApp oder E-Mail: Wir bestätigen persönlich.", "fr": "Choisissez la chambre et les dates dans le calendrier et envoyez votre demande par WhatsApp ou e-mail : nous vous répondons personnellement pour confirmer.", "ru": "Выберите номер и даты в календаре и отправьте запрос в WhatsApp или по e-mail: мы лично ответим и подтвердим.", "nl": "Kies kamer en data in de kalender en stuur je aanvraag via WhatsApp of e-mail: we bevestigen persoonlijk.", "pl": "Wybierz pokój i daty w kalendarzu i wyślij zapytanie przez WhatsApp lub e-mail: odpowiemy osobiście i potwierdzimy.", "pt": "Escolha o quarto e as datas no calendário e envie o pedido por WhatsApp ou e-mail: respondemos pessoalmente para confirmar.", "sv": "Välj rum och datum i kalendern och skicka din förfrågan via WhatsApp eller e-post: vi svarar personligen och bekräftar."};
 function applyLang(l) {
-  LANG = l; document.documentElement.lang = l;
+  LANG = l; document.documentElement.lang = l; applySEO(l);
+  if (CAL && CAL_LEAD[l] && T[l]) T[l]["bk.lead"] = CAL_LEAD[l];
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   document.getElementById("langCode").textContent = l.toUpperCase();
@@ -1844,11 +1859,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.
   document.getElementById("footMail").href = "mailto:" + CONTATTI.email;
   document.getElementById("footWa").href = "https://wa.me/" + CONTATTI.whatsapp;
   try {
-    if (REQUEST_ONLY || location.protocol === "file:") throw 0;
+    if (location.protocol === "file:") throw 0;
     const r = await fetch("/api/availability"); if (!r.ok) throw 0;
-    const data = await r.json(); if (!data.busy) throw 0;
-    CFG = data; BUSY = data.busy;
-  } catch { DEMO = true; BUSY = demoBusy(); if (!REQUEST_ONLY) document.getElementById("demoNote").hidden = false; }
+    const data = await r.json(); if (!data.busy || !data.units) throw 0;
+    CFG = data; BUSY = data.busy; CAL = true; document.documentElement.classList.add("cal");
+  } catch { DEMO = true; BUSY = {}; }
   state.unit = CFG.units[0].id;
   let saved = null; try { saved = localStorage.getItem("lang"); } catch {}
   const nav = (navigator.language || "it").slice(0, 2);
