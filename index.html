@@ -436,7 +436,7 @@ footer .legal a{color:#b9cfd8}
       <div>
         <span class="eyebrow" style="color:#ffcf88" data-i18n="rev.eyebrow">Dicono di noi</span>
         <h2 data-i18n="rev.title">Gli ospiti tornano a casa con il sole addosso</h2>
-        <button type="button" class="btn btn-allrev" id="allRevBtn"><span data-i18n="rev.all">Vedi tutte le recensioni</span> <span aria-hidden="true">→</span></button>
+        <a class="btn btn-allrev" id="allRevBtn" href="https://www.booking.com/hotel/it/la-terrazza-del-sole-di-mondello.it.html#tab-reviews" target="_blank" rel="noopener"><span data-i18n="rev.all">Vedi tutte le recensioni</span> <span aria-hidden="true">→</span></a>
       </div>
       <div class="score"><b>9,7</b><span data-i18n-html="rev.score">Eccezionale<br>66 recensioni verificate<br>su Booking.com</span></div>
     </div>
@@ -1821,7 +1821,6 @@ function renderAllReviews() {
 (function () {
   const m = document.getElementById("allrev"), b = document.getElementById("allRevBtn"); if (!m || !b) return;
   const close = () => m.classList.remove("open");
-  b.onclick = () => { renderAllReviews(); m.classList.add("open"); m.querySelector(".pol-box").scrollTop = 0; };
   document.getElementById("allrevX").onclick = close;
   m.addEventListener("click", e => { if (e.target === m) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
@@ -1873,6 +1872,8 @@ function applyLang(l) {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   document.getElementById("langCode").textContent = l.toUpperCase();
+  const BK = { it:"it", en:"en-gb", es:"es", de:"de", fr:"fr", ru:"ru", nl:"nl", pl:"pl", pt:"pt-pt", sv:"sv" };
+  const rb = document.getElementById("allRevBtn"); if (rb) rb.href = "https://www.booking.com/hotel/it/la-terrazza-del-sole-di-mondello." + (BK[l] || "it") + ".html#tab-reviews";
   renderRooms(); renderPrices(); renderGolfo(); renderSpaces(); selectUnit(state.unit);
   try { localStorage.setItem("lang", l); } catch {}
 }
