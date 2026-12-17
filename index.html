@@ -1785,6 +1785,7 @@ function requestText(f) {
   return `${t("msg.hello", { u: unitName(u) })}\n${t("msg.in")}: ${nice(state.start)}\n${t("msg.out")}: ${nice(state.end)} (${q.nights} ${t("bk.nights")})\n${t("msg.guests")}: ${f.guests}\n${t("msg.price")}: ${eur(q.total)}\n${t("msg.name")}: ${f.name}` +
     (f.phone ? `\n${t("msg.phone")}: ${f.phone}` : "") + (f.email ? `\nEmail: ${f.email}` : "") + (f.notes ? `\n${t("msg.notes")}: ${f.notes}` : "");
 }
+const THANKS_DELAY_MS = 45000; /* il messaggio compare 45 secondi dopo il click su WhatsApp o Email */
 function showThanks(f) {
   const first = String(f.name || "").trim().split(/\s+/)[0] || "";
   const room = unitName(unit());
@@ -1792,7 +1793,8 @@ function showThanks(f) {
   document.getElementById("thxB").textContent = t("th.body", { room });
   document.getElementById("thxTip").textContent = t("th.tip");
   document.getElementById("thxX").textContent = t("th.close");
-  setTimeout(() => document.getElementById("thx").classList.add("open"), 500);
+  clearTimeout(window.__thxTimer);
+  window.__thxTimer = setTimeout(() => document.getElementById("thx").classList.add("open"), THANKS_DELAY_MS);
 }
 (function () { const m = document.getElementById("thx"); const c = () => m.classList.remove("open");
   document.getElementById("thxX").onclick = c; m.addEventListener("click", e => { if (e.target === m) c(); });
