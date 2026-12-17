@@ -16,7 +16,7 @@
 <meta property="og:description" content="Due camere con balcone vista mare e terrazza panoramica a 50 m dalla spiaggia di Mondello (Palermo). Prenota direttamente con noi.">
 <meta property="og:image" content="https://laterrazzadelsoledimondello.it/hero.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "La Terrazza del Sole di Mondello", "url": "https://laterrazzadelsoledimondello.it/", "image": ["https://laterrazzadelsoledimondello.it/hero.webp", "https://laterrazzadelsoledimondello.it/terrazza-1.webp", "https://laterrazzadelsoledimondello.it/verde-01.webp", "https://laterrazzadelsoledimondello.it/blu-01.webp"], "description": "Due camere con balcone vista mare e terrazza panoramica a 50 m dalla spiaggia di Mondello (Palermo). Prenota direttamente con noi.", "telephone": "+393285620091", "priceRange": "€86–€142", "address": {"@type": "PostalAddress", "streetAddress": "Via Elpide 1", "addressLocality": "Mondello", "addressRegion": "PA", "postalCode": "90151", "addressCountry": "IT"}, "sameAs": ["https://www.booking.com/hotel/it/la-terrazza-del-sole-di-mondello.it.html", "https://www.airbnb.it/rooms/1189008697244116043", "https://www.airbnb.it/rooms/1209164453336187707"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Balcone vista mare", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Terrazza panoramica", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Aria condizionata", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Cucina comune attrezzata", "value": true}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "La Terrazza del Sole di Mondello", "url": "https://laterrazzadelsoledimondello.it/", "image": ["https://laterrazzadelsoledimondello.it/hero.webp", "https://laterrazzadelsoledimondello.it/terrazza-01.webp", "https://laterrazzadelsoledimondello.it/verde-01.webp", "https://laterrazzadelsoledimondello.it/blu-01.webp"], "description": "Due camere con balcone vista mare e terrazza panoramica a 50 m dalla spiaggia di Mondello (Palermo). Prenota direttamente con noi.", "telephone": "+393285620091", "priceRange": "€86–€142", "address": {"@type": "PostalAddress", "streetAddress": "Via Elpide 1", "addressLocality": "Mondello", "addressRegion": "PA", "postalCode": "90151", "addressCountry": "IT"}, "sameAs": ["https://www.booking.com/hotel/it/la-terrazza-del-sole-di-mondello.it.html", "https://www.airbnb.it/rooms/1189008697244116043", "https://www.airbnb.it/rooms/1209164453336187707"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Balcone vista mare", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Terrazza panoramica", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Aria condizionata", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Cucina comune attrezzata", "value": true}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -135,6 +135,12 @@ header.solid .lang{border-color:var(--line);color:var(--ink)}
 .mosaic figure:hover img{transform:scale(1.05)}
 .mosaic figcaption{position:absolute;left:14px;bottom:12px;font-size:.8rem;font-weight:500;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);padding:4px 12px;border-radius:999px}
 .mosaic figure.wide{grid-column:span 2}
+.terr-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:none;grid-auto-rows:220px;grid-auto-flow:dense}
+.terr-grid figure:first-child{grid-row:auto}
+.terr-grid figure.big{grid-column:span 2;grid-row:span 2}
+.terr-grid figure.tall{grid-row:span 2}
+@media(max-width:820px){.terr-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.terr-grid figure{aspect-ratio:auto}.terr-grid figure:first-child{aspect-ratio:auto}.terr-grid figure.big{grid-column:span 2;grid-row:span 2}.terr-grid figure.wide{grid-column:span 2}}
+@media(max-width:520px){.terr-grid{grid-auto-rows:140px}}
 .terr-feat{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .terr-feat li{list-style:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 14px;font-size:.86rem}
 @media(max-width:820px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mosaic figure{aspect-ratio:4/3}.mosaic figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}.mosaic figure.wide{grid-column:span 2}}
@@ -393,11 +399,26 @@ footer .legal a{color:#b9cfd8}
     <span class="eyebrow" data-i18n="terr.eyebrow">Il cuore della casa</span>
     <h2 data-i18n="terr.title">La terrazza panoramica</h2>
     <p class="lead" data-i18n="terr.lead">Un solarium sul tetto con vista a 180° sul golfo: lettini per prendere il sole, tavoli all'ombra dell'ombrellone e, la sera, luci soffuse e il profilo di Monte Pellegrino che si accende al tramonto.</p>
-    <div class="mosaic reveal">
-      <figure data-lb-src="terrazza-1.webp"><img src="terrazza-1.webp" alt="Terrazza con tavolino e vista su Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c1">Colazione vista mare</figcaption></figure>
-      <figure data-lb-src="terrazza-tramonto.webp"><img src="terrazza-tramonto.webp" alt="Terrazza al tramonto" loading="lazy"><figcaption data-i18n="terr.c2">Al tramonto</figcaption></figure>
-      <figure data-lb-src="terrazza-2.webp"><img src="terrazza-2.webp" alt="Area pranzo all'aperto con ombrellone" loading="lazy"><figcaption data-i18n="terr.c3">Pranzo all'aperto</figcaption></figure>
-      <figure class="wide" data-lb-src="terrazza-4.webp"><img src="terrazza-4.webp" alt="Terrazza con vista sul golfo di Mondello e Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c4">Le serate d'estate</figcaption></figure>
+    <div class="mosaic terr-grid reveal">
+      <figure class="big" data-lb-src="terrazza-01.webp"><img src="terrazza-01.webp" alt="Terrazza con salotto bianco e vista su Monte Pellegrino" loading="lazy"><figcaption data-i18n="terr.c1">Colazione vista mare</figcaption></figure>
+      <figure data-lb-src="terrazza-02.webp"><img src="terrazza-02.webp" alt="Salotto all'aperto sulla terrazza con scala vetrata" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-03.webp"><img src="terrazza-03.webp" alt="Terrazza con ombrellone turchese e poltrone" loading="lazy"></figure>
+      <figure class="wide" data-lb-src="terrazza-04.webp"><img src="terrazza-04.webp" alt="Terrazza con ombrellone e vista sul golfo di Mondello" loading="lazy"><figcaption data-i18n="terr.c4">Vista sul golfo</figcaption></figure>
+      <figure data-lb-src="terrazza-05.webp"><img src="terrazza-05.webp" alt="Tavolino con aperitivo e vista sul mare" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-06.webp"><img src="terrazza-06.webp" alt="Salotto in terrazza con vista su Monte Pellegrino" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-07.webp"><img src="terrazza-07.webp" alt="Poltrone e tavolino sulla terrazza panoramica" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-08.webp"><img src="terrazza-08.webp" alt="Lettini prendisole sulla terrazza" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-09.webp"><img src="terrazza-09.webp" alt="Solarium con lettini e palma" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-10.webp"><img src="terrazza-10.webp" alt="Doccia esterna sulla terrazza" loading="lazy"></figure>
+      <figure class="wide" data-lb-src="terrazza-11.webp"><img src="terrazza-11.webp" alt="Vista sul mare e Monte Pellegrino dal parapetto" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-12.webp"><img src="terrazza-12.webp" alt="Parapetto in maioliche con vista sul golfo" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-13.webp"><img src="terrazza-13.webp" alt="Maioliche siciliane e vista sulla baia di Mondello" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-14.webp"><img src="terrazza-14.webp" alt="Vista sulla baia dalla terrazza" loading="lazy"></figure>
+      <figure data-lb-src="terrazza-15.webp"><img src="terrazza-15.webp" alt="Dettaglio del parapetto in maioliche" loading="lazy"></figure>
+      <figure class="tall" data-lb-src="terrazza-16.webp"><img src="terrazza-16.webp" alt="Scala vetrata verso la terrazza" loading="lazy"></figure>
+      <figure class="tall" data-lb-src="terrazza-17.webp"><img src="terrazza-17.webp" alt="Scala in vetro e acciaio" loading="lazy"></figure>
+      <figure class="tall" data-lb-src="terrazza-18.webp"><img src="terrazza-18.webp" alt="Scala che sale alla terrazza" loading="lazy"></figure>
+      <figure class="tall" data-lb-src="terrazza-19.webp"><img src="terrazza-19.webp" alt="Scala interna verso il solarium" loading="lazy"></figure>
     </div>
     <ul class="terr-feat">
       <li data-i18n="terr.f1">☀️ Solarium con lettini</li><li data-i18n="terr.f2">⛱️ Zona pranzo ombreggiata</li><li data-i18n="terr.f3">🌅 Vista su golfo e Monte Pellegrino</li><li data-i18n="terr.f4">✨ Illuminazione serale</li>
@@ -1614,7 +1635,7 @@ function renderGolfo() {
   document.getElementById("gal").innerHTML = GOLFO.map(([img, cls, cap]) =>
     `<figure class="${cls}" data-lb-src="${img}.webp"><img src="${img}.webp" alt="${cap[LANG] || cap.it}" loading="lazy"><figcaption>${cap[LANG] || cap.it}</figcaption></figure>`).join("");
 }
-const ALL_PHOTOS = ["hero","terrazza-1","terrazza-2","terrazza-3","terrazza-4","terrazza-tramonto","terrazza-notte","vista","vista-strada","aperitivo","verde-01","verde-02","verde-03","verde-04","verde-05","verde-06","verde-07","verde-08","verde-09","verde-10","verde-11","verde-12","verde-13","verde-14","verde-15","verde-16","verde-17","blu-01","blu-02","blu-03","blu-04","blu-05","blu-06","blu-07","blu-08","blu-09","blu-10","blu-11","blu-12","blu-13","blu-14","blu-15","blu-16","cucina-comune","sala-comune","tavolo-comune","angolo-caffe","benvenuto-comune","corridoio","ingresso","balcone-1","balcone-2","balcone-3","bagno-doccia","dettaglio-bagno","maioliche","scala","esterno"].map(n => `${n}.webp`);
+const ALL_PHOTOS = ["hero","terrazza-01","terrazza-02","terrazza-03","terrazza-04","terrazza-05","terrazza-06","terrazza-07","terrazza-08","terrazza-09","terrazza-10","terrazza-11","terrazza-12","terrazza-13","terrazza-14","terrazza-15","terrazza-16","terrazza-17","terrazza-18","terrazza-19","vista","vista-strada","aperitivo","verde-01","verde-02","verde-03","verde-04","verde-05","verde-06","verde-07","verde-08","verde-09","verde-10","verde-11","verde-12","verde-13","verde-14","verde-15","verde-16","verde-17","blu-01","blu-02","blu-03","blu-04","blu-05","blu-06","blu-07","blu-08","blu-09","blu-10","blu-11","blu-12","blu-13","blu-14","blu-15","blu-16","cucina-comune","sala-comune","tavolo-comune","angolo-caffe","benvenuto-comune","corridoio","ingresso","balcone-1","balcone-2","balcone-3","bagno-doccia","dettaglio-bagno","maioliche","scala","esterno"].map(n => `${n}.webp`);
 
 /* Configurazione di riserva per l'anteprima (online arriva da /api/availability) */
 const FALLBACK = {
